@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="國中1000單" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>台灣國中基礎一千單字表（A–Z）</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --warning: #f59e0b;
+      --error: #dc2626;
+      --link: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --content: #334155;
+        --border: #334155;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --link: #60a5fa;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100vh;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .w-full { width: 100%; }
+    .w-12 { width: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .w-28 { width: 7rem; }
+    .w-52 { width: 13rem; }
+    .h-32 { height: 8rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-md { max-width: 28rem; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-collapse { border-collapse: collapse; }
+    .border-transparent { border-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--warning\)\]\/10 { background-color: rgba(245, 158, 11, 0.12); }
+    .border-\[var\(--warning\)\]\/60 { border-color: rgba(245, 158, 11, 0.6); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--foreground\)\]\/90 { color: var(--foreground); opacity: 0.92; }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .leading-none { line-height: 1; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .align-top { vertical-align: top; }
+    .opacity-45 { opacity: 0.45; }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-75 { opacity: 0.75; }
+    .cursor-pointer { cursor: pointer; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .z-50 { z-index: 50; }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); }
+    .divide-y > * + * { border-top: 1px solid var(--border); }
+    .transition { transition: all 0.15s ease; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    @media (min-width: 640px) {
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:block { display: block; }
+      .sm\:hidden { display: none; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-break { break-inside: avoid; }
+    }
+    .masked-text { filter: blur(5px); user-select: none; transition: filter 0.15s ease; }
+    .masked-text:hover, .masked-text.revealed { filter: none; user-select: text; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">台灣國中基礎一千單字表（A–Z 字母排序）</h1>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">
+            收錄 <span id="total-count" class="font-semibold text-[var(--foreground)]">1,000</span> 個核心基礎單字・含 KK 音標、詞性、繁中釋義與對應例句
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <div class="flex items-center rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+            <span class="px-2 py-1.5 bg-[var(--content)] text-[var(--muted-foreground)]">字體</span>
+            <button onclick="setFontScale('md')" id="font-md" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer">標準</button>
+            <button onclick="setFontScale('lg')" id="font-lg" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">大</button>
+            <button onclick="setFontScale('xl')" id="font-xl" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer">特大</button>
+          </div>
+          <button id="btn-mask-zh" onclick="toggleMask('zh')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 transition cursor-pointer">
+            遮蔽中文
+          </button>
+          <button id="btn-mask-en" onclick="toggleMask('en')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 transition cursor-pointer">
+            遮蔽英文
+          </button>
+          <button onclick="window.print()" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            列印 / 存成 PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <input id="search-input" type="search" placeholder="搜尋單字、中文意思或例句..."
+            class="w-full text-base px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <select id="pos-filter"
+          class="text-sm px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="ALL">全部詞性</option>
+          <option value="n.">n. 名詞</option>
+          <option value="v.">v. 動詞</option>
+          <option value="adj.">adj. 形容詞</option>
+          <option value="adv.">adv. 副詞</option>
+          <option value="prep.">prep. 介系詞</option>
+          <option value="conj.">conj. 連接詞</option>
+          <option value="pron.">pron. 代名詞</option>
+          <option value="num.">num. 數詞</option>
+          <option value="aux.">aux. 助動詞</option>
+          <option value="art.">art. 冠詞</option>
+          <option value="interj.">interj. 感嘆詞</option>
+        </select>
+        <button id="btn-marked-only" onclick="toggleMarkedOnly()"
+          class="text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:opacity-80 transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+          <span class="text-[var(--warning)]">★</span>
+          <span>只看已標記 (<span id="marked-count">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- A-Z Strip -->
+      <div id="az-bar" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 text-xs"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+        <span id="status-text">顯示中：1,000 筆單字</span>
+        <div class="flex items-center gap-3">
+          <span id="mask-hint" class="hidden text-[var(--link)]">提示：滑鼠移到模糊處或點擊即可顯示答案</span>
+          <button id="btn-clear-marks" onclick="clearAllMarks()" class="hidden text-[var(--error)] hover:underline cursor-pointer">清除所有標記</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Table -->
+    <section class="hidden sm:block bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)]">
+              <th class="py-3 px-2 w-12 text-center">標記</th>
+              <th class="py-3 px-2 w-14 text-center">編號</th>
+              <th class="py-3 px-3 w-52">英文單字 &amp; KK 音標</th>
+              <th class="py-3 px-3 w-28">詞性</th>
+              <th class="py-3 px-3 w-52">中文意思</th>
+              <th class="py-3 px-3">例句</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-[var(--border)] text-base"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mobile Cards -->
+    <section id="mobile-list" class="sm:hidden space-y-2.5"></section>
+
+    <!-- Pagination -->
+    <div id="pagination" class="no-print flex flex-wrap items-center justify-center gap-2 py-2 text-xs"></div>
+  </div>
+
+  <!-- Mouth Shape Pronunciation Modal -->
+  <div id="mouth-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-4" onclick="if(event.target===this) closeMouthModal()">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-4 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="mm-word" class="text-2xl font-bold"></h2>
+            <span id="mm-kk" class="text-base font-mono text-[var(--muted-foreground)]"></span>
+          </div>
+          <p id="mm-zh" class="text-sm text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <button onclick="closeMouthModal()" class="text-lg px-2 py-0.5 rounded-lg hover:bg-[var(--content)] cursor-pointer">✕</button>
+      </div>
+
+      <!-- SVG Mouth Illustration -->
+      <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 flex flex-col items-center gap-2">
+        <svg id="mouth-svg" viewBox="0 0 220 140" class="w-52 h-32">
+          <!-- Face subtle outline -->
+          <rect x="10" y="6" width="200" height="128" rx="24" fill="var(--content)" opacity="0.5" />
+          <!-- Mouth cavity (dark inside) -->
+          <ellipse id="svg-cavity" cx="110" cy="74" rx="46" ry="20" fill="#3a1219" />
+          <!-- Upper teeth -->
+          <path id="svg-upper-teeth" d="M 74 62 Q 110 66 146 62 L 142 71 Q 110 73 78 71 Z" fill="#f8fafc" />
+          <!-- Lower teeth -->
+          <path id="svg-lower-teeth" d="M 78 86 Q 110 84 142 86 L 145 93 Q 110 91 75 93 Z" fill="#f1f5f9" />
+          <!-- Tongue -->
+          <path id="svg-tongue" d="M 80 86 Q 110 74 140 86 Q 110 96 80 86 Z" fill="#fb7185" />
+          <!-- Lips -->
+          <path id="svg-upper-lip" d="M 56 72 Q 86 52 110 60 Q 134 52 164 72 Q 134 65 110 66 Q 86 65 56 72 Z" fill="#e11d48" />
+          <path id="svg-lower-lip" d="M 56 72 Q 110 106 164 72 Q 134 90 110 90 Q 86 90 56 72 Z" fill="#be123c" />
+        </svg>
+        <div class="text-center space-y-1">
+          <div class="flex items-center justify-center gap-2">
+            <span id="mm-phoneme-badge" class="text-lg font-mono font-bold px-2.5 py-0.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+            <span id="mm-phoneme-title" class="text-base font-semibold"></span>
+          </div>
+          <p id="mm-phoneme-tip" class="text-sm text-[var(--muted-foreground)] max-w-md"></p>
+        </div>
+      </div>
+
+      <!-- Phoneme Steps -->
+      <div class="space-y-1.5">
+        <div class="text-xs text-[var(--muted-foreground)]">點擊音標查看該音嘴型，或按下方播放連續示範：</div>
+        <div id="mm-steps" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <div class="flex items-center gap-2">
+          <button onclick="playMouthSequence(0.55)" class="text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            ▶ 慢速播放嘴型＋發音
+          </button>
+          <button onclick="playMouthSequence(0.9)" class="text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">
+            🔊 正常語速
+          </button>
+        </div>
+        <button onclick="closeMouthModal()" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] hover:opacity-80 cursor-pointer">關閉</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const RAW_DATA = `
+1|a / an|[ə / æn]|art.|一個、一件|I eat an apple and a banana every day.（我每天吃一顆蘋果和一根香蕉。）
+2|able|[ˈebəl]|adj.|能夠的、有能力的|She is able to swim across the pool.（她能夠游過這座泳池。）
+3|about|[əˈbaʊt]|prep. / adv.|關於；大約|(prep.) We talked about our summer vacation plan.（我們聊了我們的暑假計畫。）<br>(adv.) The movie is about two hours long.（這部電影大約兩小時長。）
+4|above|[əˈbʌv]|prep. / adv.|在……上方|(prep.) A clock hangs above the classroom door.（教室門上方掛著一個時鐘。）<br>(adv.) Look at the bright stars shining above.（看看上方閃耀的明亮星星。）
+5|abroad|[əˈbrɔd]|adv.|在國外、到國外|My sister wants to study abroad next year.（我姊姊明年想去國外讀書。）
+6|across|[əˈkrɔs]|prep. / adv.|橫越、在……對面|(prep.) She walked across the busy street carefully.（她小心地走過繁忙的街道。）<br>(adv.) The river is too wide to swim across.（這條河太寬了，游不過去。）
+7|act|[ækt]|v. / n.|表演、行動；行為|(v.) She wants to act in a movie someday.（她希望有一天能在電影裡演戲。）<br>(n.) Helping the old man was a kind act.（幫助那位老先生是個善良的舉動。）
+8|add|[æd]|v.|增加、加|You can add some sugar to your tea.（你可以在茶裡加一點糖。）
+9|address|[əˈdrɛs]|n.|地址|Please write your home address on this card.（請把你家的地址寫在這張卡片上。）
+10|afraid|[əˈfred]|adj.|害怕的、擔心的|My little brother is afraid of dark rooms.（我弟弟害怕黑暗的房間。）
+11|after|[ˈæftɚ]|prep. / conj.|在……之後|(prep.) We play basketball after school every day.（我們每天放學後打籃球。）<br>(conj.) Wash your hands after you use the restroom.（上完廁所後要洗手。）
+12|afternoon|[ˌæftɚˈnun]|n.|下午|I have a music class this afternoon.（我今天下午有一堂音樂課。）
+13|again|[əˈgɛn]|adv.|再一次、又|Could you say your phone number again?（你可以再說一次你的電話號碼嗎？）
+14|age|[edʒ]|n.|年齡、時代|My grandfather started learning English at age sixty.（我爺爺在六十歲時開始學英文。）
+15|ago|[əˈgo]|adv.|以前|We moved to this city three years ago.（我們三年前搬到這座城市。）
+16|agree|[əˈgri]|v.|同意、贊成|I agree with your idea about the trip.（我同意你對這趟旅行的想法。）
+17|air|[ɛr]|n.|空氣、空中|The morning air in the mountains feels fresh.（山上的早晨空氣感覺很清新。）
+18|airplane|[ˈɛrˌplen]|n.|飛機|We took an airplane to Japan last summer.（我們去年夏天搭飛機去日本。）
+19|airport|[ˈɛrˌpɔrt]|n.|機場|My dad drove us to the airport early.（我爸爸很早就開車送我們去機場。）
+20|all|[ɔl]|adj. / pron. / adv.|全部的、全部|(adj.) All students in my class like music.（我班上所有的學生都喜歡音樂。）<br>(pron.) All of my friends came to the party.（我所有的朋友都來參加派對。）<br>(adv.) He sat all alone in the quiet room.（他獨自一人坐在安靜的房間裡。）
+21|almost|[ˈɔlmost]|adv.|幾乎、差不多|It is almost noon, so let us eat.（快到中午了，我們去吃飯吧。）
+22|alone|[əˈlon]|adj. / adv.|獨自的、單獨地|(adj.) She was alone at home all afternoon.（她整個下午都獨自在家。）<br>(adv.) He likes to travel alone by train.（他喜歡獨自搭火車旅行。）
+23|along|[əˈlɔŋ]|prep. / adv.|沿著；一起|(prep.) We walked along the beach at sunset.（我們在日落時沿著海灘散步。）<br>(adv.) You can bring your little sister along.（你可以把你的妹妹一起帶來。）
+24|already|[ɔlˈrɛdi]|adv.|已經|Tom has already finished his math homework today.（湯姆今天已經寫完數學作業了。）
+25|also|[ˈɔlso]|adv.|也、同樣地|I like apples, and I also like grapes.（我喜歡蘋果，我也喜歡葡萄。）
+26|always|[ˈɔlwez]|adv.|總是、一直|She always brushes her teeth before going to bed.（她睡覺前總是會刷牙。）
+27|America|[əˈmɛrəkə]|n.|美國、美洲|My uncle works at a hospital in America.（我叔叔在美國的一家醫院工作。）
+28|and|[ænd]|conj.|和、與、而且|Amy and Ben are in the same class.（艾咪和班在同一個班級。）
+29|angry|[ˈæŋgri]|adj.|生氣的、憤怒的|Mom was angry because I broke the cup.（媽媽很生氣，因為我打破了杯子。）
+30|animal|[ˈænəməl]|n.|動物|My favorite animal at the zoo is the panda.（我在動物園最喜歡的動物是熊貓。）
+31|another|[əˈnʌðɚ]|adj. / pron.|另一個（的）|(adj.) Would you like another cup of tea?（你想要再來一杯茶嗎？）<br>(pron.) This pen is broken, so give me another.（這支筆壞了，請給我另一支。）
+32|answer|[ˈænsɚ]|n. / v.|答案；回答|(n.) Do you know the answer to this question?（你知道這個問題的答案嗎？）<br>(v.) Please answer the phone when it rings.（電話響的時候請接電話。）
+33|ant|[ænt]|n.|螞蟻|Look at that tiny ant carrying a cookie crumb.（看那隻小螞蟻正搬著餅乾碎屑。）
+34|any|[ˈɛni]|adj. / pron.|任何（的）、一些|(adj.) Do you have any questions about the homework?（你對功課有任何問題嗎？）<br>(pron.) I need some milk, but there isn't any.（我需要一些牛奶，但一點也沒有了。）
+35|anyone|[ˈɛniˌwʌn]|pron.|任何人|Did anyone see my blue pen on the desk?（有人看到我桌上的藍筆嗎？）
+36|anything|[ˈɛniˌθɪŋ]|pron.|任何事物|You can ask me anything about the homework.（關於作業，你可以問我任何問題。）
+37|apartment|[əˈpɑrtmənt]|n.|公寓|My family lives in a small apartment downtown.（我們家住在市中心的一間小公寓。）
+38|apple|[ˈæpəl]|n.|蘋果|She put a sweet red apple in my bag.（她在我的書包裡放了一顆香甜的紅蘋果。）
+39|April|[ˈeprəl]|n.|四月|My birthday is on the fifth of April.（我的生日在四月五日。）
+40|arm|[ɑrm]|n.|手臂|He hurt his left arm during the soccer game.（他在足球比賽中傷到了左手臂。）
+41|around|[əˈraʊnd]|prep. / adv.|在……周圍；大約|(prep.) The earth moves around the sun every year.（地球每年繞著太陽轉。）<br>(adv.) He looked around and smiled at everyone.（他環顧四周並對每個人微笑。）
+42|arrive|[əˈraɪv]|v.|到達、抵達|The train will arrive at the station soon.（火車很快就會抵達車站。）
+43|art|[ɑrt]|n.|藝術、美術|We painted colorful flowers in art class today.（我們今天在美術課畫了五彩繽紛的花。）
+44|as|[æz]|prep. / conj. / adv.|作為；當……時；像……一樣|(prep.) My sister works as a nurse in Taipei.（我姊姊在台北當護理師。）<br>(conj.) As I was leaving, it started to rain.（當我正要離開時，開始下雨了。）<br>(adv.) This bag is as heavy as that one.（這個袋子和那個一樣重。）
+45|ask|[æsk]|v.|問、要求、邀請|Let us ask the teacher for help now.（我們現在去請老師幫忙吧。）
+46|at|[æt]|prep.|在（時間、地點）|We will meet at the park gate at three.（我們三點會在公園門口見面。）
+47|August|[ˈɔgəst]|n.|八月|It is usually very hot here in August.（這裡八月通常非常炎熱。）
+48|aunt|[ænt]|n.|阿姨、伯母、嬸嬸、姑姑、舅媽|My aunt baked a chocolate cake for us.（我阿姨幫我們烤了一個巧克力蛋糕。）
+49|autumn|[ˈɔtəm]|n.|秋天|The leaves turn red and yellow in autumn.（樹葉在秋天會變成紅色和黃色。）
+50|away|[əˈwe]|adv.|離開、遠離|The little bird flew away into the sky.（那隻小鳥飛向天空離開了。）
+51|baby|[ˈbebi]|n.|嬰兒、寶貝|The baby is sleeping quietly in the bed.（小寶寶正在床上安靜地睡覺。）
+52|back|[bæk]|n. / adv. / adj.|背部、後面；回原處|(n.) My father has a pain in his back.（我爸爸的背部在痛。）<br>(adv.) Please come back home before eight o'clock.（請在八點之前回到家。）<br>(adj.) We sat in the back row of the theater.（我們坐在電影院的後排。）
+53|bad|[bæd]|adj.|壞的、糟糕的|Eating too much candy is bad for your teeth.（吃太多糖果對你的牙齒不好。）
+54|bag|[bæg]|n.|袋子、包包|I carry my books in a heavy school bag.（我用一個很重的書包裝我的書。）
+55|ball|[bɔl]|n.|球、舞會|Jack threw the ball to his best friend.（傑克把球丟給他最好的朋友。）
+56|banana|[bəˈnænə]|n.|香蕉|I usually eat a banana for breakfast.（我早餐通常會吃一根香蕉。）
+57|bank|[bæŋk]|n.|銀行、河岸|My mom went to the bank this morning.（我媽媽今天早上去銀行了。）
+58|baseball|[ˈbesˌbɔl]|n.|棒球|Our school baseball team won the big game.（我們學校的棒球隊贏了這場大比賽。）
+59|basket|[ˈbæskɪt]|n.|籃子|She carried fresh apples in a wooden basket.（她用木籃子裝著新鮮的蘋果。）
+60|basketball|[ˈbæskɪtˌbɔl]|n.|籃球|My brother plays basketball with his friends every Sunday.（我哥哥每個星期天都和朋友打籃球。）
+61|bath|[bæθ]|n.|洗澡、沐浴|He likes to take a warm bath at night.（他喜歡在晚上泡個熱水澡。）
+62|bathroom|[ˈbæθˌrum]|n.|浴室、洗手間|Please wash your hands in the bathroom first.（請先去洗手間洗手。）
+63|be|[bi]|v.|是、在、成為（am/is/are）|I want to be a good doctor someday.（我希望有一天能成為一名好醫生。）
+64|beach|[bitʃ]|n.|海灘|We built a big sandcastle on the beach.（我們在海灘上堆了一座大沙堡。）
+65|bear|[bɛr]|n. / v.|熊；忍受|(n.) We saw a big brown bear at the zoo.（我們在動物園看到一隻大棕熊。）<br>(v.) I cannot bear this hot summer weather anymore.（我再也受不了這麼熱的夏天了。）
+66|beautiful|[ˈbjutəfəl]|adj.|美麗的、漂亮的|The sunset over the sea looks really beautiful.（海上的夕陽看起來真的很美麗。）
+67|because|[bɪˈkɔz]|conj.|因為|I stayed home because I had a cold.（我待在家裡，因為我感冒了。）
+68|become|[bɪˈkʌm]|v.|變成、成為|The weather can become very cold in winter.（冬天的天氣可能會變得很冷。）
+69|bed|[bɛd]|n.|床|I always make my bed every morning.（我每天早上總是會整理床鋪。）
+70|bedroom|[ˈbɛdˌrum]|n.|臥室|My bedroom has a big window and a desk.（我的臥室有一扇大窗戶和一張書桌。）
+71|bee|[bi]|n.|蜜蜂|A yellow bee landed on the pink flower.（一隻黃色的蜜蜂停在粉紅色的花上。）
+72|beef|[bif]|n.|牛肉|My dad makes delicious beef noodles for dinner.（我爸爸晚餐煮了美味的牛肉麵。）
+73|before|[bɪˈfor]|prep. / conj. / adv.|在……之前|(prep.) Brush your teeth before breakfast every morning.（每天早上吃早餐前要刷牙。）<br>(conj.) Turn off the lights before you leave.（在你離開前把燈關掉。）<br>(adv.) I have never visited this museum before.（我以前從未參觀過這間博物館。）
+74|begin|[bɪˈgɪn]|v.|開始|Our English class will begin at nine o'clock.（我們的英文課將在九點鐘開始。）
+75|behind|[bɪˈhaɪnd]|prep. / adv.|在……後面|(prep.) The cat is hiding behind the big sofa.（那隻貓正躲在大沙發後面。）<br>(adv.) She walked fast and left her friends behind.（她走得很快，把朋友們甩在後面。）
+76|believe|[bəˈliv]|v.|相信|I believe you can pass the English test.（我相信你可以通過英文考試。）
+77|bell|[bɛl]|n.|鈴、鐘|The school bell rings at eight every morning.（學校的鐘聲每天早上八點響起。）
+78|beside|[bɪˈsaɪd]|prep.|在……旁邊|Come and sit beside me on the bench.（來坐在我旁邊的長椅上吧。）
+79|between|[bɪˈtwin]|prep.|在（兩者）之間|The bookstore is between the bank and the bakery.（書店在銀行和麵包店之間。）
+80|bicycle|[ˈbaɪsɪkəl]|n.|腳踏車|She rides her new bicycle to school every day.（她每天騎她的新腳踏車上學。）
+81|big|[bɪg]|adj.|大的|My grandparents have a big garden behind their house.（我祖父母的房子後面有一個大花園。）
+82|bike|[baɪk]|n.|腳踏車|Let us ride our bikes in the park today.（我們今天去公園騎腳踏車吧。）
+83|bird|[bɝd]|n.|鳥|A small bird is singing in the tree.（一隻小鳥正在樹上唱歌。）
+84|birthday|[ˈbɝθˌde]|n.|生日|We had a fun party for her birthday.（我們為她的生日辦了一場有趣的派對。）
+85|bite|[baɪt]|v. / n.|咬|(v.) Be careful, or that dog might bite you.（小心，不然那隻狗可能會咬你。）<br>(n.) May I take a bite of your sandwich?（我可以咬一口你的三明治嗎？）
+86|black|[blæk]|adj. / n.|黑色的；黑色|(adj.) He wears a black jacket to school today.（他今天穿一件黑色外套去上學。）<br>(n.) Black is my favorite color for shoes.（黑色是我最喜歡的鞋子顏色。）
+87|blackboard|[ˈblækˌbord]|n.|黑板|The teacher wrote new words on the blackboard.（老師在黑板上寫了新單字。）
+88|blow|[blo]|v.|吹、刮風|Close your eyes and blow out the candles.（閉上眼睛，把蠟燭吹熄吧。）
+89|blue|[blu]|adj. / n.|藍色的、憂鬱的；藍色|(adj.) The sky is very blue and clear today.（今天的天空非常湛藍晴朗。）<br>(n.) Blue is a calm and peaceful color.（藍色是一種平靜祥和的顏色。）
+90|boat|[bot]|n.|小船|We rowed a small boat on the lake.（我們在湖上划一艘小船。）
+91|body|[ˈbɑdi]|n.|身體|Daily exercise is good for your whole body.（每天運動對你的全身都有好處。）
+92|book|[bʊk]|n. / v.|書；預訂|(n.) I read an interesting comic book last night.（我昨晚看了一本有趣的漫畫書。）<br>(v.) We should book our hotel room early.（我們應該提早預訂飯店房間。）
+93|bookstore|[ˈbʊkˌstor]|n.|書店|I bought a new dictionary at the bookstore.（我在書店買了一本新字典。）
+94|born|[bɔrn]|adj.|出生的|My little sister was born in Taipei.（我妹妹是在台北出生的。）
+95|borrow|[ˈbɑro]|v.|借入|May I borrow your eraser for a minute?（我可以借你的橡皮擦用一下嗎？）
+96|boss|[bɔs]|n.|老闆、上司|My father's boss is very kind to everyone.（我爸爸的老闆對每個人都很親切。）
+97|both|[boθ]|adj. / pron.|兩者（都）|(adj.) Both boys like playing baseball after school.（兩個男孩都喜歡放學後打棒球。）<br>(pron.) Both of my parents are good cooks.（我的父母兩位都是很棒的廚師。）
+98|bottle|[ˈbɑtəl]|n.|瓶子|Please bring a bottle of water for the hike.（健行時請帶一瓶水。）
+99|bowl|[bol]|n.|碗|I ate a big bowl of hot soup.（我喝了一大碗熱湯。）
+100|box|[bɑks]|n.|盒子、箱子|She put all her old photos in a box.（她把所有的舊照片都放進一個盒子裡。）
+101|boy|[bɔɪ]|n.|男孩|That tall boy is my cousin from Tainan.（那個高個子男孩是我來自台南的表哥。）
+102|brave|[brev]|adj.|勇敢的|The brave firefighter saved the cat from the fire.（勇敢的消防員從火場中救出了那隻貓。）
+103|bread|[brɛd]|n.|麵包|We bought fresh bread from the corner bakery.（我們在轉角的麵包店買了新鮮麵包。）
+104|break|[brek]|v. / n.|打破、中斷；休息|(v.) Be careful not to break the glass cup.（小心不要打破那個玻璃杯。）<br>(n.) Let's take a ten-minute break after class.（下課後我們休息十分鐘吧。）
+105|breakfast|[ˈbrɛkfəst]|n.|早餐|I had eggs and toast for breakfast today.（我今天早餐吃了蛋和吐司。）
+106|bridge|[brɪdʒ]|n.|橋|The cars drove slowly across the long bridge.（汽車緩緩開過那座長橋。）
+107|bright|[braɪt]|adj.|明亮的、聰明的|The morning sun is very bright today.（今天早上的陽光非常明亮。）
+108|bring|[brɪŋ]|v.|帶來|Remember to bring your umbrella because it might rain.（記得帶雨傘，因為可能會下雨。）
+109|brother|[ˈbrʌðɚ]|n.|兄弟|My older brother helps me with my math.（我哥哥會幫我寫數學。）
+110|brown|[braʊn]|adj. / n.|棕色的、褐色的；棕色|(adj.) The little puppy has soft brown fur.（這隻小狗有著柔軟的棕色毛。）<br>(n.) Brown is a popular color in autumn.（棕色在秋天是很受歡迎的顏色。）
+111|brush|[brʌʃ]|n. / v.|刷子；刷|(n.) She painted the picture with a thin brush.（她用細畫筆畫了這幅畫。）<br>(v.) Remember to brush your teeth before bed.（睡前記得刷牙。）
+112|build|[bɪld]|v.|建造、建立|The workers will build a new library here.（工人們將在這裡蓋一座新圖書館。）
+113|building|[ˈbɪldɪŋ]|n.|建築物、大樓|That tall building near the station is a hotel.（車站附近那棟高樓是一家飯店。）
+114|bus|[bʌs]|n.|公車、巴士|I take the bus to school every morning.（我每天早上搭公車上學。）
+115|business|[ˈbɪznɪs]|n.|生意、商業、事務|My uncle runs a small fruit business downtown.（我叔叔在市中心經營一家小水果店生意。）
+116|busy|[ˈbɪzi]|adj.|忙碌的|Mom is very busy cooking dinner right now.（媽媽現在正忙著煮晚餐。）
+117|but|[bʌt]|conj. / prep.|但是；除了|(conj.) I wanted to go, but it rained heavily.（我原本想去，但下起了大雨。）<br>(prep.) Everyone came to the meeting but Tom.（除了湯姆之外，每個人都來開會了。）
+118|butter|[ˈbʌtɚ]|n.|奶油|He spread some butter on his warm toast.（他在溫熱的吐司上塗了一些奶油。）
+119|butterfly|[ˈbʌtɚˌflaɪ]|n.|蝴蝶|A colorful butterfly flew around the garden flowers.（一隻色彩繽紛的蝴蝶在花園的花朵周圍飛舞。）
+120|buy|[baɪ]|v.|買、購買|I want to buy a gift for Mom.（我想買一份禮物給媽媽。）
+121|by|[baɪ]|prep. / adv.|在……旁、藉由、到……為止|(prep.) I go to school by bus every morning.（我每天早上搭公車去上學。）<br>(adv.) A yellow taxi just drove quickly by.（一輛黃色計程車剛快速開過去。）
+122|bye|[baɪ]|interj.|再見|Bye, see you at school tomorrow morning!（再見，明天早上學校見！）
+123|cake|[kek]|n.|蛋糕|Everyone enjoyed the sweet strawberry cake at dinner.（晚餐時大家都很喜歡這塊香甜的草莓蛋糕。）
+124|call|[kɔl]|v. / n.|打電話、呼叫、稱呼；電話|(v.) Please call me when you arrive home.（你到家的時候請打電話給我。）<br>(n.) I got a phone call from my grandma.（我接到一通奶奶打來的電話。）
+125|camera|[ˈkæmərə]|n.|照相機|He took many nice photos with his camera.（他用照相機拍了很多好看的照片。）
+126|camp|[kæmp]|n. / v.|營地；露營|(n.) She joined a summer camp in July.（她在七月參加了夏令營。）<br>(v.) Our family will camp near the lake tomorrow.（我們全家明天會在湖邊露營。）
+127|can|[kæn]|aux. / n.|能、會、可以；罐頭|(aux.) My little brother can swim very fast.（我弟弟游泳游得非常快。）<br>(n.) He bought a can of cola at the store.（他在商店買了一罐可樂。）
+128|candle|[ˈkændəl]|n.|蠟燭|We lit a candle when the lights went out.（停電時我們點了一根蠟燭。）
+129|candy|[ˈkændi]|n.|糖果|Do not eat too much candy before dinner.（晚餐前不要吃太多糖果。）
+130|car|[kɑr]|n.|汽車|My uncle bought a clean white car yesterday.（我叔叔昨天買了一輛乾淨的白色汽車。）
+131|card|[kɑrd]|n.|卡片|I made a birthday card for my teacher.（我做了一張生日卡片給我的老師。）
+132|care|[kɛr]|v. / n.|關心、在乎、照顧|(v.) Good teachers always care about their students.（好老師總是關心他們的學生。）<br>(n.) Take good care of your pet dog.（好好照顧你的寵物狗。）
+133|careful|[ˈkɛrfəl]|adj.|小心的、仔細的|Be careful when you cross the busy road.（過這條繁忙的馬路時要小心。）
+134|carry|[ˈkæri]|v.|攜帶、搬運|Can you help me carry these heavy boxes?（你能幫我搬這些重箱子嗎？）
+135|cat|[kæt]|n.|貓|Our white cat loves sleeping on the sofa.（我們家的白貓喜歡睡在沙發上。）
+136|catch|[kætʃ]|v.|接住、抓住、趕上|Run fast so we can catch the bus.（跑快點，這樣我們才能趕上公車。）
+137|celebrate|[ˈsɛləˌbret]|v.|慶祝|We will celebrate Grandma's birthday at a restaurant.（我們會在餐廳慶祝奶奶的生日。）
+138|cellphone|[ˈsɛlˌfon]|n.|手機、行動電話|Please turn off your cellphone during the movie.（看電影時請關掉你的手機。）
+139|center|[ˈsɛntɚ]|n.|中心、中央|There is a fountain in the center of town.（鎮中心有一座噴水池。）
+140|chair|[tʃɛr]|n.|椅子|Please pull up a chair and sit down.（請拉張椅子坐下來吧。）
+141|change|[tʃendʒ]|v. / n.|改變、更換；零錢、變化|(v.) People often change their minds very quickly.（人們常常很快改變心意。）<br>(n.) Here is your change and your receipt.（這是你的零錢和收據。）
+142|cheap|[tʃip]|adj.|便宜的|These fresh oranges are very cheap at the market.（市場裡這些新鮮柳丁非常便宜。）
+143|check|[tʃɛk]|v. / n.|檢查、核對；支票、帳單|(v.) Please check your answers before handing them in.（交卷前請檢查你的答案。）<br>(n.) Could we have the check, please?（請問可以給我們帳單嗎？）
+144|chicken|[ˈtʃɪkən]|n.|雞、雞肉|We had fried chicken and salad for lunch.（我們午餐吃了炸雞和沙拉。）
+145|child|[tʃaɪld]|n.|小孩、兒童（複數 children）|Every child in the park looked very happy.（公園裡的每個小孩看起來都很開心。）
+146|China|[ˈtʃaɪnə]|n.|中國|My aunt traveled to China last spring.（我阿姨去年春天去中國旅遊。）
+147|Chinese|[tʃaɪˈniz]|n. / adj.|中文、中國人；中國的|(n.) She speaks Chinese and English very well.（她的中文和英文都說得很好。）<br>(adj.) We ate delicious Chinese food for dinner.（我們晚餐吃了美味的中式料理。）
+148|chocolate|[ˈtʃɑklɪt]|n.|巧克力|My sister loves drinking hot chocolate in winter.（我姊姊喜歡在冬天喝熱巧克力。）
+149|choose|[tʃuz]|v.|選擇、挑選|You can choose any book you like here.（你可以在這裡挑選任何你喜歡的書。）
+150|Christmas|[ˈkrɪsməs]|n.|聖誕節|We put a bright tree up for Christmas.（我們為了聖誕節擺了一棵亮麗的聖誕樹。）
+151|church|[tʃɝtʃ]|n.|教堂|Many people visit the old church on Sunday.（許多人在星期天會去那座老教堂。）
+152|circle|[ˈsɝkəl]|n. / v.|圓圈；圈起來|(n.) The children sat in a big circle.（孩子們圍成一個大圓圈坐著。）<br>(v.) Please circle the correct answer on the paper.（請在考卷上圈出正確答案。）
+153|city|[ˈsɪti]|n.|城市|Taipei is a lively and modern city.（台北是一座充滿活力又現代的城市。）
+154|class|[klæs]|n.|班級、課、等級|Our class won first place in the race.（我們班在賽跑中得了第一名。）
+155|classmate|[ˈklæsˌmet]|n.|同班同學|Kevin is my friendly classmate and study partner.（凱文是我親切的同班同學兼讀書夥伴。）
+156|classroom|[ˈklæsˌrum]|n.|教室|Please keep our classroom clean and tidy every day.（請每天保持我們教室的乾淨整潔。）
+157|clean|[klin]|adj. / v.|乾淨的；打掃、清理|(adj.) My bedroom is always very clean and tidy.（我的臥室總是既乾淨又整齊。）<br>(v.) We need to clean the classroom after school.（我們放學後需要打掃教室。）
+158|clear|[klɪr]|adj. / v.|清楚的、晴朗的；清除|(adj.) The water in this mountain river is clear.（這條山間溪流的水很清澈。）<br>(v.) Please help me clear the dinner table.（請幫我清理餐桌。）
+159|climb|[klaɪm]|v.|爬、攀登|We plan to climb Elephant Mountain this weekend.（我們計畫這個週末去爬象山。）
+160|clock|[klɑk]|n.|時鐘|Look at the clock; it is time for class.（看看時鐘，該上課了。）
+161|close|[kloz / klos]|v. / adj. / adv.|關閉；接近的、親密的|(v.) Please close the window because it is cold.（因為很冷，請把窗戶關上。）<br>(adj.) Amy and Lily are very close friends.（艾美和莉莉是非常親密的朋友。）<br>(adv.) Do not stand too close to the fire.（不要站得離火太近。）
+162|clothes|[kloz]|n.|衣服（恆用複數）|She washed her dirty clothes after the game.（比賽結束後她洗了髒衣服。）
+163|cloud|[klaʊd]|n.|雲|Look at that white cloud shaped like a dog.（看那朵長得像小狗的白雲。）
+164|cloudy|[ˈklaʊdi]|adj.|多雲的、陰天的|It is cloudy today, so take a jacket.（今天多雲，所以帶件外套吧。）
+165|club|[klʌb]|n.|社團、俱樂部|I joined the guitar club at my school.（我加入了學校的吉他社。）
+166|coat|[kot]|n.|外套、大衣|Put on your warm coat before going outside.（出門前穿上你的保暖外套。）
+167|coffee|[ˈkɔfi]|n.|咖啡|My dad drinks a cup of coffee every morning.（我爸爸每天早上喝一杯咖啡。）
+168|cold|[kold]|adj. / n.|冷的；感冒|(adj.) It is very cold outside in winter.（冬天的外面非常冷。）<br>(n.) He stayed home because he caught a cold.（他因為感冒所以待在家裡。）
+169|collect|[kəˈlɛkt]|v.|收集、蒐集|My hobby is to collect stamps from different countries.（我的興趣是收集各國的郵票。）
+170|color|[ˈkʌlɚ]|n. / v.|顏色；著色|(n.) Green is my favorite color of all.（綠色是我最喜歡的顏色。）<br>(v.) The children love to color pictures with crayons.（孩子們喜歡用蠟筆幫圖畫著色。）
+171|come|[kʌm]|v.|來、來到|Would you like to come to my party?（你想來參加我的派對嗎？）
+172|comfortable|[ˈkʌmfɚtəbəl]|adj.|舒適的、舒服的|These new running shoes feel very comfortable.（這雙新的慢跑鞋穿起來非常舒服。）
+173|computer|[kəmˈpjutɚ]|n.|電腦|I use my computer to do school reports.（我用電腦寫學校報告。）
+174|convenient|[kənˈvinjənt]|adj.|方便的|Taking the MRT is very convenient in Taipei.（在台北搭捷運非常方便。）
+175|cook|[kʊk]|v. / n.|烹飪、煮；廚師|(v.) My mother likes to cook healthy dinners.（我媽媽喜歡煮健康的晚餐。）<br>(n.) Uncle David is a great cook at a restaurant.（大衛叔叔是一家餐廳很棒的廚師。）
+176|cookie|[ˈkʊki]|n.|餅乾|She gave me a sweet chocolate chip cookie.（她給了我一塊香甜的巧克力豆餅乾。）
+177|cool|[kul]|adj.|涼爽的、酷的、冷靜的|The evening breeze feels nice and cool today.（今天傍晚的微風吹起來很涼爽。）
+178|copy|[ˈkɑpi]|v. / n.|複製、抄寫；複製品|(v.) Do not copy your classmate's homework.（不要抄同學的功課。）<br>(n.) Please make a copy of this report.（請影印一份這份報告。）
+179|corner|[ˈkɔrnɚ]|n.|角落、轉角|There is a convenience store on the corner.（轉角有一家便利商店。）
+180|correct|[kəˈrɛkt]|adj. / v.|正確的；改正|(adj.) Your answer to the math problem is correct.（你這題數學題的答案是正確的。）<br>(v.) The teacher helped me correct my spelling mistakes.（老師幫我改正了拼字錯誤。）
+181|cost|[kɔst]|v. / n.|花費；成本、費用|(v.) How much did this nice jacket cost?（這件好看的外套花了多少錢？）<br>(n.) The total cost of the trip was low.（這趟旅程的總費用很低。）
+182|could|[kʊd]|aux.|可以、能夠（can 的過去式）|Could you please open the door for me?（可以請你幫我開一下門嗎？）
+183|count|[kaʊnt]|v.|數數、計算|My little cousin can count from one to twenty.（我小表弟會從一數到二十。）
+184|country|[ˈkʌntri]|n.|國家、鄉村|Japan is a wonderful country to visit.（日本是一個很棒的旅遊國家。）
+185|course|[kors]|n.|課程、過程、一道菜|I am taking a fun art course this summer.（我今年暑假在上一個有趣的美術課程。）
+186|cousin|[ˈkʌzən]|n.|堂／表兄弟姊妹|My cousin is coming to visit us tonight.（我表哥今晚要來拜訪我們。）
+187|cover|[ˈkʌvɚ]|v. / n.|覆蓋、涵蓋；封面、蓋子|(v.) White snow covered the whole mountain top.（白雪覆蓋了整個山頂。）<br>(n.) That storybook has a very colorful cover.（那本故事書有一個色彩繽紛的封面。）
+188|cow|[kaʊ]|n.|母牛、乳牛|We saw a black and white cow on the farm.（我們在農場看到一頭黑白相間的乳牛。）
+189|crazy|[ˈkrezi]|adj.|瘋狂的、著迷的|My friend is crazy about baseball games.（我朋友對棒球比賽非常著迷。）
+190|cream|[krim]|n.|奶油、乳霜|She put fresh cream on the warm pie.（她在溫熱的派上加了鮮奶油。）
+191|cross|[krɔs]|v. / n.|穿越、畫叉；十字|(v.) Look both ways before you cross the road.（過馬路前要先看左右兩邊。）<br>(n.) There is a red cross on the hospital.（醫院上有一個紅十字。）
+192|cry|[kraɪ]|v. / n.|哭泣、大喊|(v.) The hungry baby began to cry loudly.（肚子餓的寶寶開始大聲哭泣。）<br>(n.) We heard a loud cry for help outside.（我們聽到外面傳來一聲大喊救命。）
+193|culture|[ˈkʌltʃɚ]|n.|文化|I enjoy learning about Japanese food and culture.（我喜歡了解日本的食物和文化。）
+194|cup|[kʌp]|n.|杯子|May I have a cup of hot tea?（我可以來一杯熱茶嗎？）
+195|cut|[kʌt]|v. / n.|切、割、剪；傷口|(v.) She used a knife to cut the apple.（她用刀子切蘋果。）<br>(n.) He has a small cut on his finger.（他的手指上有一個小傷口。）
+196|cute|[kjut]|adj.|可愛的|That small puppy in the yard is so cute.（院子裡那隻小狗真可愛。）
+197|dad / daddy|[dæd / ˈdædi]|n.|爸爸|My dad drives me to school on rainy days.（下雨天我爸爸會開車載我上學。）
+198|dance|[dæns]|v. / n.|跳舞；舞蹈|(v.) They love to dance to pop music.（他們喜歡跟著流行音樂跳舞。）<br>(n.) We watched a wonderful traditional dance yesterday.（我們昨天看了一場精彩的傳統舞蹈。）
+199|dangerous|[ˈdendʒərəs]|adj.|危險的|Swimming in the deep river is very dangerous.（在深河裡游泳非常危險。）
+200|dark|[dɑrk]|adj. / n.|黑暗的、深色的；黑暗|(adj.) It gets dark early in the winter.（冬天很早就天黑了。）<br>(n.) My little sister is afraid of the dark.（我妹妹怕黑。）
+201|date|[det]|n. / v.|日期、約會；與……約會|(n.) What is the date of your birthday?（你的生日是幾月幾號？）<br>(v.) My brother started to date his classmate.（我哥哥開始和他的同學約會。）
+202|daughter|[ˈdɔtɚ]|n.|女兒|Mr. Lin has a cute little daughter.（林先生有一個可愛的小女兒。）
+203|day|[de]|n.|日子、一天、白天|We had a wonderful day at the beach.（我們在海邊度過了美好的一天。）
+204|dead|[dɛd]|adj.|死的、沒電的|My phone battery is dead right now.（我的手機現在沒電了。）
+205|dear|[dɪr]|adj.|親愛的、昂貴的|My dear friend, thank you for your help.（親愛的朋友，謝謝你的幫忙。）
+206|December|[dɪˈsɛmbɚ]|n.|十二月|Christmas is in December every year.（聖誕節在每年的十二月。）
+207|decide|[dɪˈsaɪd]|v.|決定|I cannot decide which book to buy.（我無法決定要買哪一本書。）
+208|deep|[dip]|adj. / adv.|深的；深深地|(adj.) Be careful because the lake is very deep.（小心，因為這個湖非常深。）<br>(adv.) The brave diver went deep into the sea.（勇敢的潛水員潛入大海深處。）
+209|delicious|[dɪˈlɪʃəs]|adj.|美味的、好吃的|My mom makes delicious beef noodles.（我媽媽煮的牛肉麵很好吃。）
+210|dentist|[ˈdɛntɪst]|n.|牙醫|I need to see a dentist this Friday.（我這星期五需要去看牙醫。）
+211|desk|[dɛsk]|n.|書桌、辦公桌|Please keep your desk clean and tidy.（請保持你的書桌乾淨整齊。）
+212|dictionary|[ˈdɪkʃəˌnɛri]|n.|字典|You can look up new words in a dictionary.（你可以在字典裡查新單字。）
+213|die|[daɪ]|v.|死亡|Plants will die if they have no water.（植物如果沒有水就會死掉。）
+214|different|[ˈdɪfərənt]|adj.|不同的|My sister and I like different kinds of music.（我和姊姊喜歡不同種類的音樂。）
+215|difficult|[ˈdɪfəˌkʌlt]|adj.|困難的|This math problem is too difficult for me.（這題數學對我來說太難了。）
+216|dinner|[ˈdɪnɚ]|n.|晚餐|We usually eat dinner together at seven.（我們通常七點一起吃晚餐。）
+217|dirty|[ˈdɝti]|adj.|髒的|Wash your dirty hands before you eat.（吃飯前要把髒手洗乾淨。）
+218|dish|[dɪʃ]|n.|盤子、一道菜|This chicken soup is my favorite dish.（這道雞湯是我最喜歡的菜。）
+219|do|[du]|v. / aux.|做；助動詞|(v.) I always do my homework after dinner.（我總是在晚餐後寫功課。）<br>(aux.) Do you like eating spicy noodles?（你喜歡吃辣麵嗎？）
+220|doctor|[ˈdɑktɚ]|n.|醫生、博士|She wants to be a doctor in the future.（她未來想當一名醫生。）
+221|dog|[dɔg]|n.|狗|Our dog loves running in the park.（我們的狗很喜歡在公園裡奔跑。）
+222|doll|[dɑl]|n.|洋娃娃、玩偶|The little girl is playing with her doll.（小女孩正在玩她的洋娃娃。）
+223|dollar|[ˈdɑlɚ]|n.|元（美元、台幣等）|This notebook costs only one dollar.（這本筆記本只要一塊美元。）
+224|door|[dor]|n.|門|Please close the door when you leave.（你離開時請把門關上。）
+225|down|[daʊn]|adv. / prep.|向下、在下方|(adv.) Please sit down and open your books.（請坐下並打開你們的書。）<br>(prep.) He ran quickly down the long stairs.（他快速跑下長長的樓梯。）
+226|draw|[drɔ]|v.|畫、拉、平手|Tom likes to draw animals in art class.（湯姆喜歡在美術課畫動物。）
+227|dream|[drim]|n. / v.|夢想、夢；做夢|(n.) Her biggest dream is to become a doctor.（她最大的夢想是成為一名醫生。）<br>(v.) I often dream about flying in the sky.（我常常夢到在天空中飛翔。）
+228|dress|[drɛs]|n. / v.|洋裝；穿衣|(n.) She wore a pretty pink dress today.（她今天穿了一件漂亮的粉紅色洋裝。）<br>(v.) Little kids learn to dress themselves early.（小孩子很早就學會自己穿衣服。）
+229|drink|[drɪŋk]|v. / n.|喝；飲料|(v.) You should drink plenty of water every day.（你每天應該喝足夠的水。）<br>(n.) Would you like a cold drink now?（你現在想要來杯冷飲嗎？）
+230|drive|[draɪv]|v. / n.|開車、駕駛；兜風|(v.) My father drives me to school every morning.（我爸爸每天早上開車載我上學。）<br>(n.) Let's go for a drive along the coast.（我們去沿著海岸兜風吧。）
+231|driver|[ˈdraɪvɚ]|n.|司機、駕駛|The bus driver greeted everyone with a smile.（公車司機面帶微笑向每個人打招呼。）
+232|drop|[drɑp]|v. / n.|掉落、放棄；水滴|(v.) Be careful not to drop your phone.（小心不要把你的手機弄掉了。）<br>(n.) A drop of rain fell on my nose.（一滴雨落在我的鼻子上。）
+233|drum|[drʌm]|n.|鼓|Jack plays the drum in our school band.（傑克在我們學校樂團裡打鼓。）
+234|dry|[draɪ]|adj. / v.|乾的；弄乾|(adj.) The weather in the desert is very dry.（沙漠裡的天氣非常乾燥。）<br>(v.) Use this towel to dry your wet hair.（用這條毛巾把你的濕頭髮擦乾。）
+235|duck|[dʌk]|n.|鴨子|A white duck is swimming in the pond.（一隻白色的鴨子正在池塘裡游泳。）
+236|dumpling|[ˈdʌmplɪŋ]|n.|水餃|My grandma makes the best pork dumplings.（我奶奶包的豬肉水餃最好吃。）
+237|during|[ˈdʊrɪŋ]|prep.|在……期間|Please do not talk during the movie.（看電影期間請不要說話。）
+238|each|[itʃ]|adj. / pron.|每一個（的）|(adj.) Each student gets a free notebook today.（今天每位學生都會拿到一本免費筆記本。）<br>(pron.) Each of the girls drew a lovely picture.（女孩們每個人都畫了一幅可愛的畫。）
+239|ear|[ɪr]|n.|耳朵|The rabbit has two long white ears.（這隻兔子有兩隻長長的白耳朵。）
+240|early|[ˈɝli]|adj. / adv.|早的；早地|(adj.) We caught the early train to Kaohsiung.（我們搭上了去高雄的早班火車。）<br>(adv.) She always arrives at school very early.（她總是提早很多到學校。）
+241|earth|[ɝθ]|n.|地球、泥土|We must work together to protect the earth.（我們必須一起努力保護地球。）
+242|east|[ist]|n. / adj. / adv.|東方（的）|(n.) The sun rises in the east every morning.（太陽每天早上從東方升起。）<br>(adj.) A strong east wind blew all night.（強勁的東風吹了一整晚。）<br>(adv.) Drive east for five miles to the beach.（往東開五英里就能到達海灘。）
+243|easy|[ˈizi]|adj.|容易的、簡單的|The English test was very easy today.（今天的英文考試非常簡單。）
+244|eat|[it]|v.|吃|I usually eat bread and eggs for breakfast.（我早餐通常吃麵包和蛋。）
+245|egg|[ɛg]|n.|蛋|She ate a boiled egg this morning.（她今天早上吃了一顆水煮蛋。）
+246|eight|[et]|num.|八|Our first class starts at eight o'clock.（我們的第一節課八點開始。）
+247|eighteen|[ˌeˈtin]|num.|十八|My older brother is eighteen years old.（我哥哥今年十八歲。）
+248|eighth|[etθ]|num.|第八|We are in the eighth grade this year.（我們今年念八年級。）
+249|eighty|[ˈeti]|num.|八十|My grandfather is eighty years old now.（我爺爺現在八十歲了。）
+250|elephant|[ˈɛləfənt]|n.|大象|The elephant at the zoo has big ears.（動物園裡的大象有大耳朵。）
+251|eleven|[ɪˈlɛvən]|num.|十一|There are eleven players on a soccer team.（一支足球隊有十一名球員。）
+252|else|[ɛls]|adv. / adj.|其他的、另外的|(adv.) Where else would you like to go?（你還想去其他哪裡？）<br>(adj.) Ask someone else to help carry the box.（請其他人幫忙搬這個箱子。）
+253|e-mail / email|[ˈiˌmel]|n. / v.|電子郵件；寄電郵|(n.) I received an email from my pen pal.（我收到一封筆友寄來的電子郵件。）<br>(v.) Please email me the photos tonight.（請今晚把照片寄電子郵件給我。）
+254|end|[ɛnd]|n. / v.|結束、末端|(n.) Everyone cried at the end of the movie.（電影結尾時每個人都哭了。）<br>(v.) Our English class will end at four o'clock.（我們的英文課將在四點結束。）
+255|English|[ˈɪŋglɪʃ]|n. / adj.|英文、英國人；英國的|(n.) We study English five times a week.（我們每週上五次英文課。）<br>(adj.) Mr. Brown is our new English teacher.（布朗先生是我們的新英文老師。）
+256|enjoy|[ɪnˈdʒɔɪ]|v.|享受、喜愛|I really enjoy reading comic books at home.（我真的很喜歡在家看漫畫書。）
+257|enough|[ɪˈnʌf]|adj. / adv. / pron.|足夠的；足夠地|(adj.) We do not have enough time to finish.（我們沒有足夠的時間完成。）<br>(adv.) This box is light enough for me to lift.（這個箱子夠輕，我抬得起來。）<br>(pron.) Thank you, I have eaten enough already.（謝謝，我已經吃得夠多了。）
+258|enter|[ˈɛntɚ]|v.|進入、參加|Please knock before you enter the room.（進入房間前請先敲門。）
+259|eraser|[ɪˈresɚ]|n.|橡皮擦|May I borrow your eraser for a minute?（我可以借用一下你的橡皮擦嗎？）
+260|even|[ˈivən]|adv.|甚至、即使|Even little kids can play this simple game.（連小孩子都會玩這個簡單的遊戲。）
+261|evening|[ˈivnɪŋ]|n.|傍晚、晚上|We often take a walk in the evening.（我們傍晚常去散步。）
+262|ever|[ˈɛvɚ]|adv.|曾經、永遠|Have you ever been to Japan before?（你以前曾經去過日本嗎？）
+263|every|[ˈɛvri]|adj.|每一個的|I brush my teeth every morning and night.（我每天早晚都會刷牙。）
+264|everyone|[ˈɛvriˌwʌn]|pron.|每個人、大家|Everyone in our class likes our new teacher.（我們班上每個人都喜歡我們的新老師。）
+265|everything|[ˈɛvriˌθɪŋ]|pron.|每一件事、一切|Everything in this small shop is very cheap.（這家小店裡的每一樣東西都很便宜。）
+266|exam|[ɪgˈzæm]|n.|考試|I studied hard for the final math exam.（我為了數學期末考非常努力讀書。）
+267|example|[ɪgˈzæmpəl]|n.|例子、榜樣|Can you give me an example of that?（你可以給我一個那樣的例子嗎？）
+268|except|[ɪkˈsɛpt]|prep.|除……之外|Everyone came to the party except Ben.（除了班以外，大家都來參加派對了。）
+269|excited|[ɪkˈsaɪtɪd]|adj.|感到興奮的|The students are excited about the school trip.（學生們對校外教學感到很興奮。）
+270|excuse|[ɪkˈskjuz / ɪkˈskjus]|n. / v.|藉口；原諒|(n.) Being tired is not a good excuse.（太累並不是一個好藉口。）<br>(v.) Please excuse me for being late today.（請原諒我今天遲到了。）
+271|exercise|[ˈɛksɚˌsaɪz]|n. / v.|運動、練習|(n.) Regular exercise keeps your body strong and healthy.（規律運動能讓你的身體強壯健康。）<br>(v.) My grandparents exercise in the park every morning.（我祖父母每天早上都在公園運動。）
+272|expensive|[ɪkˈspɛnsɪv]|adj.|昂貴的|That new smartphone is too expensive for me.（那支新智慧型手機對我來說太貴了。）
+273|experience|[ɪkˈspɪriəns]|n. / v.|經驗、經歷；體驗|(n.) Camping in the mountains was a great experience.（在山上露營是一次很棒的體驗。）<br>(v.) I want to experience life in another country.（我想體驗另一個國家的生活。）
+274|explain|[ɪkˈsplen]|v.|解釋、說明|Our teacher will explain the rules clearly.（我們老師會把規則解釋清楚。）
+275|eye|[aɪ]|n.|眼睛|Close your eyes and make a wish.（閉上你的眼睛許個願吧。）
+276|face|[fes]|n. / v.|臉、表面；面對|(n.) Wash your face with cool water every morning.（每天早上用冷水洗臉。）<br>(v.) We must be brave and face our problems.（我們必須勇敢面對我們的問題。）
+277|fall|[fɔl]|v. / n.|掉落、跌倒；秋天|(v.) Be careful not to fall on the wet floor.（小心不要在濕滑的地板上跌倒。）<br>(n.) The leaves turn red and yellow in fall.（樹葉在秋天會變紅變黃。）
+278|family|[ˈfæməli]|n.|家庭、家人|I love spending weekends with my family.（我喜歡在週末和家人相處。）
+279|famous|[ˈfeməs]|adj.|有名的、著名的|Taipei 101 is a famous building in Taiwan.（台北101是台灣很有名的建築。）
+280|far|[fɑr]|adj. / adv.|遠的；遠地|(adj.) My school is not far from my home.（我的學校離我家不遠。）<br>(adv.) How far can you throw this baseball?（你能把這顆棒球丟多遠？）
+281|farm|[fɑrm]|n.|農場|We saw many cows on my uncle's farm.（我們在叔叔的農場看到很多乳牛。）
+282|farmer|[ˈfɑrmɚ]|n.|農夫|The farmer works hard in the rice fields.（農夫在稻田裡辛勤工作。）
+283|fast|[fæst]|adj. / adv.|快的；快地|(adj.) He is a very fast runner.（他是一位跑得很快的跑者。）<br>(adv.) Don't drive too fast on this road.（在這條路上別開太快。）
+284|fat|[fæt]|adj. / n.|胖的；脂肪|(adj.) My cat is getting a little fat.（我的貓變得有點胖了。）<br>(n.) This milk has very little fat.（這瓶牛奶的脂肪非常少。）
+285|father|[ˈfɑðɚ]|n.|父親、爸爸|My father teaches math at a high school.（我爸爸在一所高中教數學。）
+286|favorite|[ˈfevərɪt]|adj. / n.|最喜愛的（人或物）|(adj.) Blue is my favorite color.（藍色是我最喜歡的顏色。）<br>(n.) This song is an old favorite of mine.（這首歌是我一直以來最喜歡的歌。）
+287|February|[ˈfɛbruˌɛri]|n.|二月|February is the shortest month of the year.（二月是一年中最短的月份。）
+288|feed|[fid]|v.|餵養、飼養|Don't forget to feed the dog after school.（放學後別忘了餵狗。）
+289|feel|[fil]|v.|感覺、摸起來|I feel very happy to see you again.（再次見到你我覺得非常開心。）
+290|few|[fju]|adj. / pron.|很少的、幾乎沒有|(adj.) There are very few students in the room.（教室裡幾乎沒有學生。）<br>(pron.) Few of the students passed the hard test.（幾乎沒有學生通過這場困難的考試。）
+291|fifteen|[ˌfɪfˈtin]|num.|十五|There are fifteen girls in our class.（我們班上有十五位女生。）
+292|fifth|[fɪfθ]|num.|第五|May is the fifth month of the year.（五月是一年中的第五個月。）
+293|fifty|[ˈfɪfti]|num.|五十|This bottle of juice costs fifty dollars.（這瓶果汁要五十元。）
+294|find|[faɪnd]|v.|找到、發現|I cannot find my keys in my bag.（我在包包裡找不到我的鑰匙。）
+295|fine|[faɪn]|adj. / n.|好的、晴朗的；罰款|(adj.) It is a fine day for a picnic.（今天是去野餐的好天氣。）<br>(n.) He had to pay a fine for parking here.（他在這裡停車而必須繳罰款。）
+296|finger|[ˈfɪŋgɚ]|n.|手指|She cut her finger while cutting fruit.（她切水果時不小心割到手指。）
+297|finish|[ˈfɪnɪʃ]|v. / n.|完成、結束|(v.) Please finish your homework before dinner.（請在晚餐前完成你的作業。）<br>(n.) The race had a very exciting finish.（這場比賽的結尾非常精彩。）
+298|fire|[faɪr]|n. / v.|火、火災；開火、開除|(n.) Firefighters quickly put out the big fire.（消防員很快撲滅了這場大火。）<br>(v.) The boss will fire him for being late.（老闆會因為他遲到而開除他。）
+299|first|[fɝst]|num. / adv.|第一；首先|(num.) Today is the first day of school.（今天是開學的第一天。）<br>(adv.) Wash your hands first before you eat.（吃飯前先洗手。）
+300|fish|[fɪʃ]|n. / v.|魚、魚肉；釣魚|(n.) My mom cooked fresh fish for dinner.（我媽媽晚餐煮了新鮮的魚。）<br>(v.) My grandpa likes to fish by the river.（我爺爺喜歡在河邊釣魚。）
+301|five|[faɪv]|num.|五|I have five classes every Tuesday morning.（我每星期二早上有五堂課。）
+302|fix|[fɪks]|v.|修理、固定|My uncle knows how to fix old bikes.（我叔叔知道怎麼修理舊腳踏車。）
+303|floor|[flor]|n.|地板、樓層|Please pick up the paper on the floor.（請把地板上的紙撿起來。）
+304|flower|[ˈflaʊɚ]|n.|花|There are many colorful flowers in the garden.（花園裡有許多五顏六色的花。）
+305|fly|[flaɪ]|v. / n.|飛、放風箏；蒼蠅|(v.) Birds fly south for the winter.（鳥兒冬天會往南飛。）<br>(n.) There is a fly on the kitchen table.（廚房桌上有一隻蒼蠅。）
+306|follow|[ˈfɑlo]|v.|跟隨、遵守、聽懂|Please follow me to the library downstairs.（請跟我到樓下的圖書館去。）
+307|food|[fud]|n.|食物|Taiwan is famous for its delicious street food.（台灣以美味的街頭小吃聞名。）
+308|foot|[fʊt]|n.|腳、英尺（複數 feet）|I hurt my left foot during basketball practice.（我在籃球練習時弄傷了左腳。）
+309|football|[ˈfʊtˌbɔl]|n.|美式足球、足球|The boys play football on the grass field.（男孩們在草地上踢足球。）
+310|for|[fɔr]|prep.|為了、給、持續（時間）|I bought a birthday card for my mom.（我買了一張生日卡片給媽媽。）
+311|forget|[fɚˈgɛt]|v.|忘記|Do not forget to bring your umbrella today.（今天別忘了帶你的雨傘。）
+312|forty|[ˈfɔrti]|num.|四十|There are forty students in that classroom.（那間教室裡有四十名學生。）
+313|four|[for]|num.|四|A square has four equal sides.（正方形有四條等長的邊。）
+314|fourteen|[ˌforˈtin]|num.|十四|My cousin just turned fourteen last week.（我表哥上星期剛滿十四歲。）
+315|fourth|[forθ]|num.|第四|Our classroom is on the fourth floor.（我們的教室在四樓。）
+316|fox|[fɑks]|n.|狐狸|We saw a red fox in the storybook.（我們在故事書裡看到一隻紅狐狸。）
+317|free|[fri]|adj.|自由的、免費的、有空的|Are you free to play tennis this Sunday?（你這星期天有空打網球嗎？）
+318|fresh|[frɛʃ]|adj.|新鮮的、清新的|I love eating fresh fruit in the summer.（我喜歡在夏天吃新鮮水果。）
+319|Friday|[ˈfraɪde]|n.|星期五|We have a music class every Friday afternoon.（我們每星期五下午有音樂課。）
+320|friend|[frɛnd]|n.|朋友|Lisa has been my best friend since elementary school.（莉莎從國小起就是我最好的朋友。）
+321|friendly|[ˈfrɛndli]|adj.|友善的|The people in this small village are friendly.（這個小村莊裡的人都很友善。）
+322|frog|[frɑg]|n.|青蛙|A green frog jumped into the clear pond.（一隻綠色的青蛙跳進了清澈的池塘。）
+323|from|[frʌm]|prep.|從、來自|This postcard is from my pen pal in Canada.（這張明信片是我在加拿大的筆友寄來的。）
+324|front|[frʌnt]|n. / adj.|前面；前面的|(n.) She stood in front of the school gate.（她站在校門前面。）<br>(adj.) Please close the front door tightly.（請把前門關緊。）
+325|fruit|[frut]|n.|水果|Apples and bananas are my favorite kinds of fruit.（蘋果和香蕉是我最喜歡的水果。）
+326|fry|[fraɪ]|v.|油炸、煎、炒|My mom will fry some eggs for breakfast.（我媽媽早餐會煎一些蛋。）
+327|full|[fʊl]|adj.|滿的、飽的|I am very full after that big meal.（吃完那頓大餐後我非常飽。）
+328|fun|[fʌn]|n. / adj.|樂趣、好玩的事；有趣的|(n.) We had a lot of fun at the park.（我們在公園玩得很開心。）<br>(adj.) Playing basketball with friends is very fun.（和朋友打籃球非常有趣。）
+329|funny|[ˈfʌni]|adj.|好笑的、滑稽的|He told a funny joke in class today.（他今天在班上講了一個好笑的笑話。）
+330|future|[ˈfjutʃɚ]|n. / adj.|未來；未來的|(n.) I want to be a doctor in the future.（我未來想當一名醫生。）<br>(adj.) We must make plans for our future jobs.（我們必須為未來的工作做規劃。）
+331|game|[gem]|n.|遊戲、比賽|Our school won the basketball game last night.（我們學校昨晚贏了籃球比賽。）
+332|garbage|[ˈgɑrbɪdʒ]|n.|垃圾|Please take out the garbage after dinner.（晚餐後請把垃圾拿出去倒。）
+333|garden|[ˈgɑrdən]|n.|花園、菜園|My grandma grows vegetables in her back garden.（我奶奶在後院菜園種蔬菜。）
+334|get|[gɛt]|v.|得到、變成、到達|I usually get home around six o'clock.（我通常六點左右回到家。）
+335|gift|[gɪft]|n.|禮物、天賦|Thank you for the lovely birthday gift.（謝謝你送的可愛生日禮物。）
+336|girl|[gɝl]|n.|女孩|The girl next to me is from Taichung.（我旁邊的女孩來自台中。）
+337|give|[gɪv]|v.|給、贈送|Please give this note to your English teacher.（請把這張紙條交給你的英文老師。）
+338|glad|[glæd]|adj.|高興的、樂意的|I am glad that you passed the test.（我很高興你通過了考試。）
+339|glass|[glæs]|n.|玻璃、玻璃杯；眼鏡（glasses）|She drank a glass of cold milk.（她喝了一杯冰牛奶。）
+340|go|[go]|v.|去、走|Let's go to the movies this Saturday afternoon.（我們這星期六下午去看電影吧。）
+341|gold|[gold]|n. / adj.|黃金；金色的|(n.) The ring is made of pure gold.（這枚戒指是純金做的。）<br>(adj.) She won a gold medal in swimming.（她在游泳比賽中贏得了一面金牌。）
+342|good|[gʊd]|adj.|好的、擅長的|Reading books is a very good habit.（閱讀書籍是一個非常好的習慣。）
+343|goodbye|[gʊdˈbaɪ]|interj. / n.|再見|(interj.) Goodbye! See you tomorrow at school.（再見！明天學校見。）<br>(n.) He waved and said a quick goodbye.（他揮了揮手，匆忙道別。）
+344|goose|[gus]|n.|鵝（複數 geese）|A big white goose walked across the road.（一隻白色的大鵝走過馬路。）
+345|grade|[gred]|n.|年級、成績、分數|He got a good grade on his science test.（他的自然考試拿到了好成績。）
+346|gram|[græm]|n.|公克|This chocolate bar weighs about fifty grams.（這條巧克力重約五十公克。）
+347|grandfather|[ˈgrændˌfɑðɚ]|n.|祖父、外公|My grandfather likes to drink hot tea every morning.（我爺爺每天早上都喜歡喝熱茶。）
+348|grandmother|[ˈgrændˌmʌðɚ]|n.|祖母、外婆|We visit my grandmother in Tainan every summer.（我們每年夏天都會去台南探望外婆。）
+349|grandparent|[ˈgrændˌpɛrənt]|n.|祖父母、外祖父母|She loves cooking dinner with her grandparents.（她喜歡和祖父母一起煮晚餐。）
+350|grape|[grep]|n.|葡萄|These purple grapes are sweet and juicy.（這些紫葡萄又甜又多汁。）
+351|grass|[græs]|n.|草、草地|Please do not walk on the green grass.（請不要踐踏綠色草地。）
+352|gray|[gre]|adj. / n.|灰色的；灰色|(adj.) Look at those gray clouds in the sky.（看天上那些灰色的雲。）<br>(n.) Gray is a calm and simple color.（灰色是一種沉穩又簡約的顏色。）
+353|great|[gret]|adj.|很棒的、偉大的|You did a great job on your report.（你的報告做得非常棒。）
+354|green|[grin]|adj. / n.|綠色的；綠色|(adj.) The trees have bright green leaves now.（這些樹現在長滿了翠綠的葉子。）<br>(n.) Green is my sister's favorite color.（綠色是我姊姊最喜歡的顏色。）
+355|ground|[graʊnd]|n.|地面、場地|The wet leaves covered the ground after the storm.（暴風雨過後濕樹葉鋪滿了地面。）
+356|group|[grup]|n.|群組、團體|Our teacher divided us into four small groups.（老師把我們分成四個小組。）
+357|grow|[gro]|v.|生長、成長、種植|My parents grow roses in the front yard.（我父母在前院種玫瑰花。）
+358|guess|[gɛs]|v. / n.|猜、猜測|(v.) Can you guess my age right now?（你能猜出我現在幾歲嗎？）<br>(n.) Take a guess at what is in the box.（猜猜看盒子裡有什麼。）
+359|guest|[gɛst]|n.|客人、來賓|We prepared tea and fruit for our guests.（我們為客人準備了茶和水果。）
+360|guitar|[gɪˈtɑr]|n.|吉他|My brother is learning to play the guitar.（我哥哥正在學彈吉他。）
+361|guy|[gaɪ]|n.|傢伙、人|Who is that tall guy over there?（那邊那個高個子男生是誰？）
+362|gym|[dʒɪm]|n.|體育館、健身房|We have PE class in the school gym today.（我們今天在學校體育館上體育課。）
+363|hair|[hɛr]|n.|頭髮、毛髮|My sister has long black hair.（我姊姊有一頭長長的黑髮。）
+364|half|[hæf]|n. / adj. / adv.|一半（的）|(n.) Please cut the apple in half.（請把蘋果切成一半。）<br>(adj.) I waited for half an hour outside.（我在外面等了半個小時。）<br>(adv.) The movie was already half over.（電影已經演完一半了。）
+365|hamburger|[ˈhæmbɝgɚ]|n.|漢堡|He ordered a cheese hamburger and some fries.（他點了一個起司漢堡和一些薯條。）
+366|hand|[hænd]|n. / v.|手；遞交|(n.) Raise your right hand if you know.（如果你知道就舉起右手。）<br>(v.) Please hand me that blue pen.（請把那支藍筆遞給我。）
+367|happen|[ˈhæpən]|v.|發生|What happened to your bike yesterday afternoon?（你昨天下午的腳踏車怎麼了？）
+368|happy|[ˈhæpi]|adj.|快樂的、高興的|I am happy to share my snacks with you.（我很開心和你分享我的零食。）
+369|hard|[hɑrd]|adj. / adv.|困難的、硬的；努力地|(adj.) This math problem is really hard.（這道數學題真的很難。）<br>(adv.) She studies hard for every exam.（她為了每次考試都很努力讀書。）
+370|hat|[hæt]|n.|帽子|Wear a hat to stay cool in the sun.（在大太陽下戴頂帽子保持涼爽。）
+371|hate|[het]|v. / n.|討厭、憎恨|(v.) I hate waking up early on rainy days.（我討厭在下雨天早起。）<br>(n.) His heart was full of anger and hate.（他的心中充滿了憤怒與憎恨。）
+372|have|[hæv]|v. / aux.|有、吃、喝；助動詞|(v.) I have two dogs and one cat.（我養了兩隻狗和一隻貓。）<br>(aux.) We have finished all our classwork today.（我們今天已經完成所有課堂作業了。）
+373|he|[hi]|pron.|他|He plays basketball with his friends after school.（他放學後會和朋友打籃球。）
+374|head|[hɛd]|n. / v.|頭、領導人；朝……前進|(n.) Put a warm hat on your head.（在你的頭上戴頂溫暖的帽子。）<br>(v.) Let's head home before it gets dark.（天黑之前我們先回家吧。）
+375|healthy|[ˈhɛlθi]|adj.|健康的|Eating vegetables every day helps you stay healthy.（每天吃蔬菜有助於保持健康。）
+376|hear|[hɪr]|v.|聽見、聽說|I can hear birds singing outside my window.（我聽得見窗外鳥兒在唱歌。）
+377|heart|[hɑrt]|n.|心臟、內心、愛心|She drew a red heart on the birthday card.（她在生日卡片上畫了一顆紅色的愛心。）
+378|heavy|[ˈhɛvi]|adj.|重的、大量的|This box of old books is very heavy.（這箱舊書非常重。）
+379|hello|[həˈlo]|interj.|哈囉、你好|Always say hello to your teachers at school.（在學校要記得向老師問好。）
+380|help|[hɛlp]|v. / n.|幫助、幫忙|(v.) Can you help me carry these books?（你能幫我搬這些書嗎？）<br>(n.) Thank you so much for your kind help.（非常感謝你熱心的幫忙。）
+381|her|[hɝ]|pron. / adj.|她（受格）；她的|(pron.) I saw her at the library yesterday.（我昨天在圖書館看到她。）<br>(adj.) She forgot to bring her umbrella today.（她今天忘了帶她的雨傘。）
+382|here|[hɪr]|adv.|這裡、在這裡|Please put your school bags right here.（請把你們的書包放在這裡。）
+383|hi|[haɪ]|interj.|嗨、你好|She smiled and said hi to me.（她微笑著跟我打招呼說嗨。）
+384|hide|[haɪd]|v.|躲藏、隱藏|The shy cat likes to hide under the bed.（這隻害羞的貓喜歡躲在床底下。）
+385|high|[haɪ]|adj. / adv.|高的；高地|(adj.) That mountain is very high and steep.（那座山非常高又陡峭。）<br>(adv.) The kite flew high into the sky.（風箏高高地飛向天空。）
+386|hill|[hɪl]|n.|小山丘|We walked up the hill to watch the sunset.（我們走上小山丘看夕陽。）
+387|him|[hɪm]|pron.|他（受格）|I saw him at the bookstore yesterday.（我昨天在書店看到他。）
+388|his|[hɪz]|adj. / pron.|他的|(adj.) Tom lost his new bicycle yesterday.（湯姆昨天弄丟了他的新腳踏車。）<br>(pron.) My backpack is blue, and his is black.（我的背包是藍色的，而他的是黑色的。）
+389|history|[ˈhɪstəri]|n.|歷史|History is one of my favorite subjects at school.（歷史是我在學校最喜歡的科目之一。）
+390|hit|[hɪt]|v. / n.|打、撞擊；熱門事物|(v.) He hit the baseball over the fence.（他把棒球打過了全壘打牆。）<br>(n.) That new song became a big hit.（那首新歌成了大熱門。）
+391|hobby|[ˈhɑbi]|n.|嗜好、興趣|Collecting stamps is my grandfather's favorite hobby.（集郵是我爺爺最喜歡的嗜好。）
+392|hold|[hold]|v.|拿著、舉辦、容納|Please hold my books while I tie my shoes.（我綁鞋帶時請幫我拿一下書。）
+393|hole|[hol]|n.|洞、孔|There is a small hole in my sock.（我的襪子破了一個小洞。）
+394|holiday|[ˈhɑləˌde]|n.|假日、節日|We plan to visit Hualien during the holiday.（我們計畫在假日去花蓮玩。）
+395|home|[hom]|n. / adv.|家；在家、回家|(n.) My home is near the train station.（我家在火車站附近。）<br>(adv.) What time did you get home last night?（你昨晚幾點回家的？）
+396|homework|[ˈhomˌwɝk]|n.|家庭作業|I need to finish my English homework tonight.（我今晚需要完成我的英文作業。）
+397|honest|[ˈɑnɪst]|adj.|誠實的|An honest person always tells the truth.（誠實的人總是說實話。）
+398|honey|[ˈhʌni]|n.|蜂蜜、親愛的|I like to add honey to my hot tea.（我喜歡在熱茶裡加蜂蜜。）
+399|hope|[hop]|v. / n.|希望|(v.) I hope you have a great weekend.（我希望你週末過得愉快。）<br>(n.) Never lose hope when things get hard.（事情變得困難時千萬別失去希望。）
+400|horse|[hɔrs]|n.|馬|The brown horse is running across the green field.（那匹棕色的馬正在綠色田野上奔跑。）
+401|hospital|[ˈhɑspɪtəl]|n.|醫院|My aunt works as a doctor at that hospital.（我阿姨在那家醫院當醫生。）
+402|hot|[hɑt]|adj.|熱的、辣的、熱門的|It is very hot in Taiwan during the summer.（台灣夏天非常熱。）
+403|hot dog|[ˈhɑt ˌdɔg]|n.|熱狗|Tom bought a hot dog at the night market.（湯姆在夜市買了一根熱狗。）
+404|hotel|[hoˈtɛl]|n.|飯店、旅館|We stayed at a clean hotel near the beach.（我們住在海邊附近一家乾淨的飯店。）
+405|hour|[aʊr]|n.|小時|It takes one hour to get there by bus.（搭公車到那裡需要一個小時。）
+406|house|[haʊs]|n.|房子、住宅|They live in a big house with a garden.（他們住在一棟有花園的大房子裡。）
+407|housework|[ˈhaʊsˌwɝk]|n.|家事|Everyone in my family helps do the housework.（我們家的每個人都會幫忙做家事。）
+408|how|[haʊ]|adv.|如何、怎樣、多麼|How do you go to school every morning?（你每天早上怎麼去上學？）
+409|however|[haʊˈɛvɚ]|adv.|然而、無論如何|It rained heavily; however, we still enjoyed our trip.（雨下得很大，不過我們還是很享受這趟旅程。）
+410|hug|[hʌg]|v. / n.|擁抱|(v.) She ran to hug her mother tightly.（她跑過去緊緊抱住她的媽媽。）<br>(n.) Give me a big hug before you leave.（你離開前給我一個大擁抱。）
+411|hundred|[ˈhʌndrəd]|num.|百|There are two hundred students in our grade.（我們年級有兩百位學生。）
+412|hungry|[ˈhʌŋgri]|adj.|飢餓的|I am really hungry after the basketball game.（打完籃球賽後我非常餓。）
+413|hunt|[hʌnt]|v.|打獵、搜尋|Lions usually hunt for food at night.（獅子通常在晚上獵捕食物。）
+414|hurry|[ˈhɝi]|v. / n.|趕快、匆忙|(v.) Hurry up, or we will miss the bus.（快點，不然我們會錯過公車。）<br>(n.) Sorry, I am in a hurry right now.（抱歉，我現在很趕時間。）
+415|hurt|[hɝt]|v. / adj.|傷害、疼痛；受傷的|(v.) Be careful not to hurt your knee.（小心別傷到你的膝蓋。）<br>(adj.) Luckily, nobody was hurt in the accident.（幸運的是，這場意外中沒有人受傷。）
+416|husband|[ˈhʌzbənd]|n.|丈夫|Her husband cooks delicious breakfast every Sunday morning.（她丈夫每個星期天早上都會做美味的早餐。）
+417|I|[aɪ]|pron.|我|I like reading comic books in my free time.（我空閒的時候喜歡看漫畫書。）
+418|ice|[aɪs]|n.|冰、冰塊|Please put some ice in my black tea.（請在我的紅茶裡加一些冰塊。）
+419|ice cream|[ˈaɪs ˌkrim]|n.|冰淇淋|Chocolate ice cream is my favorite summer treat.（巧克力冰淇淋是我最愛的夏日點心。）
+420|idea|[aɪˈdiə]|n.|點子、主意、想法|That is a great idea for our class party.（這對我們的班級派對來說真是個好點子。）
+421|if|[ɪf]|conj.|如果、是否|We will stay home if it rains tomorrow.（如果明天下雨，我們就待在家裡。）
+422|important|[ɪmˈpɔrtənt]|adj.|重要的|Getting enough sleep is very important for students.（對學生來說，充足的睡眠非常重要。）
+423|in|[ɪn]|prep. / adv.|在……裡面、穿著|(prep.) The keys are in my school bag.（鑰匙在我的書包裡。）<br>(adv.) Please come in and take a seat.（請進來坐吧。）
+424|inside|[ɪnˈsaɪd]|prep. / adv. / n.|在……裡面；內部|(prep.) There is a gift inside the box.（盒子裡面有一份禮物。）<br>(adv.) It is raining, so let's stay inside.（下雨了，所以我們待在裡面吧。）<br>(n.) The inside of the house looks very clean.（房子的內部看起來非常乾淨。）
+425|interest|[ˈɪntrɪst]|n. / v.|興趣、利息；使感興趣|(n.) She has a strong interest in music.（她對音樂有濃厚的興趣。）<br>(v.) Science books really interest my little brother.（科學書籍非常吸引我弟弟。）
+426|interesting|[ˈɪntrɪstɪŋ]|adj.|有趣的|This science museum has many interesting things to see.（這座科學博物館有很多有趣的東西可以看。）
+427|Internet|[ˈɪntɚˌnɛt]|n.|網際網路|We can find a lot of information on the Internet.（我們可以在網際網路上找到很多資訊。）
+428|into|[ˈɪntu]|prep.|進入……裡面、成為|The boy jumped into the swimming pool happily.（那個男孩開心地跳進了游泳池裡。）
+429|invite|[ɪnˈvaɪt]|v.|邀請|Did you invite Kevin to your birthday party?（你有邀請凱文來你的生日派對嗎？）
+430|island|[ˈaɪlənd]|n.|島嶼|Taiwan is a beautiful island with many high mountains.（台灣是一座有許多高山的美麗島嶼。）
+431|it|[ɪt]|pron.|它、牠|Look at that cute dog; it is so friendly.（看那隻可愛的狗，牠好親切喔。）
+432|its|[ɪts]|adj.|它的、牠的|The cat is licking its paws on the sofa.（那隻貓正在沙發上舔牠的爪子。）
+433|itself|[ɪtˈsɛlf]|pron.|它自己、牠自己|The door closed by itself because of the wind.（門因為風的關係自己關起來了。）
+434|jacket|[ˈdʒækɪt]|n.|夾克、外套|Put on your jacket before you go out.（出門前記得穿上你的外套。）
+435|January|[ˈdʒænjuˌɛri]|n.|一月|January is the first month of the year.（一月是一年的第一個月。）
+436|Japan|[dʒəˈpæn]|n.|日本|My family plans to visit Japan next winter.（我們家計畫明年冬天去日本玩。）
+437|jeans|[dʒinz]|n.|牛仔褲|Mark likes wearing blue jeans and a white T-shirt.（馬克喜歡穿藍色牛仔褲配白色 T 恤。）
+438|job|[dʒɑb]|n.|工作、職業|My older sister just found a new job.（我姊姊剛找到一份新工作。）
+439|join|[dʒɔɪn]|v.|加入、參加|Would you like to join our guitar club?（你想加入我們的吉他社嗎？）
+440|joke|[dʒok]|n. / v.|笑話；開玩笑|(n.) He told a funny joke in class.（他在課堂上講了一個好笑的笑話。）<br>(v.) Don't be mad; I was only joking.（別生氣，我只是在開玩笑。）
+441|juice|[dʒus]|n.|果汁|I drink a glass of orange juice every morning.（我每天早上都喝一杯柳橙汁。）
+442|July|[dʒʊˈlaɪ]|n.|七月|Our summer vacation usually starts in July.（我們的暑假通常在七月開始。）
+443|jump|[dʒʌmp]|v. / n.|跳、跳躍|(v.) The dog can jump over the low wall.（這隻狗能跳過那道矮牆。）<br>(n.) He won the high jump at school.（他在學校贏得了跳高比賽。）
+444|June|[dʒun]|n.|六月|The weather in June is often warm and rainy.（六月的天氣通常溫暖又多雨。）
+445|just|[dʒʌst]|adv.|只是、剛才、正好|I just finished my math homework five minutes ago.（我五分鐘前才剛寫完數學作業。）
+446|keep|[kip]|v.|保持、飼養、保存|Please keep quiet when you are in the library.（你在圖書館的時候請保持安靜。）
+447|key|[ki]|n.|鑰匙、關鍵、按鍵|I cannot open the door without my house key.（沒有家裡的鑰匙，我打不開門。）
+448|kick|[kɪk]|v. / n.|踢|(v.) Kick the soccer ball to me now!（現在把足球踢給我！）<br>(n.) She scored a goal with a strong kick.（她用一記強力的射門進球了。）
+449|kid|[kɪd]|n. / v.|小孩；開玩笑|(n.) Every kid in the park was smiling.（公園裡的每個小孩都在笑。）<br>(v.) Are you kidding me right now?（你現在是在跟我開玩笑嗎？）
+450|kill|[kɪl]|v.|殺死、消磨|Cold weather can kill many young plants in winter.（冬天寒冷的天氣可能會凍死許多幼苗。）
+451|kind|[kaɪnd]|n. / adj.|種類；仁慈的、親切的|(n.) What kind of fruit do you like?（你喜歡哪一種水果？）<br>(adj.) Our English teacher is very kind to us.（我們的英文老師對我們非常親切。）
+452|king|[kɪŋ]|n.|國王|The king lived in a large castle long ago.（很久以前，國王住在一座大城堡裡。）
+453|kiss|[kɪs]|v. / n.|親吻|(v.) She kissed her baby on the cheek.（她親了寶寶的臉頰。）<br>(n.) Mom gave me a goodnight kiss.（媽媽給了我一個晚安吻。）
+454|kitchen|[ˈkɪtʃən]|n.|廚房|Dad is making beef soup in the kitchen now.（爸爸現在正在廚房裡煮牛肉湯。）
+455|kite|[kaɪt]|n.|風箏|We flew a colorful kite at the park yesterday.（我們昨天在公園放了一個彩色的風箏。）
+456|knee|[ni]|n.|膝蓋|She hurt her right knee when she was running.（她在跑步的時候傷到了右膝蓋。）
+457|knife|[naɪf]|n.|刀子（複數 knives）|Be careful when you cut apples with a knife.（你用刀子切蘋果的時候要小心。）
+458|knock|[nɑk]|v. / n.|敲、撞擊|(v.) Please knock before you enter the room.（進房間前請先敲門。）<br>(n.) I heard a loud knock on the door.（我聽到門上有很大聲的敲門聲。）
+459|know|[no]|v.|知道、認識|Do you know the answer to this English question?（你知道這題英文問題的答案嗎？）
+460|lake|[lek]|n.|湖泊|We rode bikes around the peaceful lake this morning.（我們今天早上繞著寧靜的湖泊騎腳踏車。）
+461|land|[lænd]|n. / v.|陸地、土地；降落|(n.) The farmers work hard on this land.（農夫們在這片土地上辛勤工作。）<br>(v.) Our plane will land in ten minutes.（我們的飛機將在十分鐘後降落。）
+462|language|[ˈlæŋgwɪdʒ]|n.|語言|English is a useful language around the world.（英文在世界各地都是一種很有用的語言。）
+463|large|[lɑrdʒ]|adj.|大的、廣大的|There is a large bookstore across from my school.（我們學校對面有一家大型書店。）
+464|last|[læst]|adj. / adv. / v.|最後的、上一個的；持續|(adj.) We went to the zoo last Sunday.（我們上個星期天去了動物園。）<br>(adv.) He arrived last at the birthday party.（他最後一個抵達生日派對。）<br>(v.) The summer vacation will last two months.（暑假將會持續兩個月。）
+465|late|[let]|adj. / adv.|晚的、遲到的|(adj.) I am sorry for being late today.（我很抱歉今天遲到了。）<br>(adv.) Don't stay up too late on school nights.（上學日的晚上別太晚睡。）
+466|laugh|[læf]|v. / n.|笑、大笑|(v.) His funny story made everyone laugh.（他好笑的故事讓大家都笑了。）<br>(n.) We had a good laugh together.（我們一起開懷大笑了一場。）
+467|lazy|[ˈlezi]|adj.|懶惰的|My cat is too lazy to catch any mice.（我的貓懶到連老鼠都不抓。）
+468|lead|[lid]|v. / n.|帶領、引導；領先|(v.) This path will lead us to the beach.（這條小路會帶我們到海灘。）<br>(n.) Our team took the lead in the game.（我們隊在比賽中取得了領先。）
+469|leaf|[lif]|n.|葉子（複數 leaves）|A yellow leaf fell slowly from the tall tree.（一片黃色的葉子從高大的樹上慢慢飄落。）
+470|learn|[lɝn]|v.|學習、得知|I want to learn how to play badminton well.（我想學怎麼把羽球打好。）
+471|leave|[liv]|v.|離開、留下、遺忘|What time do you leave home for school?（你幾點出門去上學？）
+472|left|[lɛft]|adj. / n. / adv.|左邊的；左邊|(adj.) She writes with her left hand.（她用左手寫字。）<br>(n.) The bakery is on your left.（麵包店就在你的左邊。）<br>(adv.) Turn left at the next traffic light.（在下一個紅綠燈左轉。）
+473|leg|[lɛg]|n.|腿|My left leg feels sore after hiking all day.（爬了一整天山之後，我的左腿覺得好痠。）
+474|lemon|[ˈlɛmən]|n.|檸檬|This fresh lemon tastes very sour but smells nice.（這顆新鮮檸檬吃起來很酸，但聞起來很香。）
+475|lend|[lɛnd]|v.|借出|Could you lend me your eraser for a minute?（你可以借我你的橡皮擦用一下嗎？）
+476|lesson|[ˈlɛsən]|n.|課、教訓|Today we studied the third lesson in our textbook.（今天我們學了課本裡的第三課。）
+477|let|[lɛt]|v.|讓、允許|My parents let me watch TV after dinner.（我爸媽讓我在晚餐後看電視。）
+478|letter|[ˈlɛtɚ]|n.|信、字母|She wrote a thank-you letter to her elementary teacher.（她寫了一封感謝信給她的國小老師。）
+479|library|[ˈlaɪˌbrɛri]|n.|圖書館|I often borrow storybooks from the school library.（我經常從學校圖書館借故事書。）
+480|lie|[laɪ]|v. / n.|躺、位於；說謊；謊言|(v.) I want to lie down and rest.（我想躺下來休息一下。）<br>(n.) You should never tell a lie.（你絕對不應該說謊。）
+481|life|[laɪf]|n.|生命、生活（複數 lives）|He enjoys a simple and happy life in Hualien.（他在花蓮享受著簡單又快樂的生活。）
+482|light|[laɪt]|n. / adj. / v.|光、燈；輕的、淺色的；點燃|(n.) Please turn off the light when leaving.（離開時請關燈。）<br>(adj.) This suitcase is very light to carry.（這個行李箱提起來非常輕。）<br>(v.) Let's light the candles on the cake.（我們來點燃蛋糕上的蠟燭吧。）
+483|like|[laɪk]|v. / prep.|喜歡；像……一樣|(v.) I really like listening to pop music.（我真的很喜歡聽流行音樂。）<br>(prep.) She looks just like her older sister.（她長得就像她姊姊一樣。）
+484|line|[laɪn]|n.|線、排隊、台詞|Please wait in line to buy your movie tickets.（請排隊買電影票。）
+485|lion|[ˈlaɪən]|n.|獅子|We saw a big sleeping lion at the zoo.（我們在動物園看到一隻正在睡覺的大獅子。）
+486|lip|[lɪp]|n.|嘴唇|My lower lip gets very dry in winter.（冬天時我的下嘴唇會變得很乾。）
+487|list|[lɪst]|n. / v.|清單、名單；列出|(n.) Make a shopping list before we go.（我們出發前先寫一張購物清單。）<br>(v.) Please list three things you enjoy doing.（請列出三件你喜歡做的事。）
+488|listen|[ˈlɪsən]|v.|聽、傾聽|I like to listen to pop music while studying.（我喜歡邊讀書邊聽流行音樂。）
+489|little|[ˈlɪtəl]|adj. / adv.|小的、少許的|(adj.) A little bird sang outside my window.（一隻小鳥在我的窗外唱歌。）<br>(adv.) He slept very little last night.（他昨晚睡得很少。）
+490|live|[lɪv / laɪv]|v. / adj.|居住、生活；現場直播的|(v.) My grandparents live in a quiet town.（我的祖父母住在一個安靜的小鎮。）<br>(adj.) We watched a live basketball game tonight.（我們今晚看了一場現場直播的籃球賽。）
+491|long|[lɔŋ]|adj. / adv.|長的、長久的|(adj.) She has very long black hair.（她留著一頭很長的黑髮。）<br>(adv.) How long have you studied English?（你學英文多久了？）
+492|look|[lʊk]|v. / n.|看、看起來；外表|(v.) You look very happy today.（你今天看起來非常開心。）<br>(n.) Take a quick look at this picture.（快來看一下這張照片。）
+493|lose|[luz]|v.|遺失、輸掉|Be careful not to lose your student ID card.（小心別弄丟你的學生證。）
+494|lot|[lɑt]|n.|許多（a lot of）|We took a lot of photos during our trip.（我們在旅途中拍了很多照片。）
+495|loud|[laʊd]|adj. / adv.|大聲的、吵雜的|(adj.) The music from next door is too loud.（隔壁傳來的音樂太大聲了。）<br>(adv.) Please don't talk so loud in here.（在這裡請別講話這麼大聲。）
+496|love|[lʌv]|v. / n.|愛、熱愛|(v.) I love spending time with my family.（我熱愛和家人共度時光。）<br>(n.) A mother's love is warm and endless.（母愛既溫暖又無盡。）
+497|low|[lo]|adj. / adv.|低的、矮的|(adj.) The temperature is very low this morning.（今天早上的氣溫非常低。）<br>(adv.) The airplane flew low over the trees.（飛機低低地飛過樹梢。）
+498|luck|[lʌk]|n.|運氣、好運|Good luck on your English test tomorrow morning!（祝你明天早上的英文考試好運！）
+499|lucky|[ˈlʌki]|adj.|幸運的|I was lucky to catch the last bus home.（我很幸運趕上了最後一班回家的公車。）
+500|lunch|[lʌntʃ]|n.|午餐|What did you have for lunch at school today?（你今天在學校午餐吃了什麼？）
+501|lunchbox|[ˈlʌntʃˌbɑks]|n.|便當盒|Don't forget to wash your lunchbox after school.（放學後別忘了洗你的便當盒。）
+502|mail|[mel]|n. / v.|郵件、信件；郵寄|(n.) Did we get any mail today?（我們今天有收到任何信件嗎？）<br>(v.) I will mail this postcard to Japan.（我要把這張明信片寄到日本。）
+503|make|[mek]|v.|製作、使成為|Let us make some sandwiches for our picnic tomorrow.（我們來做一些三明治當明天野餐的食物吧。）
+504|mama / mom|[ˈmɑmə / mɑm]|n.|媽媽|My mom cooks delicious dinner for us every evening.（我媽媽每天晚上都為我們煮美味的晚餐。）
+505|man|[mæn]|n.|男人、人類（複數 men）|That tall man in a blue shirt is my uncle.（那個穿藍色襯衫的高個子男人是我叔叔。）
+506|many|[ˈmɛni]|adj. / pron.|許多的（接可數名詞）|(adj.) There are many books on the shelf.（書架上有很多書。）<br>(pron.) Many of my friends like playing games.（我的許多朋友都喜歡玩遊戲。）
+507|map|[mæp]|n.|地圖|We used a map to find the train station.（我們用地圖找到了火車站。）
+508|March|[mɑrtʃ]|n.|三月|Spring usually begins in March in Taiwan.（台灣的春天通常在三月開始。）
+509|market|[ˈmɑrkɪt]|n.|市場|My grandmother buys fresh vegetables at the morning market.（我奶奶在早市買新鮮蔬菜。）
+510|math|[mæθ]|n.|數學|David is very good at solving difficult math problems.（大衛非常擅長解困難的數學題。）
+511|may|[me]|aux.|可以、可能|May I borrow your pen for a second, please?（請問我可以借你的筆用一下嗎？）
+512|May|[me]|n.|五月|Mother's Day is on the second Sunday of May.（母親節在五月的第二個星期天。）
+513|maybe|[ˈmebi]|adv.|也許、可能|Maybe we can go to the movies this Friday.（也許我們這星期五可以去看電影。）
+514|me|[mi]|pron.|我（受格）|Please pass me the salt on the dining table.（請把餐桌上的鹽遞給我。）
+515|meal|[mil]|n.|一餐、膳食|Breakfast is the most important meal of the day.（早餐是一天當中最重要的一餐。）
+516|mean|[min]|v. / adj.|意指、打算；刻薄的、小氣的|(v.) What does this English word mean?（這個英文單字是什麼意思？）<br>(adj.) It is not nice to be mean to others.（對別人刻薄是不好的。）
+517|meat|[mit]|n.|肉|My sister eats vegetables and never eats any meat.（我妹妹吃蔬菜，從來不吃任何肉。）
+518|meet|[mit]|v.|遇見、認識、滿足|Nice to meet you; my name is Jason.（很高興認識你，我的名字是傑森。）
+519|message|[ˈmɛsɪdʒ]|n.|訊息、留言|Please leave me a message if I am not home.（如果我不在家，請留個訊息給我。）
+520|middle|[ˈmɪdəl]|n. / adj.|中間；中間的|(n.) The table stands in the middle of the room.（桌子擺在房間中間。）<br>(adj.) My brother is in middle school now.（我哥哥現在念國中。）
+521|milk|[mɪlk]|n.|牛奶|Drinking warm milk before bed helps me sleep well.（睡前喝溫牛奶能幫助我睡得好。）
+522|mind|[maɪnd]|n. / v.|心智、想法；介意|(n.) A good idea just came to my mind.（我腦中剛閃過一個好點子。）<br>(v.) Do you mind opening the window?（你介意把窗戶打開嗎？）
+523|mine|[maɪn]|pron.|我的（所有格代名詞）|That red umbrella by the door is mine.（門邊那把紅色的雨傘是我的。）
+524|minute|[ˈmɪnɪt]|n.|分鐘、片刻|Wait a minute; I need to tie my shoes.（等一下，我需要綁一下鞋帶。）
+525|mirror|[ˈmɪrɚ]|n.|鏡子|She looked at herself in the mirror before leaving.（她出門前照了一下鏡子。）
+526|miss|[mɪs]|v.|想念、錯過|I really miss my old friends from elementary school.（我真的很想念國小的老朋友。）
+527|Miss|[mɪs]|n.|小姐|Miss Chen is our new English teacher this year.（陳小姐是我們今年的新英文老師。）
+528|mistake|[mɪˈstek]|n.|錯誤|Everyone makes a mistake sometimes, so do not worry.（每個人有時候都會犯錯，所以別擔心。）
+529|mix|[mɪks]|v.|混合、攪拌|Mix the flour, eggs, and milk in a bowl.（把麵粉、雞蛋和牛奶放進碗裡攪拌。）
+530|model|[ˈmɑdəl]|n.|模型、模特兒、模範|My brother loves building small model airplanes at home.（我哥哥很喜歡在家組裝小型飛機模型。）
+531|modern|[ˈmɑdɚn]|adj.|現代的|Taipei 101 is a famous modern building in Taiwan.（台北 101 是台灣著名的現代建築。）
+532|moment|[ˈmomənt]|n.|片刻、時刻|Please hold on a moment while I call Mom.（請稍等片刻，我去叫媽媽。）
+533|Monday|[ˈmʌnde]|n.|星期一|We have two PE classes every Monday afternoon.（我們每個星期一下午都有兩堂體育課。）
+534|money|[ˈmʌni]|n.|錢、金錢|I save my pocket money to buy new books.（我把零用錢存起來買新書。）
+535|monkey|[ˈmʌŋki]|n.|猴子|A funny monkey ate a banana on the tree.（一隻有趣的猴子在樹上吃香蕉。）
+536|month|[mʌnθ]|n.|月、月份|February is the shortest month of the year.（二月是一年當中最短的月份。）
+537|moon|[mun]|n.|月亮|The full moon looks bright and round tonight.（今晚的滿月看起來又亮又圓。）
+538|mop|[mɑp]|n. / v.|拖把；拖地|(n.) Please bring me the mop and bucket.（請把拖把和水桶拿給我。）<br>(v.) I need to mop the kitchen floor.（我需要拖一下廚房地板。）
+539|more|[mor]|adj. / adv.|更多的（much/many 比較級）|(adj.) We need more water for the hike.（我們健行需要更多水。）<br>(adv.) You should practice speaking English more often.（你應該更常練習說英文。）
+540|morning|[ˈmɔrnɪŋ]|n.|早上、上午|Good morning! Did you sleep well last night?（早安！你昨晚睡得好嗎？）
+541|most|[most]|adj. / adv.|最多的（much/many 最高級）|(adj.) Most students walk to school every day.（大多數學生每天走路去上學。）<br>(adv.) This is the most interesting book here.（這是這裡最有趣的一本書。）
+542|mother|[ˈmʌðɚ]|n.|母親、媽媽|My mother takes good care of our whole family.（我母親把我們全家都照顧得很好。）
+543|motorcycle|[ˈmotɚˌsaɪkəl]|n.|機車、摩托車|My dad rides a motorcycle to work every day.（我爸爸每天騎機車去上班。）
+544|mountain|[ˈmaʊntən]|n.|山、山脈|We climbed a high mountain together last weekend.（我們上週末一起爬了一座高山。）
+545|mouse|[maʊs]|n.|老鼠（複數 mice）、滑鼠|My computer mouse is broken, so I need another one.（我的電腦滑鼠壞了，所以我需要換一個。）
+546|mouth|[maʊθ]|n.|嘴巴|Do not talk with your mouth full of food.（嘴巴裝滿食物時不要講話。）
+547|move|[muv]|v. / n.|移動、搬家、感動|(v.) Help me move this heavy chair, please.（請幫我搬動這張重椅子。）<br>(n.) That was a very smart move in chess.（那在西洋棋裡是很聰明的一步。）
+548|movie|[ˈmuvi]|n.|電影|Let us watch an exciting action movie tonight.（我們今晚來看一部刺激的動作片吧。）
+549|Mr.|[ˈmɪstɚ]|n.|先生|Mr. Wang is a friendly neighbor on our street.（王先生是我們街上親切的鄰居。）
+550|Mrs.|[ˈmɪsɪz]|n.|太太|Mrs. Wu makes the best dumplings in our neighborhood.（吳太太包的餃子是我們社區最好吃的。）
+551|MRT|[ˌɛm ɑr ˈti]|n.|捷運|Taking the MRT in Taipei is fast and convenient.（在台北搭捷運既快速又方便。）
+552|Ms.|[mɪz]|n.|女士|Ms. Lee works at a bank near the station.（李女士在車站附近的銀行上班。）
+553|much|[mʌtʃ]|adj. / adv.|許多的（接不可數名詞）；非常|(adj.) I don't have much time left today.（我今天剩下的時間不多了。）<br>(adv.) Thank you very much for your gift.（非常感謝你的禮物。）
+554|mud|[mʌd]|n.|泥巴、泥漿|My white shoes got covered in mud after playing soccer.（踢完足球後，我的白鞋子沾滿了泥巴。）
+555|museum|[mjuˈziəm]|n.|博物館|Our class visited the art museum last Friday.（我們班上星期五參觀了美術館。）
+556|music|[ˈmjuzɪk]|n.|音樂|Soft music helps me relax after a busy day.（輕柔的音樂能幫助我在忙碌一天後放鬆。）
+557|musician|[mjuˈzɪʃən]|n.|音樂家|She dreams of becoming a famous musician someday.（她夢想有一天能成為知名的音樂家。）
+558|must|[mʌst]|aux.|必須、一定|You must wear a helmet when riding a scooter.（騎機車時你必須戴安全帽。）
+559|my|[maɪ]|adj.|我的|My favorite subject at school is English.（我在學校最喜歡的科目是英文。）
+560|myself|[maɪˈsɛlf]|pron.|我自己|I made this birthday card all by myself.（這張生日卡片是我自己親手做的。）
+561|name|[nem]|n. / v.|名字；命名|(n.) Please write your name on the paper.（請把你的名字寫在紙上。）<br>(v.) They decided to name the puppy Lucky.（他們決定幫這隻小狗取名為幸運。）
+562|near|[nɪr]|prep. / adj. / adv.|在……附近；近的|(prep.) Our house is near a big park.（我們家在一個大公園附近。）<br>(adj.) We will meet in the near future.（我們會在不久的將來見面。）<br>(adv.) Come near so I can see you clearly.（走近一點，這樣我才看得清楚你。）
+563|neck|[nɛk]|n.|脖子、頸部|A giraffe has a very long neck to reach leaves.（長頸鹿有很長的脖子可以吃到樹葉。）
+564|need|[nid]|v. / n.|需要；需求|(v.) I need a new pair of shoes.（我需要一雙新鞋子。）<br>(n.) There is no need to worry about it.（沒必要擔心這件事。）
+565|never|[ˈnɛvɚ]|adv.|從不、絕不|He is never late for his morning classes.（他早上上課從來沒有遲到過。）
+566|new|[nju]|adj.|新的|Emma got a new backpack for the school year.（艾瑪為了新學年買了一個新書包。）
+567|news|[njuz]|n.|新聞、消息（不可數）|My father watches the evening news after dinner.（我爸爸晚餐後會看晚間新聞。）
+568|newspaper|[ˈnjuzˌpepɚ]|n.|報紙|Grandpa reads the newspaper with his morning coffee.（爺爺早上喝咖啡的時候會看報紙。）
+569|next|[nɛkst]|adj. / adv.|下一個的、緊接著|(adj.) We will visit the museum next week.（我們下週要去參觀博物館。）<br>(adv.) What should we do next after lunch?（午餐後我們接下來該做什麼？）
+570|nice|[naɪs]|adj.|好的、親切的、愉快的|It is so nice to see you again!（很高興能再見到你！）
+571|night|[naɪt]|n.|夜晚、晚上|You can see many bright stars in the sky at night.（晚上你可以在天空中看到許多明亮的星星。）
+572|nine|[naɪn]|num.|九|I usually go to bed before nine thirty.（我通常在九點半前上床睡覺。）
+573|nineteen|[ˌnaɪnˈtin]|num.|十九|My older brother turned nineteen years old yesterday.（我哥哥昨天滿十九歲了。）
+574|ninety|[ˈnaɪnti]|num.|九十|Grace got ninety points on her science test.（葛瑞絲在自然科考試中拿了九十分。）
+575|ninth|[naɪnθ]|num.|第九|My sister is a ninth grader this year.（我姊姊今年是國三生。）
+576|no|[no]|adv. / adj.|不、沒有|(adv.) He is no longer afraid of the dark.（他不再害怕黑暗了。）<br>(adj.) There is no milk left in the fridge.（冰箱裡沒有剩下的牛奶了。）
+577|nobody|[ˈnobɑdi]|pron.|沒有人|Nobody was in the classroom after six o'clock.（六點過後教室裡就沒有人了。）
+578|noise|[nɔɪz]|n.|噪音、吵鬧聲|Please do not make so much noise during the test.（考試時請不要發出這麼多噪音。）
+579|noisy|[ˈnɔɪzi]|adj.|吵鬧的|The street outside is very noisy at rush hour.（尖峰時段外面的街道非常吵雜。）
+580|none|[nʌn]|pron.|沒有人、毫無|None of my friends have been to Korea yet.（我的朋友裡還沒有人去過韓國。）
+581|noodle|[ˈnudəl]|n.|麵條（常用複數 noodles）|I love eating hot beef noodles on rainy days.（我喜歡在下雨天吃熱騰騰的牛肉麵。）
+582|noon|[nun]|n.|中午、正午|We usually eat lunch together at twelve noon.（我們通常在中午十二點一起吃午餐。）
+583|north|[nɔrθ]|n. / adj. / adv.|北方（的）|(n.) The wind is blowing from the north.（風正從北方吹來。）<br>(adj.) Our school is near the north gate.（我們學校靠近北門。）<br>(adv.) The birds fly north in the spring.（鳥兒在春天向北飛。）
+584|nose|[noz]|n.|鼻子|My nose is running because I caught a cold.（我感冒了，所以一直在流鼻水。）
+585|not|[nɑt]|adv.|不、不是|This math problem is not as hard as it looks.（這題數學題沒有看起來那麼難。）
+586|note|[not]|n. / v.|筆記、紙條、音符；注意|(n.) Mom left a short note on the table.（媽媽在桌上留了一張簡短的紙條。）<br>(v.) Please note the time of the meeting.（請注意這場會議的時間。）
+587|notebook|[ˈnotˌbʊk]|n.|筆記本|I write down new English words in my notebook.（我把新的英文單字抄在筆記本裡。）
+588|nothing|[ˈnʌθɪŋ]|pron.|沒什麼、沒有任何東西|There is nothing to worry about; you did great.（沒什麼好擔心的，你表現得很棒。）
+589|notice|[ˈnotɪs]|v. / n.|注意到；公告、通知|(v.) Did you notice her new haircut today?（你今天有注意到她的新髮型嗎？）<br>(n.) There is a notice on the wall.（牆上有一張公告。）
+590|novel|[ˈnɑvəl]|n.|小說|She is reading an interesting mystery novel right now.（她現在正在看一本有趣的推理小說。）
+591|November|[noˈvɛmbɚ]|n.|十一月|The weather becomes cool in Taiwan in November.（台灣十一月的天氣會變得涼爽。）
+592|now|[naʊ]|adv.|現在|What are you doing right now after school?（你放學後現在正在做什麼？）
+593|number|[ˈnʌmbɚ]|n.|數字、號碼、數量|Could you give me your phone number, please?（請問你可以給我你的電話號碼嗎？）
+594|nurse|[nɝs]|n.|護理師、護士|The friendly nurse took my temperature at the clinic.（診所裡親切的護理師幫我量了體溫。）
+595|o'clock|[əˈklɑk]|adv.|……點鐘|Our first class begins at eight o'clock every morning.（我們的第一堂課每天早上八點鐘開始。）
+596|October|[ɑkˈtobɚ]|n.|十月|Halloween is on the last day of October.（萬聖節在十月的最後一天。）
+597|of|[ʌv]|prep.|……的、屬於|The cover of this book is bright blue.（這本書的封面是亮藍色的。）
+598|off|[ɔf]|adv. / prep.|離開、關掉、休假|(adv.) Please turn off the lights before leaving.（離開前請把燈關掉。）<br>(prep.) Keep your feet off the clean sofa.（別把腳放到乾淨的沙發上。）
+599|office|[ˈɔfɪs]|n.|辦公室|Miss Lin is waiting for you in the teachers' office.（林老師正在教師辦公室裡等你。）
+600|often|[ˈɔfən]|adv.|經常、時常|We often play basketball together after school on Fridays.（我們星期五放學後經常一起打籃球。）
+601|OK / okay|[oˈke]|adj. / adv. / interj.|好的、沒問題|(adj.) Is everything OK with your new bike?（你的新腳踏車一切都沒問題嗎？）<br>(adv.) She did okay on the math test.（她這次數學考試考得還不錯。）<br>(interj.) Okay, let us meet at the park.（好的，我們在公園見面吧。）
+602|old|[old]|adj.|老的、舊的、……歲的|My grandfather lives in a very old house.（我爺爺住在一棟很老的房子裡。）
+603|on|[ɑn]|prep. / adv.|在……上面、開著|(prep.) Put your homework on the teacher's desk.（把你的作業放在老師的書桌上。）<br>(adv.) Leave the radio on while I cook.（我煮飯的時候讓收音機開著吧。）
+604|once|[wʌns]|adv. / conj.|一次、曾經；一旦|(adv.) I visit my grandparents once a month.（我每個月去看祖父母一次。）<br>(conj.) Once the rain stops, we can leave.（一旦雨停了，我們就可以出發。）
+605|one|[wʌn]|num. / pron.|一；一個|(num.) I have one sister and two brothers.（我有一個姊姊和兩個哥哥。）<br>(pron.) This bag is old; I need a new one.（這個袋子舊了，我需要一個新的。）
+606|onion|[ˈʌnjən]|n.|洋蔥|Cutting an onion always makes my eyes water.（切洋蔥總是讓我流眼淚。）
+607|only|[ˈonli]|adv. / adj.|只有、僅僅；唯一的|(adv.) She only eats fruit for breakfast every day.（她每天早餐只吃水果。）<br>(adj.) He is the only boy in the club.（他是社團裡唯一的男生。）
+608|open|[ˈopən]|v. / adj.|打開、營業；開著的|(v.) Please open the window for some fresh air.（請打開窗戶透透氣。）<br>(adj.) The bakery is open until nine tonight.（這家麵包店今晚營業到九點。）
+609|or|[ɔr]|conj.|或者、否則|Would you like hot tea or iced coffee?（你想喝熱茶還是冰咖啡？）
+610|orange|[ˈɔrɪndʒ]|n. / adj.|柳丁、橘子；橘色的|(n.) She peeled a sweet orange after dinner.（她晚餐後剝了一顆甜柳丁。）<br>(adj.) He wore an orange jacket to school.（他穿了一件橘色外套去上學。）
+611|order|[ˈɔrdɚ]|n. / v.|順序、命令、點餐；訂購|(n.) Please put these books in alphabetical order.（請把這些書按照字母順序排列。）<br>(v.) We decided to order pizza for dinner.（我們決定晚餐點披薩。）
+612|other|[ˈʌðɚ]|adj. / pron.|其他的、另一個|(adj.) Do you have any other questions to ask?（你還有其他問題要問嗎？）<br>(pron.) One shoe is here; where is the other?（一隻鞋在這裡，另一隻在哪裡？）
+613|our|[aʊr]|adj.|我們的|Our school is near the train station.（我們的學校在火車站附近。）
+614|out|[aʊt]|adv.|向外、在外面、熄滅|Let us go out for a walk tonight.（我們今晚出去散步吧。）
+615|outside|[ˈaʊtˌsaɪd]|prep. / adv. / n.|在……外面；外部|(prep.) Wait for me outside the school gate.（在校門口外面等我。）<br>(adv.) The children are playing happily outside now.（孩子們現在正在外面開心地玩耍。）<br>(n.) We painted the outside of the house white.（我們把房子的外部漆成白色。）
+616|over|[ˈovɚ]|prep. / adv.|在……上方、超過、結束|(prep.) The bird flew high over the trees.（那隻鳥從樹林上方高高飛過。）<br>(adv.) The soccer game is finally over now.（這場足球賽現在終於結束了。）
+617|own|[on]|adj. / v.|自己的；擁有|(adj.) Every student must bring their own lunch.（每位學生都必須帶自己的午餐。）<br>(v.) My uncle and aunt own a small farm.（我的叔叔和嬸嬸擁有一座小農場。）
+618|ox|[ɑks]|n.|公牛（複數 oxen）|The strong ox helps the farmer work in the field.（那頭強壯的公牛幫農夫在田裡工作。）
+619|page|[pedʒ]|n.|頁、頁面|Please turn your textbook to page ten now.（請現在把課本翻到第十頁。）
+620|paint|[pent]|v. / n.|油漆、繪畫；顏料|(v.) Let us paint the bedroom walls light blue.（我們把臥室的牆壁漆成淺藍色吧。）<br>(n.) Be careful, the white paint is still wet.（小心，白色的油漆還沒乾。）
+621|pair|[pɛr]|n.|一雙、一對|Mom bought me a new pair of sneakers.（媽媽幫我買了一雙新球鞋。）
+622|pants|[pænts]|n.|長褲|These blue pants are too long for me.（這件藍色長褲對我來說太長了。）
+623|paper|[ˈpepɚ]|n.|紙、報紙、報告|Could you give me a piece of paper?（你可以給我一張紙嗎？）
+624|parent|[ˈpɛrənt]|n.|父親或母親（複數 parents 父母）|Every parent wants their children to be healthy.（每位父母都希望自己的孩子健康。）
+625|park|[pɑrk]|n. / v.|公園；停車|(n.) We walked our dog in the park.（我們在公園裡遛狗。）<br>(v.) You cannot park your car on this street.（你不能把車停在這條街上。）
+626|part|[pɑrt]|n.|部分、零件、角色|Music is an important part of my daily life.（音樂是我日常生活中很重要的一部分。）
+627|party|[ˈpɑrti]|n.|派對、政黨|Thank you for inviting me to your birthday party.（謝謝你邀請我參加你的生日派對。）
+628|pass|[pæs]|v. / n.|經過、傳遞、通過；通行證|(v.) Could you pass me the salt, please?（請問你可以把鹽巴遞給我嗎？）<br>(n.) You need a pass to enter the building.（你需要通行證才能進入這棟大樓。）
+629|past|[pæst]|n. / adj. / prep.|過去；過去的；經過|(n.) We can learn many lessons from the past.（我們可以從過去學到許多教訓。）<br>(adj.) She worked hard over the past two weeks.（她在過去兩週裡非常努力。）<br>(prep.) He walked right past the small coffee shop.（他直接走過那家小咖啡店。）
+630|pay|[pe]|v. / n.|付款、支付；薪水|(v.) How much did you pay for those shoes?（你買那雙鞋花了多少錢？）<br>(n.) He gets good pay at his new job.（他在新工作的薪水很不錯。）
+631|pen|[pɛn]|n.|原子筆、鋼筆|May I borrow your black pen for a minute?（我可以借你的黑色原子筆一分鐘嗎？）
+632|pencil|[ˈpɛnsəl]|n.|鉛筆|I always draw pictures with a sharp pencil.（我總是用削尖的鉛筆畫畫。）
+633|people|[ˈpipəl]|n.|人們、民族|Many people visit the night market on Friday.（很多人在星期五去逛夜市。）
+634|person|[ˈpɝsən]|n.|人、個人|She is a very kind and helpful person.（她是一個非常親切又樂於助人的人。）
+635|pet|[pɛt]|n.|寵物|My little sister wants to keep a pet rabbit.（我妹妹想養一隻寵物兔。）
+636|phone|[fon]|n. / v.|電話；打電話|(n.) Please turn off your phone during class.（上課期間請把你的手機關機。）<br>(v.) I will phone you when I get home.（我到家的時候會打電話給你。）
+637|photo|[ˈfoto]|n.|照片|Let us take a group photo before leaving.（我們離開前一起拍張團體照吧。）
+638|piano|[pɪˈæno]|n.|鋼琴|My cousin can play the piano very well.（我表妹鋼琴彈得非常好。）
+639|pick|[pɪk]|v.|挑選、採摘、撿起|Let us pick some fresh strawberries on the farm.（我們去農場採一些新鮮草莓吧。）
+640|picnic|[ˈpɪknɪk]|n. / v.|野餐|(n.) We had a fun picnic by the lake.（我們在湖邊進行了一場有趣的野餐。）<br>(v.) Many families picnic under the trees on Sundays.（許多家庭週日會在樹下野餐。）
+641|picture|[ˈpɪktʃɚ]|n.|圖片、照片、畫|She drew a lovely picture of her cat.（她畫了一張可愛的貓咪圖畫。）
+642|pie|[paɪ]|n.|派、餡餅|My aunt baked a warm apple pie for us.（我阿姨幫我們烤了一個熱騰騰的蘋果派。）
+643|piece|[pis]|n.|一片、一塊、一件|Would you like another piece of chocolate cake?（你要再來一塊巧克力蛋糕嗎？）
+644|pig|[pɪg]|n.|豬|There is a fat pink pig on the farm.（農場裡有一隻胖胖的粉紅色小豬。）
+645|pink|[pɪŋk]|adj. / n.|粉紅色的；粉紅色|(adj.) She bought a pretty pink dress yesterday.（她昨天買了一件漂亮的粉紅色洋裝。）<br>(n.) Pink is my little sister's favorite color.（粉紅色是我妹妹最喜歡的顏色。）
+646|pizza|[ˈpitsə]|n.|披薩|We ordered a large cheese pizza for lunch.（我們午餐點了一個大份的起司披薩。）
+647|place|[ples]|n. / v.|地方、位置；放置|(n.) This quiet library is my favorite place.（這間安靜的圖書館是我最喜歡的地方。）<br>(v.) Please place the clean dishes on the shelf.（請把乾淨的盤子放到架子上。）
+648|plan|[plæn]|n. / v.|計畫；計畫、打算|(n.) What is your plan for the summer vacation?（你暑假有什麼計畫？）<br>(v.) We plan to visit Japan next winter.（我們打算明年冬天去日本玩。）
+649|plane|[plen]|n.|飛機|Our plane to Japan takes off at nine.（我們飛往日本的飛機九點起飛。）
+650|plant|[plænt]|n. / v.|植物、工廠；種植|(n.) Remember to water the green plant every week.（記得每週幫這盆綠色植物澆水。）<br>(v.) Let us plant some flowers in the garden.（我們在花園裡種些花吧。）
+651|play|[ple]|v. / n.|玩、打球、演奏；戲劇|(v.) My brother likes to play basketball after school.（我哥哥喜歡放學後打籃球。）<br>(n.) Our class will perform a short play tomorrow.（我們班明天要演出一場短劇。）
+652|please|[pliz]|interj. / v.|請；使高興|(interj.) Please close the door when you leave.（你離開時請把門關上。）<br>(v.) It is hard to please everyone at once.（一次要讓每個人都滿意是很難的。）
+653|p.m.|[ˌpi ˈɛm]|adv.|下午、晚上|Our math class starts at two p.m. today.（我們的數學課今天下午兩點開始。）
+654|point|[pɔɪnt]|n. / v.|點、重點、分數；指|(n.) That is a very good point to remember.（那是一個非常值得記住的重點。）<br>(v.) Do not point at people with your finger.（不要用手指指著別人。）
+655|police|[pəˈlis]|n.|警方、警察|The police helped the lost boy find his mother.（警察幫迷路的小男孩找到了媽媽。）
+656|pool|[pul]|n.|水池、游泳池|I like to swim in the cool swimming pool.（我喜歡在涼爽的游泳池裡游泳。）
+657|poor|[pʊr]|adj.|貧窮的、可憐的、差的|The poor dog was hungry in the cold rain.（那隻可憐的狗在冷雨中挨餓。）
+658|popular|[ˈpɑpjəlɚ]|adj.|受歡迎的、流行的|Bubble tea is very popular around the world.（珍珠奶茶在世界各地都非常受歡迎。）
+659|possible|[ˈpɑsəbəl]|adj.|可能的|It is possible to finish the homework before dinner.（在晚餐前寫完作業是可能的。）
+660|post|[post]|n. / v.|郵政、貼文、柱子；張貼、郵寄|(n.) I read your funny post online last night.（我昨晚在網路上看到了你有趣的貼文。）<br>(v.) She likes to post travel photos every week.（她喜歡每週張貼旅遊照片。）
+661|post office|[ˈpost ˌɔfɪs]|n.|郵局|I need to mail a letter at the post office.（我需要去郵局寄一封信。）
+662|potato|[pəˈteto]|n.|馬鈴薯|Mom made hot potato soup for us tonight.（媽媽今晚幫我們煮了熱呼呼的馬鈴薯湯。）
+663|practice|[ˈpræktɪs]|v. / n.|練習|(v.) I practice the piano for an hour daily.（我每天練習彈鋼琴一小時。）<br>(n.) Good speaking skills take a lot of practice.（良好的口說技巧需要大量練習。）
+664|prepare|[prɪˈpɛr]|v.|準備|We need to prepare carefully for the big test.（我們需要為這次大考仔細準備。）
+665|present|[ˈprɛzənt]|n. / adj.|禮物、現在；出席的|(n.) Thank you for the lovely birthday present.（謝謝你送我這麼可愛的生日禮物。）<br>(adj.) All students were present at the morning meeting.（所有學生都出席了早會。）
+666|pretty|[ˈprɪti]|adj. / adv.|漂亮的；相當地|(adj.) Look at those pretty flowers in the vase.（看看花瓶裡那些漂亮的花。）<br>(adv.) The math homework was pretty easy last night.（昨晚的數學作業相當簡單。）
+667|price|[praɪs]|n.|價格、代價|The price of eggs went up this month.（這個月雞蛋的價格上漲了。）
+668|probably|[ˈprɑbəbli]|adv.|大概、很可能|It will probably rain later this afternoon.（今天下午晚一點大概會下雨。）
+669|problem|[ˈprɑbləm]|n.|問題、難題|Can you help me solve this math problem?（你可以幫我解這道數學題嗎？）
+670|program|[ˈprogræm]|n.|節目、計畫、程式|My parents watch the evening news program together.（我父母會一起看晚間新聞節目。）
+671|promise|[ˈprɑmɪs]|v. / n.|承諾、答應|(v.) I promise to return your book tomorrow.（我答應明天把書還給你。）<br>(n.) You should always keep your promise to friends.（你應該總是信守對朋友的承諾。）
+672|protect|[prəˈtɛkt]|v.|保護|Wear a hat to protect your face from the sun.（戴上帽子來保護你的臉不被太陽曬傷。）
+673|proud|[praʊd]|adj.|驕傲的、自豪的|My parents are very proud of my good grades.（我父母對我的好成績感到非常驕傲。）
+674|public|[ˈpʌblɪk]|adj. / n.|公共的、公開的；大眾|(adj.) The new public library opens this Saturday.（新的公立圖書館這週六開幕。）<br>(n.) The museum is open to the public daily.（這座博物館每天都對大眾開放。）
+675|pull|[pʊl]|v. / n.|拉、拖|(v.) Pull the door gently to open it.（輕輕拉一下門就能打開。）<br>(n.) Give the rope one more strong pull.（再用力拉一下繩子。）
+676|pumpkin|[ˈpʌmpkɪn]|n.|南瓜|We made a funny pumpkin lantern for Halloween.（我們為萬聖節做了一個有趣的南瓜燈籠。）
+677|puppy|[ˈpʌpi]|n.|小狗|The cute little puppy is sleeping on the sofa.（那隻可愛的小狗正在沙發上睡覺。）
+678|purple|[ˈpɝpəl]|adj. / n.|紫色的；紫色|(adj.) She picked some sweet purple grapes today.（她今天摘了一些甜美的紫色葡萄。）<br>(n.) Purple is a very popular color this year.（紫色是今年非常受歡迎的顏色。）
+679|purse|[pɝs]|n.|女用錢包、手提包|Mom put her keys and wallet in her purse.（媽媽把鑰匙和皮夾放進她的手提包裡。）
+680|push|[pʊʃ]|v. / n.|推、督促|(v.) Do not push your classmates in the hallway.（不要在走廊上推擠你的同學。）<br>(n.) Give the swing a gentle push, please.（請輕輕推一下鞦韆。）
+681|put|[pʊt]|v.|放、放置|Please put your dirty clothes in the basket.（請把你的髒衣服放進籃子裡。）
+682|quarter|[ˈkwɔrtɚ]|n.|四分之一、一刻鐘、25分硬幣|The movie will start in a quarter of an hour.（電影再過十五分鐘就要開始了。）
+683|queen|[kwin]|n.|皇后、女王|The kind queen loved all the people in her land.（那位仁慈的女王愛護全國的人民。）
+684|question|[ˈkwɛstʃən]|n. / v.|問題；質問|(n.) Raise your hand if you have a question.（如果你有問題請舉手。）<br>(v.) Nobody would question his honest words today.（今天沒有人會質疑他誠實的話語。）
+685|quick|[kwɪk]|adj.|快的、迅速的|Let us eat a quick lunch before class starts.（我們在上課前趕快吃個午餐吧。）
+686|quiet|[ˈkwaɪət]|adj.|安靜的|Please keep quiet during the English test.（英文考試期間請保持安靜。）
+687|quite|[kwaɪt]|adv.|相當、非常|The weather is quite cool this morning.（今天早上的天氣相當涼爽。）
+688|rabbit|[ˈræbɪt]|n.|兔子|A white rabbit is eating carrots in the grass.（一隻白兔正在草地上吃紅蘿蔔。）
+689|race|[res]|n. / v.|賽跑、種族；競賽|(n.) Tom won first place in the running race.（湯姆在賽跑中贏得了第一名。）<br>(v.) Let us race to the big tree over there.（我們比賽跑到那邊的大樹吧。）
+690|radio|[ˈredɪˌo]|n.|收音機、廣播|My grandpa listens to music on the radio daily.（我爺爺每天都聽收音機裡的音樂。）
+691|rain|[ren]|n. / v.|雨；下雨|(n.) The heavy rain stopped our outdoor picnic.（這場大雨中斷了我們的戶外野餐。）<br>(v.) Take an umbrella because it might rain later.（帶把傘吧，因為晚點可能會下雨。）
+692|reach|[ritʃ]|v.|到達、伸手觸及|I am too short to reach the top shelf.（我太矮了，搆不到最上面的架子。）
+693|read|[rid]|v.|閱讀、朗讀|I like to read comic books before bed.（我喜歡在睡前看漫畫書。）
+694|ready|[ˈrɛdi]|adj.|準備好的|Are you ready to go to school now?（你現在準備好去上學了嗎？）
+695|real|[rɪəl]|adj.|真實的、真正的|Is that shiny diamond ring real or fake?（那枚閃亮的鑽戒是真的還是假的？）
+696|really|[ˈrɪəli]|adv.|真正地、非常|This mango shaved ice is really delicious.（這碗芒果刨冰真的很好吃。）
+697|reason|[ˈrizən]|n.|理由、原因|Tell me the real reason why you were late.（告訴我你遲到的真正原因。）
+698|receive|[rɪˈsiv]|v.|收到、接待|I was happy to receive a postcard from Japan.（我很高興收到來自日本的明信片。）
+699|record|[ˈrɛkɚd / rɪˈkɔrd]|n. / v.|紀錄、唱片；記錄、錄音|(n.) She broke the school record for swimming.（她打破了學校的游泳紀錄。）<br>(v.) I will record the concert on my phone.（我會用手機把這場音樂會錄下來。）
+700|red|[rɛd]|adj. / n.|紅色的；紅色|(adj.) He ate a big red apple for lunch.（他午餐吃了一顆大紅蘋果。）<br>(n.) Red often means good luck in Taiwan.（在台灣，紅色通常代表好運。）
+701|remember|[rɪˈmɛmbɚ]|v.|記得、記住|Please remember to bring your umbrella tomorrow.（明天請記得帶雨傘。）
+702|repeat|[rɪˈpit]|v.|重複|Could you please repeat that sentence slowly?（可以請你慢慢重複一次那句話嗎？）
+703|report|[rɪˈport]|n. / v.|報告、報導|(n.) I must finish my science report tonight.（我今晚必須完成我的科學報告。）<br>(v.) Please report any lost items to the office.（請向辦公室通報任何遺失的物品。）
+704|rest|[rɛst]|v. / n.|休息；剩餘部分|(v.) You look tired, so go rest for a while.（你看起來累了，去休息一會兒吧。）<br>(n.) I finished half the book and kept the rest.（我看完了一半的書，剩下的留著看。）
+705|restaurant|[ˈrɛstərənt]|n.|餐廳|We ate dinner at a nice Italian restaurant.（我們在一家很棒的義大利餐廳吃晚餐。）
+706|return|[rɪˈtɝn]|v. / n.|返回、歸還|(v.) Please return these library books by Friday.（請在週五前歸還這些圖書館的書。）<br>(n.) We were happy about his safe return home.（我們很高興他平安返家。）
+707|rice|[raɪs]|n.|米、米飯|Most Taiwanese people eat rice almost every day.（大多數台灣人幾乎每天都吃米飯。）
+708|rich|[rɪtʃ]|adj.|富有的、豐富的|Oranges are rich in vitamin C.（柳丁富含維生素 C。）
+709|ride|[raɪd]|v. / n.|騎、搭乘；兜風|(v.) I ride my bicycle to school every morning.（我每天早上騎腳踏車上學。）<br>(n.) Dad took us for a fun car ride.（爸爸帶我們開車去兜風，真好玩。）
+710|right|[raɪt]|adj. / n. / adv.|正確的、右邊的；權利；正好|(adj.) Your answer to this math problem is right.（你這題數學題的答案是正確的。）<br>(n.) Every child has the right to learn safely.（每個孩子都有安全學習的權利。）<br>(adv.) Put the heavy box right here, please.（請把這個重箱子就放在這裡。）
+711|ring|[rɪŋ]|n. / v.|戒指、鈴聲；響鈴、打電話|(n.) Mom wears a shiny gold ring every day.（媽媽每天都戴著一枚閃亮的金戒指。）<br>(v.) The school bell will ring in five minutes.（學校的鐘聲再過五分鐘就會響。）
+712|rise|[raɪz]|v. / n.|上升、升起、起床|(v.) The sun rises in the east every morning.（太陽每天早上從東方升起。）<br>(n.) There was a sudden rise in food prices.（食物價格突然上漲了。）
+713|river|[ˈrɪvɚ]|n.|河流|Many fish swim in the clean river.（許多魚在乾淨的河流裡游泳。）
+714|road|[rod]|n.|道路、馬路|Be careful when you cross this busy road.（過這條繁忙的馬路時要小心。）
+715|rock|[rɑk]|n. / v.|岩石、搖滾樂；搖晃|(n.) He sat on a flat rock by the river.（他坐在河邊一塊平坦的岩石上。）<br>(v.) The mother gently rocked her baby to sleep.（母親輕輕搖晃著寶寶哄他入睡。）
+716|room|[rum]|n.|房間、空間|Please clean your room before going out to play.（出去玩之前請先把房間整理乾淨。）
+717|rose|[roz]|n.|玫瑰花|He gave his mother a red rose on Mother's Day.（他在母親節送了媽媽一朵紅玫瑰。）
+718|round|[raʊnd]|adj. / prep.|圓形的；繞過|(adj.) We sat around a large round dinner table.（我們圍坐在一張大圓餐桌旁。）<br>(prep.) The earth moves round the sun every year.（地球每年繞著太陽運行。）
+719|rule|[rul]|n. / v.|規則、統治|(n.) Everyone must follow the safety rules in class.（每個人在課堂上都必須遵守安全規則。）<br>(v.) A wise king ruled the country for years.（一位賢明的國王統治了這個國家多年。）
+720|ruler|[ˈrulɚ]|n.|尺、統治者|Use a ruler to draw a straight line.（用尺畫一條直線。）
+721|run|[rʌn]|v. / n.|跑、經營、運作|(v.) She can run very fast on the track.（她在跑道上可以跑得非常快。）<br>(n.) My father goes for a morning run daily.（我爸爸每天早上去晨跑。）
+722|rush|[rʌʃ]|v. / n.|衝、倉促|(v.) Do not rush or you might make mistakes.（別急，否則你可能會出錯。）<br>(n.) There is no rush, so take your time.（不用趕，慢慢來就好。）
+723|sad|[sæd]|adj.|難過的、悲傷的|She felt sad when her best friend moved away.（她最好的朋友搬走時，她覺得很難過。）
+724|safe|[sef]|adj. / n.|安全的；保險箱|(adj.) Keep your bike locked in a safe place.（把你的腳踏車鎖在安全的地方。）<br>(n.) Dad keeps important papers in the small safe.（爸爸把重要文件放在小保險箱裡。）
+725|same|[sem]|adj. / pron.|相同的（事物）|(adj.) We both go to the same junior high school.（我們倆都在同一所國中上學。）<br>(pron.) She ordered tea, and I ordered the same.（她點了茶，我也點了一樣的。）
+726|sandwich|[ˈsændwɪtʃ]|n.|三明治|I ate a ham and egg sandwich for breakfast.（我早餐吃了一個火腿蛋三明治。）
+727|Saturday|[ˈsætɚde]|n.|星期六|We usually go hiking with our family on Saturday.（我們通常在星期六跟家人去健行。）
+728|save|[sev]|v.|拯救、節省、存錢、存檔|You should save some money every month.（你每個月應該存一點錢。）
+729|say|[se]|v.|說、講|What did the teacher say about the homework?（老師對作業說了什麼？）
+730|school|[skul]|n.|學校|I walk to school with my neighbor every day.（我每天和鄰居一起走路上學。）
+731|science|[ˈsaɪəns]|n.|科學、自然科|Science is my favorite subject at school.（自然科是我在學校最喜歡的科目。）
+732|sea|[si]|n.|海、海洋|The blue sea looks beautiful under the sunny sky.（藍色的海洋在晴朗的天空下看起來很美。）
+733|season|[ˈsizən]|n.|季節|Autumn is my favorite season of the year.（秋天是一年中我最喜歡的季節。）
+734|seat|[sit]|n. / v.|座位；使就座|(n.) Please take a seat near the front window.（請在前窗附近找個座位坐下。）<br>(v.) This big theater can seat five hundred people.（這間大劇院可以容納五百人就座。）
+735|second|[ˈsɛkənd]|num. / n.|第二；秒|(num.) Our classroom is on the second floor.（我們的教室在二樓。）<br>(n.) There are sixty seconds in one minute.（一分鐘有六十秒。）
+736|secret|[ˈsikrɪt]|n. / adj.|秘密；秘密的|(n.) Can you keep a secret for me?（你能幫我保守一個秘密嗎？）<br>(adj.) They found a secret door behind the bookshelf.（他們在書架後面發現了一扇秘密的門。）
+737|see|[si]|v.|看見、明白、看醫生|I can see the tall mountains from my window.（我從窗戶可以看到高大的山脈。）
+738|sell|[sɛl]|v.|賣、銷售|They sell fresh fruit at the morning market.（他們在早市賣新鮮水果。）
+739|send|[sɛnd]|v.|寄送、派遣|I will send you a message after I arrive.（我抵達後會傳訊息給你。）
+740|September|[sɛpˈtɛmbɚ]|n.|九月|The new school year begins in September.（新學年從九月開始。）
+741|set|[sɛt]|v. / n.|放置、設定、日落；一套|(v.) Please set the alarm for seven tomorrow morning.（請把明早的鬧鐘設在七點。）<br>(n.) She bought a new set of colored pencils.（她買了一套新的色鉛筆。）
+742|seven|[ˈsɛvən]|num.|七|There are seven days in a week.（一星期有七天。）
+743|seventeen|[ˌsɛvənˈtin]|num.|十七|My older brother is seventeen years old now.（我哥哥現在十七歲了。）
+744|seventh|[ˈsɛvənθ]|num.|第七|July is the seventh month of the year.（七月是一年中的第七個月。）
+745|seventy|[ˈsɛvənti]|num.|七十|My grandmother is seventy years old and very healthy.（我奶奶七十歲了，身體非常健康。）
+746|share|[ʃɛr]|v. / n.|分享、分擔；一份|(v.) Let us share this big box of cookies.（我們一起分享這大盒餅乾吧。）<br>(n.) Everyone got an equal share of the cake.（每個人都分到了相等的一份蛋糕。）
+747|she|[ʃi]|pron.|她|She is a very good student in our class.（她是我們班上非常優秀的學生。）
+748|sheep|[ʃip]|n.|綿羊（單複數同形）|We saw many white sheep on the green hill.（我們在翠綠的山坡上看到許多白色綿羊。）
+749|ship|[ʃɪp]|n. / v.|船、輪船；運送|(n.) A huge white ship sailed into the harbor.（一艘巨大的白色輪船駛進了港口。）<br>(v.) The store will ship my package tomorrow morning.（這家店明天早上會寄出我的包裹。）
+750|shirt|[ʃɝt]|n.|襯衫|He wore a clean white shirt to school.（他穿了一件乾淨的白襯衫去上學。）
+751|shoe|[ʃu]|n.|鞋子|I cannot find my left shoe anywhere.（我到處都找不到我的左腳鞋子。）
+752|shop|[ʃɑp]|n. / v.|商店；購物|(n.) There is a small flower shop nearby.（附近有一家小花店。）<br>(v.) Mom likes to shop at the night market.（媽媽喜歡在夜市購物。）
+753|short|[ʃɔrt]|adj.|短的、矮的、短缺的|My best friend has short black hair.（我最好的朋友留著黑色短髮。）
+754|should|[ʃʊd]|aux.|應該|You should brush your teeth before going to bed.（你睡覺前應該刷牙。）
+755|shout|[ʃaʊt]|v. / n.|大喊、呼喊|(v.) Please do not shout inside the quiet library.（請不要在安靜的圖書館裡大喊。）<br>(n.) We heard a loud shout from the playground.（我們聽到操場傳來一聲大喊。）
+756|show|[ʃo]|v. / n.|展示、給……看；節目、展覽|(v.) Can you show me your new drawing?（你可以給我看你的新畫作嗎？）<br>(n.) We watched a funny TV show last night.（我們昨晚看了一個有趣的電視節目。）
+757|shy|[ʃaɪ]|adj.|害羞的|The shy little girl hid behind her mother.（那個害羞的小女孩躲在媽媽後面。）
+758|sick|[sɪk]|adj.|生病的、噁心的、厭倦的|Tom stayed home today because he felt sick.（湯姆今天待在家，因為他覺得不舒服。）
+759|side|[saɪd]|n.|邊、側面、一方|Please walk on the right side of the road.（請走在馬路的右側。）
+760|since|[sɪns]|prep. / conj. / adv.|自從；既然|(prep.) I have lived in Taipei since 2018.（我自從 2018 年就住在台北。）<br>(conj.) Since it is raining, let us stay home.（既然正在下雨，我們就待在家裡吧。）<br>(adv.) She left last year and has not called since.（她去年離開後自此沒再打電話來。）
+761|sing|[sɪŋ]|v.|唱歌|My sister loves to sing pop songs at home.（我姊姊喜歡在家唱流行歌。）
+762|sister|[ˈsɪstɚ]|n.|姊妹|My younger sister is ten years old today.（我妹妹今天滿十歲了。）
+763|sit|[sɪt]|v.|坐|Please come in and sit on the chair.（請進來坐在椅子上。）
+764|six|[sɪks]|num.|六|I get up at six every school morning.（我每個上學日的早上六點起床。）
+765|sixteen|[ˌsɪksˈtin]|num.|十六|There are sixteen girls in our class.（我們班上有十六位女生。）
+766|sixth|[sɪksθ]|num.|第六|Our team won sixth place in the game.（我們隊在比賽中獲得第六名。）
+767|sixty|[ˈsɪksti]|num.|六十|One hour has sixty minutes in total.（一個小時總共有六十分鐘。）
+768|size|[saɪz]|n.|尺寸、大小|What size shoes do you usually wear?（你平常穿幾號的鞋子？）
+769|skirt|[skɝt]|n.|裙子|She is wearing a pretty blue skirt today.（她今天穿著一件漂亮的藍色裙子。）
+770|sky|[skaɪ]|n.|天空|Look at the bright stars in the night sky.（看看夜空中閃亮的星星。）
+771|sleep|[slip]|v. / n.|睡覺；睡眠|(v.) I usually sleep for eight hours every night.（我通常每晚睡八個小時。）<br>(n.) Getting enough sleep helps you study better.（獲得充足的睡眠能幫助你更有效學習。）
+772|slow|[slo]|adj. / v.|慢的；放慢|(adj.) The old turtle walked at a slow pace.（這隻老烏龜以緩慢的速度爬行。）<br>(v.) Drivers should slow down near the school zone.（駕駛在學區附近應該放慢車速。）
+773|small|[smɔl]|adj.|小的|There is a small cat sleeping under the tree.（有一隻小貓正在樹下睡覺。）
+774|smart|[smɑrt]|adj.|聰明的、整潔的、智慧型的|My dog is smart enough to open the door.（我的狗聰明到會自己開門。）
+775|smell|[smɛl]|v. / n.|聞、聞起來；氣味|(v.) These fresh roses smell wonderful in the room.（這些新鮮的玫瑰在房間裡聞起來真香。）<br>(n.) I love the sweet smell of baking bread.（我喜歡烤麵包香甜的氣味。）
+776|smile|[smaɪl]|v. / n.|微笑|(v.) She always smiles warmly at her classmates.（她總是對同學露出溫暖的微笑。）<br>(n.) He greeted me with a big friendly smile.（他帶著燦爛友善的微笑向我打招呼。）
+777|smoke|[smok]|n. / v.|煙；抽菸、冒煙|(n.) Dark smoke came out of the kitchen.（黑煙從廚房裡冒了出來。）<br>(v.) My uncle does not smoke at all.（我叔叔完全不抽菸。）
+778|snow|[sno]|n. / v.|雪；下雪|(n.) The ground is covered with white snow.（地上覆蓋著白雪。）<br>(v.) It often snows in Japan in winter.（日本冬天常常下雪。）
+779|so|[so]|adv. / conj.|如此、非常；所以|(adv.) This soup is so hot and delicious.（這碗湯非常滾燙又美味。）<br>(conj.) It rained heavily, so we stayed home.（雨下得很大，所以我們待在家裡。）
+780|soccer|[ˈsɑkɚ]|n.|足球|We play soccer on the grass every afternoon.（我們每天下午在草地上踢足球。）
+781|soft|[sɔft]|adj.|柔軟的、輕柔的|This new pillow feels very soft and comfortable.（這顆新枕頭摸起來非常柔軟舒適。）
+782|some|[sʌm]|adj. / pron.|一些、某個|(adj.) Would you like some fresh fruit?（你想要一些新鮮水果嗎？）<br>(pron.) Some of the students are playing basketball.（其中一些學生正在打籃球。）
+783|someone|[ˈsʌmˌwʌn]|pron.|某人|Someone is knocking on the front door now.（現在有人正在敲前門。）
+784|something|[ˈsʌmθɪŋ]|pron.|某事、某物|I want to buy something sweet to eat.（我想買點甜的東西來吃。）
+785|sometimes|[ˈsʌmˌtaɪmz]|adv.|有時候|Sometimes I walk home from school with friends.（有時候我會和朋友一起走路回家。）
+786|son|[sʌn]|n.|兒子|Mr. Lin is very proud of his son.（林先生對他的兒子感到非常自豪。）
+787|song|[sɔŋ]|n.|歌曲|This is my favorite English song right now.（這是我現在最喜歡的英文歌。）
+788|soon|[sun]|adv.|很快、不久|I hope to see you again very soon.（我希望很快能再見到你。）
+789|sorry|[ˈsɑri]|adj.|抱歉的、難過的|I am very sorry for breaking your cup.（我非常抱歉打破了你的杯子。）
+790|sound|[saʊnd]|n. / v.|聲音；聽起來|(n.) I heard a strange sound outside.（我聽到外面有奇怪的聲音。）<br>(v.) Your plan sounds like a great idea.（你的計畫聽起來是個好主意。）
+791|soup|[sup]|n.|湯|My dad cooks delicious corn soup on Sundays.（我爸爸星期天會煮美味的玉米濃湯。）
+792|south|[saʊθ]|n. / adj. / adv.|南方（的）|(n.) Tainan is in the south of Taiwan.（台南位於台灣的南方。）<br>(adj.) We enjoyed the warm south wind.（我們享受著溫暖的南風。）<br>(adv.) Many birds fly south before winter comes.（許多鳥在冬天來臨前會往南飛。）
+793|space|[spes]|n.|空間、太空|There is enough space for everyone in the car.（車裡有足夠的空間容納每個人。）
+794|speak|[spik]|v.|說、演講|Can you speak both English and Chinese?（你會說英文和中文嗎？）
+795|special|[ˈspɛʃəl]|adj.|特別的、專門的|Today is a very special day for our family.（今天對我們家來說是非常特別的日子。）
+796|spell|[spɛl]|v.|拼字|How do you spell your English last name?（你的英文姓氏怎麼拼？）
+797|spend|[spɛnd]|v.|花費（時間、金錢）|I spend two hours doing my homework daily.（我每天花兩小時寫作業。）
+798|spoon|[spun]|n.|湯匙|Please eat your hot soup with a spoon.（請用湯匙喝你的熱湯。）
+799|sport|[sport]|n.|運動|Basketball is the most popular sport at school.（籃球是學校裡最受歡迎的運動。）
+800|spring|[sprɪŋ]|n.|春天、彈簧、泉水|Many colorful flowers bloom in the warm spring.（許多五顏六色的花在溫暖的春天綻放。）
+801|square|[skwɛr]|n. / adj.|正方形、廣場；平方的|(n.) People gathered in the town square.（人們聚集在小鎮廣場上。）<br>(adj.) We bought a small square table.（我們買了一張小方桌。）
+802|stand|[stænd]|v. / n.|站立、忍受；攤位|(v.) Please stand in line and wait.（請排隊等候。）<br>(n.) We bought cold juice at a fruit stand.（我們在水果攤買了冰果汁。）
+803|star|[stɑr]|n.|星星、明星|Look at that bright star in the sky.（看天空中那顆明亮的星星。）
+804|start|[stɑrt]|v. / n.|開始、出發|(v.) Our English class starts at nine.（我們的英文課九點開始。）<br>(n.) You made a very good start today.（你今天有了一個很好的開始。）
+805|station|[ˈsteʃən]|n.|車站、電台、局|I met my friend at the train station.（我在火車站遇見了我的朋友。）
+806|stay|[ste]|v. / n.|停留、保持、住宿|(v.) We will stay at a nice hotel.（我們將住在一間不錯的飯店。）<br>(n.) I hope you enjoy your stay here.（希望你在這裡停留得愉快。）
+807|still|[stɪl]|adv. / adj.|仍然、還是；靜止的|(adv.) My brother is still doing his homework.（我弟弟仍然在做功課。）<br>(adj.) Please keep still while I take a photo.（我拍照時請保持靜止。）
+808|stop|[stɑp]|v. / n.|停止、阻止；公車站|(v.) The rain finally stopped this afternoon.（今天下午雨終於停了。）<br>(n.) I wait at the bus stop every morning.（我每天早上都在公車站等車。）
+809|store|[stor]|n. / v.|商店；儲存|(n.) She bought some milk at the store.（她在商店買了一些牛奶。）<br>(v.) Squirrels store nuts for the cold winter.（松鼠會為寒冷的冬天儲存堅果。）
+810|story|[ˈstori]|n.|故事、樓層|Grandma told us a funny story last night.（奶奶昨晚講了一個有趣的故事給我們聽。）
+811|straight|[stret]|adj. / adv.|直的；筆直地|(adj.) Please draw a straight line with a ruler.（請用尺畫一條直線。）<br>(adv.) Walk straight for two blocks to the park.（筆直走兩個街區就會到公園。）
+812|strange|[strendʒ]|adj.|奇怪的、陌生的|I heard a strange noise outside my window.（我聽到窗外有個奇怪的聲音。）
+813|street|[strit]|n.|街道|There are many small shops on this street.（這條街上有許多小店。）
+814|strong|[strɔŋ]|adj.|強壯的、強烈的|My father is very strong and healthy.（我爸爸非常強壯又健康。）
+815|student|[ˈstjudənt]|n.|學生|She is a junior high school student.（她是一名國中生。）
+816|study|[ˈstʌdi]|v. / n.|研讀、學習；書房、研究|(v.) We need to study for the math test.（我們需要為數學考試念書。）<br>(n.) My father is reading in his study.（我爸爸正在他的書房裡看書。）
+817|subject|[ˈsʌbdʒɪkt]|n.|科目、主題、主詞|My favorite school subject is science.（我在學校最喜歡的科目是自然科學。）
+818|sugar|[ˈʃʊgɚ]|n.|糖|Do you want some sugar in your tea?（你的茶裡要加一點糖嗎？）
+819|summer|[ˈsʌmɚ]|n.|夏天|We like to go swimming in summer.（我們喜歡在夏天去游泳。）
+820|sun|[sʌn]|n.|太陽、陽光|The sun rises in the east every morning.（太陽每天早上從東邊升起。）
+821|Sunday|[ˈsʌnde]|n.|星期日|My family goes to the park every Sunday.（我們家每個星期日都會去公園。）
+822|sunny|[ˈsʌni]|adj.|晴朗的|It is a warm and sunny day today.（今天是個溫暖又晴朗的日子。）
+823|supermarket|[ˈsupɚˌmɑrkɪt]|n.|超級市場|My dad buys fresh milk at the supermarket.（我爸爸在超市買新鮮的牛奶。）
+824|sure|[ʃʊr]|adj. / adv.|確定的；當然|(adj.) Are you sure about the meeting time?（你確定會議時間嗎？）<br>(adv.) Sure, I can help you carry that box.（當然，我可以幫你搬那個箱子。）
+825|sweater|[ˈswɛtɚ]|n.|毛衣|Wear a warm sweater because it is cold outside.（外面很冷，穿件溫暖的毛衣吧。）
+826|sweet|[swit]|adj. / n.|甜的、貼心的；糖果|(adj.) These red strawberries taste very sweet.（這些紅草莓吃起來很甜。）<br>(n.) Do not eat too many sweets before dinner.（晚餐前不要吃太多糖果。）
+827|swim|[swɪm]|v. / n.|游泳|(v.) My sister can swim very fast.（我姊姊游泳游得非常快。）<br>(n.) Let's go for a swim in the pool.（我們去泳池游個泳吧。）
+828|swing|[swɪŋ]|v. / n.|搖擺；鞦韆|(v.) The children like to swing their arms.（孩子們喜歡揮動手臂。）<br>(n.) The little girl is playing on the swing.（那個小女孩正在盪鞦韆。）
+829|table|[ˈtebəl]|n.|桌子、表格|Dinner is ready on the dining table.（晚餐已經準備好放在餐桌上了。）
+830|Taiwan|[ˈtaɪˈwɑn]|n.|台灣|Taiwan is famous for its delicious night market food.（台灣以美味的夜市小吃聞名。）
+831|take|[tek]|v.|拿、帶走、花費（時間）、搭乘|I usually take the bus to school every day.（我通常每天搭公車上學。）
+832|talk|[tɔk]|v. / n.|說話、交談；演講|(v.) I often talk with my best friend.（我常和最好的朋友聊天。）<br>(n.) The doctor gave a helpful talk on health.（醫師發表了一場很有幫助的健康演講。）
+833|tall|[tɔl]|adj.|高的|My older brother is very tall and plays basketball.（我哥哥很高，而且會打籃球。）
+834|taxi|[ˈtæksi]|n.|計程車|We took a taxi to the airport this morning.（我們今天早上搭計程車去機場。）
+835|tea|[ti]|n.|茶|Would you like a cup of hot green tea?（你想喝一杯熱綠茶嗎？）
+836|teach|[titʃ]|v.|教、教導|Miss Lin will teach us how to sing this song.（林老師會教我們怎麼唱這首歌。）
+837|teacher|[ˈtitʃɚ]|n.|老師|Our English teacher is very kind and patient.（我們的英文老師非常親切又有耐心。）
+838|team|[tim]|n.|隊伍、團隊|Our school baseball team won the game yesterday.（我們學校的棒球隊昨天贏了比賽。）
+839|telephone|[ˈtɛləˌfon]|n. / v.|電話；打電話|(n.) Please answer the telephone in the living room.（請接客廳的電話。）<br>(v.) I will telephone you after I get home.（我回家後會打電話給你。）
+840|television|[ˈtɛləˌvɪʒən]|n.|電視|My grandpa likes to watch the news on television.（我爺爺喜歡在電視上看新聞。）
+841|tell|[tɛl]|v.|告訴、分辨|Can you tell me the way to the library?（你可以告訴我去圖書館的路嗎？）
+842|ten|[tɛn]|num.|十|There are ten apples in the big basket.（大籃子裡有十顆蘋果。）
+843|test|[tɛst]|n. / v.|考試、測驗；測試|(n.) We have a science test next Monday.（我們下週一有一場自然考試。）<br>(v.) Let's test the new microphone before class.（我們上課前先測試一下新麥克風吧。）
+844|than|[ðæn]|conj. / prep.|比|(conj.) He runs much faster than I do.（他跑得比我快多了。）<br>(prep.) My younger brother is taller than me.（我弟弟長得比我高。）
+845|thank|[θæŋk]|v.|感謝|I want to thank you for your kind help.（我想謝謝你的熱心幫忙。）
+846|that|[ðæt]|pron. / adj. / conj.|那個；引導子句|(pron.) That is my favorite movie of all time.（那是我最喜歡的電影。）<br>(adj.) Look at that cute puppy over there.（看那邊那隻可愛的小狗。）<br>(conj.) I believe that you can win the game.（我相信你能贏得比賽。）
+847|the|[ðə / ði]|art.|這、那（定冠詞）|Please close the door before you leave the room.（離開房間前請把門關上。）
+848|their|[ðɛr]|adj.|他們的|The students are cleaning their classroom right now.（學生們現在正在打掃他們的教室。）
+849|them|[ðɛm]|pron.|他們（受格）|I invited my cousins and cooked dinner for them.（我邀請了堂表兄弟姊妹並煮晚餐給他們吃。）
+850|then|[ðɛn]|adv.|那時、然後、那麼|Finish your homework first, and then you can play.（先把功課寫完，然後你才能玩。）
+851|there|[ðɛr]|adv.|那裡、在這裡／那裡有|There is a convenience store near my house.（我家附近有一間便利商店。）
+852|these|[ðiz]|pron. / adj.|這些|(pron.) These are the photos from our trip.（這些是我們旅行時拍的照片。）<br>(adj.) These new shoes feel very comfortable.（這雙新鞋穿起來很舒服。）
+853|they|[ðe]|pron.|他們、它們|They are practicing basketball on the school playground.（他們正在學校操場練習打籃球。）
+854|thing|[θɪŋ]|n.|東西、事情|Health is the most important thing in our life.（健康是我們生命中最重要的事情。）
+855|think|[θɪŋk]|v.|想、認為、思考|I think this math problem is very easy.（我覺得這道數學題非常簡單。）
+856|third|[θɝd]|num.|第三|Our classroom is on the third floor.（我們的教室在三樓。）
+857|thirteen|[ˌθɝˈtin]|num.|十三|My cousin will turn thirteen years old next week.（我表弟下星期就要滿十三歲了。）
+858|thirty|[ˈθɝti]|num.|三十|There are thirty students in my class.（我們班上有三十位學生。）
+859|this|[ðɪs]|pron. / adj.|這個|(pron.) This is the best cake I ever ate.（這是我吃過最好吃的蛋糕。）<br>(adj.) I want to read this comic book.（我想看這本漫畫書。）
+860|those|[ðoz]|pron. / adj.|那些|(pron.) Those are my uncle's old bicycles.（那些是我叔叔的舊腳踏車。）<br>(adj.) Could you pass me those blue pens?（你可以把那些藍筆遞給我嗎？）
+861|though|[ðo]|conj. / adv.|雖然、儘管；不過|(conj.) Though he was tired, he finished the work.（雖然他很累，他還是完成了工作。）<br>(adv.) The hike was long; we enjoyed it, though.（健行路程很長；不過我們很享受。）
+862|thousand|[ˈθaʊzənd]|num.|千|Over one thousand people came to the music concert.（超過一千人來參加這場音樂會。）
+863|three|[θri]|num.|三|I have three cute cats at my house.（我家養了三隻可愛的貓咪。）
+864|through|[θru]|prep. / adv.|穿過、透過、從頭到尾|(prep.) We walked slowly through the quiet forest.（我們慢慢穿過安靜的森林。）<br>(adv.) The guard opened the gate and let us through.（警衛打開大門讓我們通過。）
+865|throw|[θro]|v.|丟、投擲|Please throw the empty bottle into the recycling bin.（請把空瓶子丟進資源回收桶。）
+866|Thursday|[ˈθɝzde]|n.|星期四|We have our computer class every Thursday afternoon.（我們每個星期四下午都有電腦課。）
+867|ticket|[ˈtɪkɪt]|n.|票、入場券、罰單|I bought a movie ticket for Saturday night.（我買了一張星期六晚上的電影票。）
+868|tiger|[ˈtaɪgɚ]|n.|老虎|We saw a big orange tiger at the zoo.（我們在動物園看到一隻橘色的大老虎。）
+869|time|[taɪm]|n.|時間、次數、時代|What time does the school bus arrive here?（校車幾點會到達這裡？）
+870|tired|[taɪrd]|adj.|疲倦的、厭煩的|I feel very tired after running for thirty minutes.（跑了三十分鐘後，我覺得非常累。）
+871|to|[tu]|prep.|向、到、給、不定詞標記|I walk to school with my best friend.（我和我最好的朋友一起走路去上學。）
+872|today|[təˈde]|adv. / n.|今天|(adv.) We have a music lesson today.（我們今天有一堂音樂課。）<br>(n.) Today is my grandfather's seventieth birthday.（今天是我爺爺的七十大壽。）
+873|together|[təˈgɛðɚ]|adv.|一起、共同|Let's eat lunch together at the cafeteria today.（我們今天一起去餐廳吃午餐吧。）
+874|tomato|[təˈmeto]|n.|番茄|My mom made delicious tomato soup for dinner.（我媽媽晚餐煮了美味的番茄湯。）
+875|tomorrow|[təˈmɑro]|adv. / n.|明天|(adv.) My family will visit the museum tomorrow.（我們全家明天要去參觀博物館。）<br>(n.) Tomorrow will be warm and sunny.（明天將會是溫暖晴朗的一天。）
+876|too|[tu]|adv.|也、太|This box is too heavy for me to carry.（這個箱子對我來說太重了，搬不動。）
+877|tooth|[tuθ]|n.|牙齒（複數 teeth）|I have a bad tooth and need a dentist.（我有一顆蛀牙，需要去看牙醫。）
+878|top|[tɑp]|n. / adj.|頂部、上衣；頂尖的|(n.) We finally reached the top of the mountain.（我們終於登上了山頂。）<br>(adj.) She is a top student in our school.（她是我們學校的頂尖學生。）
+879|toy|[tɔɪ]|n.|玩具|The baby boy is playing with his toy car.（那個小男嬰正在玩他的玩具車。）
+880|train|[tren]|n. / v.|火車；訓練|(n.) We took a morning train to Kaohsiung.（我們搭早班火車去高雄。）<br>(v.) Athletes train hard every single day.（運動員每天都非常努力訓練。）
+881|trash|[træʃ]|n.|垃圾|Please take out the trash before nine o'clock.（請在九點前拿垃圾去倒。）
+882|travel|[ˈtrævəl]|v. / n.|旅行|(v.) I hope to travel around the world someday.（我希望有一天能環遊世界。）<br>(n.) Air travel is much faster than before.（航空旅行比以前快多了。）
+883|tree|[tri]|n.|樹|There is a tall mango tree in our yard.（我們院子裡有一棵高大的芒果樹。）
+884|trip|[trɪp]|n. / v.|旅行；絆倒|(n.) We had a wonderful school trip yesterday.（我們昨天的校外教學非常精彩。）<br>(v.) Be careful not to trip over that cord.（小心不要被那條電線絆倒了。）
+885|trouble|[ˈtrʌbəl]|n. / v.|麻煩、困難；困擾|(n.) Please tell me if you have any trouble.（如果你有任何困難請告訴我。）<br>(v.) Sorry to trouble you so late at night.（抱歉這麼晚還打擾你。）
+886|truck|[trʌk]|n.|卡車|A big white truck stopped in front of our store.（一輛白色大卡車停在我們店門口。）
+887|true|[tru]|adj.|真實的、正確的|Is it true that we have no school tomorrow?（我們明天不用上學是真的嗎？）
+888|try|[traɪ]|v. / n.|嘗試、試穿|(v.) You should try this tasty beef noodle soup.（你應該試試這碗美味的牛肉麵。）<br>(n.) Come on, give the puzzle another try.（加油，再試一次這個拼圖吧。）
+889|T-shirt|[ˈtiˌʃɝt]|n.|T恤|He likes to wear a white T-shirt and jeans.（他喜歡穿白色T恤配牛仔褲。）
+890|Tuesday|[ˈtjuzde]|n.|星期二|I have piano lessons every Tuesday after school.（我每個星期二放學後都要上鋼琴課。）
+891|turn|[tɝn]|v. / n.|轉彎、轉動、變成；輪流|(v.) Turn right at the next traffic light.（在下一個紅綠燈右轉。）<br>(n.) It is your turn to wash the dishes.（輪到你洗碗了。）
+892|TV|[ˌtiˈvi]|n.|電視|Don't watch too much TV before going to bed.（睡前不要看太多電視。）
+893|twelve|[twɛlv]|num.|十二|There are twelve months in a year.（一年有十二個月。）
+894|twenty|[ˈtwɛnti]|num.|二十|It takes twenty minutes to walk to the station.（走路去車站需要二十分鐘。）
+895|two|[tu]|num.|二|I ate two slices of bread for breakfast.（我早餐吃了兩片吐司。）
+896|ugly|[ˈʌgli]|adj.|醜陋的|The ugly duckling grew into a beautiful white swan.（醜小鴨長大後變成了一隻美麗的白天鵝。）
+897|umbrella|[ʌmˈbrɛlə]|n.|雨傘|Remember to bring an umbrella because it might rain.（記得帶把雨傘，因為可能會下雨。）
+898|uncle|[ˈʌŋkəl]|n.|叔叔、伯伯、舅舅、姑丈、姨丈|My uncle lives in Kaohsiung with his family.（我叔叔和他的家人住在高雄。）
+899|under|[ˈʌndɚ]|prep. / adv.|在……下面|(prep.) The lazy cat is sleeping under the chair.（那隻懶貓正在椅子下面睡覺。）<br>(adv.) The small paper boat slowly went under.（那艘小紙船慢慢沉了下去。）
+900|understand|[ˌʌndɚˈstænd]|v.|理解、明白|Do you understand what the teacher just said?（你聽得懂老師剛剛說的話嗎？）
+901|uniform|[ˈjunəˌfɔrm]|n.|制服|All students must wear their school uniform on Monday.（星期一所有學生都必須穿學校制服。）
+902|university|[ˌjunəˈvɝsəti]|n.|大學|My older sister is studying medicine at a university.（我姊姊正在大學攻讀醫學。）
+903|until|[ənˈtɪl]|prep. / conj.|直到……為止|(prep.) The library stays open until eight o'clock.（圖書館營業到八點為止。）<br>(conj.) Please wait here until the bus arrives.（請在這裡等到公車來。）
+904|up|[ʌp]|adv. / prep.|向上、起床、結束|(adv.) I usually wake up at six thirty.（我通常六點半起床。）<br>(prep.) The squirrels quickly ran up the tall tree.（松鼠很快地爬上了大樹。）
+905|upstairs|[ˈʌpˈstɛrz]|adv. / n.|在樓上、往樓上|(adv.) Please go upstairs and call your sister.（請上樓叫你姊姊下來。）<br>(n.) The upstairs of the house is very bright.（這棟房子的樓上非常明亮。）
+906|us|[ʌs]|pron.|我們（受格）|Our teacher gave us a lot of helpful advice.（我們老師給了我們很多有用的建議。）
+907|USA|[ˌju ɛs ˈe]|n.|美國|My aunt moved to the USA five years ago.（我阿姨五年前搬去美國了。）
+908|use|[juz / jus]|v. / n.|使用；用途|(v.) May I use your eraser for a minute?（我可以借用你的橡皮擦一下嗎？）<br>(n.) This old box still has a good use.（這個舊箱子還是很有用處。）
+909|useful|[ˈjusfəl]|adj.|有用的|This English dictionary is very useful for students.（這本英文字典對學生來說非常實用。）
+910|usual|[ˈjuʒuəl]|adj.|平常的、慣常的|He arrived at school earlier than usual today.（他今天比平常更早到學校。）
+911|usually|[ˈjuʒuəli]|adv.|通常|I usually drink a glass of milk after waking up.（我通常起床後會喝一杯牛奶。）
+912|vacation|[veˈkeʃən]|n.|假期、休假|Where are you going for your summer vacation?（你暑假打算去哪裡玩？）
+913|vegetable|[ˈvɛdʒtəbəl]|n.|蔬菜|Broccoli is my favorite green vegetable to eat.（花椰菜是我最喜歡吃的綠色蔬菜。）
+914|very|[ˈvɛri]|adv. / adj.|非常；正是|(adv.) The night market is very crowded tonight.（今晚的夜市非常擁擠。）<br>(adj.) This is the very song I was looking for.（這正是我一直在找的那首歌。）
+915|video|[ˈvɪdɪˌo]|n.|影片、視訊|We watched a funny cat video on the Internet.（我們在網路上看了一支搞笑的貓咪影片。）
+916|village|[ˈvɪlɪdʒ]|n.|村莊|My grandparents live in a quiet mountain village.（我祖父母住在一個安靜的山村裡。）
+917|violin|[ˌvaɪəˈlɪn]|n.|小提琴|She started learning the violin at age six.（她六歲就開始學小提琴了。）
+918|visit|[ˈvɪzɪt]|v. / n.|拜訪、參觀|(v.) We visit our grandparents every weekend.（我們每個週末都會去探望祖父母。）<br>(n.) Thank you for your kind visit today.（謝謝你今天的親切來訪。）
+919|voice|[vɔɪs]|n.|聲音（人聲）、意見|She has a sweet voice and sings very well.（她的聲音很甜美，唱歌非常好聽。）
+920|volleyball|[ˈvɑliˌbɔl]|n.|排球|My classmates love playing volleyball after school.（我的同學們喜歡放學後打排球。）
+921|wait|[wet]|v.|等待|Please wait for me at the school gate.（請在校門口等我。）
+922|wake|[wek]|v.|醒來、叫醒|My alarm clock helps me wake up on time.（我的鬧鐘幫我準時醒來。）
+923|walk|[wɔk]|v. / n.|走路、散步|(v.) I walk to school with my neighbors.（我和鄰居一起走路去上學。）<br>(n.) Let's take a walk after dinner.（我們晚餐後去散步吧。）
+924|wall|[wɔl]|n.|牆壁|There is a colorful map on the classroom wall.（教室的牆壁上有一張彩色的地圖。）
+925|want|[wɑnt]|v.|想要、需要|I want to buy a new backpack for school.（我想買一個新的書包去上學。）
+926|warm|[wɔrm]|adj. / v.|溫暖的、熱情的；使變暖|(adj.) Drink some warm water when you catch a cold.（感冒時要喝點溫水。）<br>(v.) The campfire soon warmed our cold hands.（營火很快暖和了我們冰冷的雙手。）
+927|wash|[wɑʃ]|v. / n.|洗、清洗|(v.) Remember to wash your hands before eating.（吃飯前記得洗手。）<br>(n.) My dirty jacket needs a good wash.（我這件髒外套需要好好洗一洗。）
+928|watch|[wɑtʃ]|v. / n.|觀看、留意；手錶|(v.) We like to watch baseball games on TV.（我們喜歡在電視上看棒球比賽。）<br>(n.) My mom gave me a new watch.（媽媽送了我一支新手錶。）
+929|water|[ˈwɔtɚ]|n. / v.|水；澆水|(n.) Please bring a bottle of water with you.（請隨身帶一瓶水。）<br>(v.) I water the flowers every morning.（我每天早上都會幫花澆水。）
+930|way|[we]|n.|道路、方法、方向|Can you show me the way to the station?（你能指給我看去車站的路嗎？）
+931|we|[wi]|pron.|我們|We are going to have a picnic this Sunday.（我們這星期日要去野餐。）
+932|wear|[wɛr]|v.|穿、戴、磨損|You should wear a jacket when it is windy.（風大的時候你應該穿件外套。）
+933|weather|[ˈwɛðɚ]|n.|天氣|The weather is very cool and comfortable today.（今天的天氣非常涼爽舒適。）
+934|Wednesday|[ˈwɛnzde]|n.|星期三|Our music club meets every Wednesday afternoon.（我們的音樂社每個星期三下午集合。）
+935|week|[wik]|n.|星期、週|There are seven days in a week.（一個星期有七天。）
+936|weekend|[ˈwikˌɛnd]|n.|週末|What do you usually do on the weekend?（你週末通常都做些什麼？）
+937|welcome|[ˈwɛlkəm]|v. / adj. / interj.|歡迎；受歡迎的|(v.) Our class welcomed the new student warmly.（我們班熱情地歡迎這位新同學。）<br>(adj.) You are always welcome at our house.（我們家隨時都歡迎你。）<br>(interj.) Welcome! Please come in and make yourself comfortable.（歡迎！請進來隨意坐。）
+938|well|[wɛl]|adv. / adj. / n.|好地、充分地；健康的；水井|(adv.) She plays the piano very well.（她的鋼琴彈得非常好。）<br>(adj.) I hope you get well very soon.（希望你很快就能康復。）<br>(n.) The villagers got clean water from the well.（村民們從這口井裡取得乾淨的水。）
+939|west|[wɛst]|n. / adj. / adv.|西方（的）|(n.) The sun always sets in the west.（太陽總是從西方落下。）<br>(adj.) A strong west wind blew all night.（強勁的西風吹了一整晚。）<br>(adv.) They drove west toward the sunny beach.（他們往西開車前往陽光普照的海灘。）
+940|wet|[wɛt]|adj.|濕的、下雨的|My shoes got completely wet in the heavy rain.（我的鞋子在大雨中完全濕透了。）
+941|what|[hwɑt]|pron. / adj.|什麼|(pron.) What do you want for dinner tonight?（你今晚晚餐想吃什麼？）<br>(adj.) What subject do you like the most?（你最喜歡哪一個科目？）
+942|when|[hwɛn]|adv. / conj.|何時；當……時|(adv.) When will the concert begin tonight?（今晚的音樂會什麼時候開始？）<br>(conj.) I felt happy when I saw my dog.（當我看到我的狗時，我覺得很開心。）
+943|where|[hwɛr]|adv. / conj.|哪裡；在……的地方|(adv.) Where did you put my umbrella?（你把我的雨傘放在哪裡了？）<br>(conj.) Put the keys where you can find them.（把鑰匙放在你找得到的地方。）
+944|which|[hwɪtʃ]|pron. / adj.|哪一個|(pron.) Which is heavier, gold or silver?（黃金和白銀哪一個比較重？）<br>(adj.) Which bus goes to the train station?（哪一班公車會到火車站？）
+945|while|[hwaɪl]|conj. / n.|當……時候、然而；一會兒|(conj.) He listened to music while he cleaned his room.（他整理房間的時候一邊聽音樂。）<br>(n.) Please sit down and rest for a while.（請坐下來休息一會兒。）
+946|white|[hwaɪt]|adj. / n.|白色的；白色|(adj.) She wore a clean white shirt today.（她今天穿了一件乾淨的白襯衫。）<br>(n.) White is my favorite color for summer clothes.（白色是我最喜歡的夏季衣服顏色。）
+947|who|[hu]|pron.|誰|Who is that friendly boy talking to Amy?（正在跟艾咪說話的那個友善男孩是誰？）
+948|why|[hwaɪ]|adv.|為什麼|Why were you late for English class today?（你今天上英文課為什麼遲到了？）
+949|wide|[waɪd]|adj. / adv.|寬的、廣泛的|(adj.) The new road is very wide and smooth.（這條新路非常寬敞又平坦。）<br>(adv.) Open your eyes wide and look carefully.（睜大你的眼睛仔細看。）
+950|wife|[waɪf]|n.|妻子（複數 wives）|Mr. Chen and his wife run a bakery together.（陳先生和他的妻子一起經營一間麵包店。）
+951|wild|[waɪld]|adj.|野生的、狂野的|Many wild monkeys live in the mountains here.（這裡的山上住著許多野生猴子。）
+952|will|[wɪl]|aux. / n.|將會；意志、遺囑|(aux.) It will be sunny this coming weekend.（這個週末將會是晴天。）<br>(n.) She has a strong will to succeed.（她有強烈的成功意志。）
+953|win|[wɪn]|v. / n.|贏得、獲勝|(v.) Our team worked hard to win the game.（我們隊努力打拚以贏得比賽。）<br>(n.) That big win made all the fans cheer.（那場大勝讓所有球迷歡呼。）
+954|wind|[wɪnd]|n.|風|A strong wind blew my hat off my head.（一陣強風把我的帽子從頭上吹走了。）
+955|window|[ˈwɪndo]|n.|窗戶|Please open the window to let fresh air in.（請打開窗戶讓新鮮空氣進來。）
+956|windy|[ˈwɪndi]|adj.|風大的、多風的|It is too windy to fly a kite today.（今天風太大了，不適合放風箏。）
+957|wine|[waɪn]|n.|葡萄酒、酒|My dad had a glass of red wine at dinner.（我爸爸晚餐時喝了一杯紅酒。）
+958|wing|[wɪŋ]|n.|翅膀|The poor little bird hurt its left wing.（這隻可憐的小鳥弄傷了牠的左邊翅膀。）
+959|winner|[ˈwɪnɚ]|n.|贏家、優勝者|She was the proud winner of the speech contest.（她是這場演講比賽引以為傲的優勝者。）
+960|winter|[ˈwɪntɚ]|n.|冬天|It sometimes snows on high mountains in winter.（冬天時高山上有時候會下雪。）
+961|wise|[waɪz]|adj.|明智的、聰明的|It is wise to save money for the future.（為未來存錢是很明智的做法。）
+962|wish|[wɪʃ]|v. / n.|希望、祝願；願望|(v.) I wish you a very happy birthday.（祝你生日非常快樂。）<br>(n.) Close your eyes and make a wish.（閉上眼睛許個願吧。）
+963|with|[wɪð]|prep.|和、用、具有|I like to drink black tea with milk.（我喜歡在紅茶裡加牛奶喝。）
+964|without|[wɪðˈaʊt]|prep.|沒有、無|We cannot live without clean air and water.（沒有乾淨的空氣和水，我們就無法生存。）
+965|wolf|[wʊlf]|n.|狼（複數 wolves）|The hungry wolf howled loudly in the dark forest.（飢餓的狼在黑暗的森林裡大聲嚎叫。）
+966|woman|[ˈwʊmən]|n.|女人（複數 women）|That kind woman helped me find my lost bag.（那位親切的女士幫我找到了遺失的包包。）
+967|wonder|[ˈwʌndɚ]|v. / n.|想知道、驚奇；奇觀|(v.) I wonder who left this gift here.（我想知道是誰把這份禮物留在這裡的。）<br>(n.) The Great Wall is a famous world wonder.（萬里長城是著名的世界奇觀。）
+968|wonderful|[ˈwʌndɚfəl]|adj.|極好的、美妙的|We had a wonderful time at the beach yesterday.（我們昨天在海邊玩得非常開心。）
+969|wood|[wʊd]|n.|木頭、樹林（woods）|This heavy dining table is made of real wood.（這張沉重的餐桌是用真木頭做的。）
+970|word|[wɝd]|n.|字、單字、話語|Please check the spelling of every English word.（請檢查每一個英文單字的拼法。）
+971|work|[wɝk]|v. / n.|工作、運作、有效；作品|(v.) My parents work hard for our family.（我父母為了我們家努力工作。）<br>(n.) That painting is a famous work of art.（那幅畫是一件著名的藝術作品。）
+972|workbook|[ˈwɝkˌbʊk]|n.|習作本|Don't forget to finish page ten in your workbook.（別忘了完成你習作本的第十頁。）
+973|worker|[ˈwɝkɚ]|n.|工人、工作者|Every worker in the factory wears a safety helmet.（工廠裡的每位工人都戴著安全帽。）
+974|world|[wɝld]|n.|世界|I want to travel around the world someday.（我希望有一天能環遊世界。）
+975|worried|[ˈwɝid]|adj.|感到擔心的|My mom looked worried when I came home late.（我晚回家時，媽媽看起來很擔心。）
+976|worry|[ˈwɝi]|v. / n.|擔心、煩惱|(v.) Do not worry too much about the test.（別太擔心這場考試。）<br>(n.) Money is not her biggest worry right now.（金錢目前不是她最大的煩惱。）
+977|worse|[wɝs]|adj. / adv.|更糟的（bad 比較級）|(adj.) My cold feels even worse this morning.（我的感冒今天早上感覺更嚴重了。）<br>(adv.) He sang worse than he did last week.（他唱得比上週還差。）
+978|worst|[wɝst]|adj. / adv.|最糟的（bad 最高級）|(adj.) That was the worst typhoon of the year.（那是今年最嚴重的颱風。）<br>(adv.) I performed worst in the final round.（我在最後一輪表現得最差。）
+979|worth|[wɝθ]|adj.|值得的|This interesting history museum is well worth a visit.（這座有趣的歷史博物館非常值得一遊。）
+980|would|[wʊd]|aux.|將會、願意（will 過去式）|Would you like to join our basketball game?（你想加入我們的籃球比賽嗎？）
+981|write|[raɪt]|v.|寫、寫作|Please write your name clearly on the test paper.（請把你的名字清楚地寫在考卷上。）
+982|writer|[ˈraɪtɚ]|n.|作家|She dreams of becoming a famous writer someday.（她夢想有一天成為著名的作家。）
+983|wrong|[rɔŋ]|adj. / adv.|錯誤的、不對的|(adj.) Sorry, I got on the wrong bus.（抱歉，我搭錯公車了。）<br>(adv.) You spelled my English name wrong.（你把我的英文名字拼錯了。）
+984|X-ray|[ˈɛksˌre]|n.|X光|The doctor took an X-ray of my broken arm.（醫生幫我骨折的手臂照了一張X光。）
+985|yard|[jɑrd]|n.|院子、碼|Our brown dog loves running in the back yard.（我們的棕色小狗喜歡在後院奔跑。）
+986|year|[jɪr]|n.|年、歲|We will start junior high school next year.（我們明年就要上國中了。）
+987|yell|[jɛl]|v. / n.|大喊、叫嚷|(v.) Please do not yell inside the library.（請不要在圖書館裡大喊大叫。）<br>(n.) We heard a loud yell from the playground.（我們聽到操場傳來一聲大叫。）
+988|yellow|[ˈjɛlo]|adj. / n.|黃色的；黃色|(adj.) She picked a bright yellow banana.（她挑了一根鮮黃色的香蕉。）<br>(n.) Yellow makes this small room look brighter.（黃色讓這間小房間看起來更明亮。）
+989|yes|[jɛs]|adv.|是、對|Yes, I would love to go to the movie.（好啊，我很樂意去看電影。）
+990|yesterday|[ˈjɛstɚde]|adv. / n.|昨天|(adv.) I bought a new notebook yesterday.（我昨天買了一本新筆記本。）<br>(n.) Yesterday was a really exciting day.（昨天真是令人興奮的一天。）
+991|yet|[jɛt]|adv. / conj.|尚未、還；然而|(adv.) Have you finished your lunch yet?（你吃完午餐了嗎？）<br>(conj.) The bag is small, yet it holds a lot.（這個袋子很小，然而它能裝很多東西。）
+992|you|[ju]|pron.|你、你們|Thank you so much for your wonderful birthday gift.（非常謝謝你送我這麼棒的生日禮物。）
+993|young|[jʌŋ]|adj.|年輕的|My young cousin just started elementary school this year.（我年幼的表弟今年剛上國小。）
+994|your|[jʊr]|adj.|你的、你們的|Please put your books back into your schoolbag.（請把你的書放回書包裡。）
+995|yours|[jʊrz]|pron.|你的、你們的（所有格代名詞）|This blue pen is mine, and that one is yours.（這支藍筆是我的，那一支是你的。）
+996|yourself|[jʊrˈsɛlf]|pron.|你自己|Please take good care of yourself during the trip.（旅途中請好好照顧你自己。）
+997|yummy|[ˈjʌmi]|adj.|美味的、好吃的|My grandma makes really yummy dumplings for us.（我奶奶會包非常好吃的水餃給我們吃。）
+998|zebra|[ˈzibrə]|n.|斑馬|A zebra has black and white stripes on its body.（斑馬身上有黑白相間的條紋。）
+999|zero|[ˈzɪro]|num. / n.|零|(num.) There are zero clouds in the sky today.（今天天空萬里無雲。）<br>(n.) The temperature fell below zero last night.（昨晚氣溫降到了零度以下。）
+1000|zoo|[zu]|n.|動物園|My little brother loves visiting the city zoo.（我弟弟很喜歡去逛市立動物園。）
+`;
+
+const WORDS = RAW_DATA.trim().split('\n').map(line => {
+  const [id, word, kk, pos, zh, ex] = line.split('|');
+  const firstChar = word.trim()[0].toUpperCase();
+  return { id: Number(id), word, kk, pos, zh, ex, letter: firstChar };
+});
+
+let currentLetter = 'ALL';
+let currentPos = 'ALL';
+let searchQuery = '';
+let currentPage = 1;
+let pageSize = 50;
+let maskZh = false;
+let maskEn = false;
+let markedOnly = false;
+let fontScale = localStorage.getItem('vocab_1000_font') || 'lg';
+
+let markedIds = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem('vocab_1000_marks') || '[]');
+  if (Array.isArray(saved)) markedIds = new Set(saved);
+} catch (e) {}
+
+function saveMarks() {
+  try {
+    localStorage.setItem('vocab_1000_marks', JSON.stringify([...markedIds]));
+  } catch (e) {}
+}
+
+const FONT_CLASSES = {
+  md: { word: 'text-base', kk: 'text-xs', zh: 'text-sm', ex: 'text-sm', pos: 'text-xs' },
+  lg: { word: 'text-xl', kk: 'text-sm', zh: 'text-lg', ex: 'text-base', pos: 'text-xs' },
+  xl: { word: 'text-2xl', kk: 'text-base', zh: 'text-xl', ex: 'text-lg', pos: 'text-sm' }
+};
+
+function setFontScale(scale) {
+  fontScale = scale;
+  try { localStorage.setItem('vocab_1000_font', scale); } catch (e) {}
+  ['md', 'lg', 'xl'].forEach(s => {
+    const btn = document.getElementById('font-' + s);
+    const active = s === scale;
+    btn.classList.toggle('bg-[var(--primary)]', active);
+    btn.classList.toggle('text-[var(--primary-foreground)]', active);
+    btn.classList.toggle('font-semibold', active);
+  });
+  render();
+}
+
+function toggleMark(id) {
+  if (markedIds.has(id)) markedIds.delete(id);
+  else markedIds.add(id);
+  saveMarks();
+  render();
+}
+
+function toggleMarkedOnly() {
+  markedOnly = !markedOnly;
+  currentPage = 1;
+  const btn = document.getElementById('btn-marked-only');
+  btn.classList.toggle('bg-[var(--primary)]', markedOnly);
+  btn.classList.toggle('text-[var(--primary-foreground)]', markedOnly);
+  btn.classList.toggle('border-transparent', markedOnly);
+  render();
+}
+
+function clearAllMarks() {
+  if (markedIds.size === 0) return;
+  markedIds.clear();
+  saveMarks();
+  if (markedOnly) toggleMarkedOnly();
+  else render();
+}
+
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const letterCounts = {};
+letters.forEach(l => letterCounts[l] = 0);
+WORDS.forEach(w => {
+  if (letterCounts[w.letter] !== undefined) letterCounts[w.letter]++;
+});
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.split('/')[0].trim();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'en-US';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleMask(type) {
+  if (type === 'zh') {
+    maskZh = !maskZh;
+    document.getElementById('btn-mask-zh').classList.toggle('bg-[var(--primary)]', maskZh);
+    document.getElementById('btn-mask-zh').classList.toggle('text-[var(--primary-foreground)]', maskZh);
+  } else {
+    maskEn = !maskEn;
+    document.getElementById('btn-mask-en').classList.toggle('bg-[var(--primary)]', maskEn);
+    document.getElementById('btn-mask-en').classList.toggle('text-[var(--primary-foreground)]', maskEn);
+  }
+  document.getElementById('mask-hint').classList.toggle('hidden', !maskZh && !maskEn);
+  render();
+}
+
+function renderAzBar() {
+  const bar = document.getElementById('az-bar');
+  const allActive = currentLetter === 'ALL';
+  let html = `<button onclick="setLetter('ALL')" class="px-2.5 py-1 rounded-md border transition cursor-pointer ${allActive ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'border-[var(--border)] bg-[var(--background)] hover:opacity-80'}">全部 (${WORDS.length})</button>`;
+  for (const l of letters) {
+    const active = currentLetter === l;
+    html += `<button onclick="setLetter('${l}')" class="px-2 py-1 rounded-md border transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'border-[var(--border)] bg-[var(--background)] hover:opacity-80'}">${l} <span class="opacity-70">${letterCounts[l]}</span></button>`;
+  }
+  bar.innerHTML = html;
+}
+
+function setLetter(l) {
+  currentLetter = l;
+  currentPage = 1;
+  renderAzBar();
+  render();
+}
+
+function setPage(p) {
+  currentPage = p;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setPageSize(s) {
+  pageSize = s;
+  currentPage = 1;
+  render();
+}
+
+function getFiltered() {
+  const q = searchQuery.trim().toLowerCase();
+  return WORDS.filter(w => {
+    if (markedOnly && !markedIds.has(w.id)) return false;
+    if (currentLetter !== 'ALL' && w.letter !== currentLetter) return false;
+    if (currentPos !== 'ALL' && !w.pos.includes(currentPos)) return false;
+    if (q) {
+      const hay = `${w.word} ${w.zh} ${w.ex}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+const POS_ZH = {
+  'n.': '名詞',
+  'v.': '動詞',
+  'adj.': '形容詞',
+  'adv.': '副詞',
+  'prep.': '介系詞',
+  'conj.': '連接詞',
+  'pron.': '代名詞',
+  'num.': '數詞',
+  'aux.': '助動詞',
+  'art.': '冠詞',
+  'interj.': '感嘆詞'
+};
+
+function formatPosHtml(posStr) {
+  return posStr.split('/').map(p => {
+    const t = p.trim();
+    const zh = POS_ZH[t];
+    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]"><span>${t}</span>${zh ? `<span class="opacity-75">${zh}</span>` : ''}</span>`;
+  }).join(' ');
+}
+
+function formatPosText(posStr) {
+  return posStr.split('/').map(p => {
+    const t = p.trim();
+    return POS_ZH[t] ? `${t}${POS_ZH[t]}` : t;
+  }).join(' / ');
+}
+
+function render() {
+  const fc = FONT_CLASSES[fontScale] || FONT_CLASSES.lg;
+  document.getElementById('marked-count').textContent = markedIds.size;
+  document.getElementById('btn-clear-marks').classList.toggle('hidden', markedIds.size === 0);
+
+  const filtered = getFiltered();
+  const total = filtered.length;
+  const effectiveSize = pageSize === 0 ? Math.max(total, 1) : pageSize;
+  const totalPages = Math.max(1, Math.ceil(total / effectiveSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * effectiveSize;
+  const items = filtered.slice(start, start + effectiveSize);
+
+  document.getElementById('status-text').textContent =
+    total === 0 ? '找不到符合條件的單字' : `顯示第 ${start + 1}–${start + items.length} 筆（共 ${total} 筆）`;
+
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = items.map(w => {
+    const isMarked = markedIds.has(w.id);
+    return `
+    <tr class="transition print-break ${isMarked ? 'bg-[var(--warning)]/10' : 'hover:bg-[var(--content)]/60'}">
+      <td class="py-3 px-2 text-center align-top">
+        <button onclick="toggleMark(${w.id})" title="${isMarked ? '取消標記' : '標記為需要多背'}"
+          class="text-xl leading-none px-1.5 py-1 rounded hover:bg-[var(--content)] transition cursor-pointer ${isMarked ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] opacity-45 hover:opacity-100'}">
+          ${isMarked ? '★' : '☆'}
+        </button>
+      </td>
+      <td class="py-3 px-2 text-center align-top font-mono text-sm text-[var(--muted-foreground)]">${w.id}</td>
+      <td class="py-3 px-3 align-top">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span onclick="this.classList.toggle('revealed')" class="font-bold ${fc.word} ${maskEn ? 'masked-text cursor-pointer' : ''}">${w.word}</span>
+          <button onclick="speak('${w.word.replace(/'/g, "\\'")}')" title="發音" class="no-print text-xs px-1.5 py-0.5 rounded bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊</button>
+          <button onclick="openMouthModal(${w.id})" title="發音嘴型" class="no-print text-xs px-1.5 py-0.5 rounded bg-[var(--content)] hover:opacity-80 cursor-pointer">👄</button>
+        </div>
+        <div class="${fc.kk} font-mono text-[var(--muted-foreground)] mt-1 ${maskEn ? 'masked-text cursor-pointer' : ''}" onclick="this.classList.toggle('revealed')">${w.kk}</div>
+      </td>
+      <td class="py-3 px-3 align-top">
+        <div class="flex flex-wrap gap-1">${formatPosHtml(w.pos)}</div>
+      </td>
+      <td class="py-3 px-3 align-top">
+        <span onclick="this.classList.toggle('revealed')" class="font-medium ${fc.zh} ${maskZh ? 'masked-text cursor-pointer' : ''}">${w.zh}</span>
+      </td>
+      <td class="py-3 px-3 align-top ${fc.ex} leading-relaxed text-[var(--foreground)]/90">${w.ex}</td>
+    </tr>
+  `}).join('');
+
+  const mobileList = document.getElementById('mobile-list');
+  mobileList.innerHTML = items.map(w => {
+    const isMarked = markedIds.has(w.id);
+    return `
+    <div class="border rounded-xl p-4 space-y-2.5 print-break ${isMarked ? 'bg-[var(--warning)]/10 border-[var(--warning)]/60' : 'bg-[var(--card)] border-[var(--border)]'}">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="toggleMark(${w.id})" class="text-xl leading-none cursor-pointer ${isMarked ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] opacity-50'}">
+              ${isMarked ? '★' : '☆'}
+            </button>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">#${w.id}</span>
+            <span onclick="this.classList.toggle('revealed')" class="font-bold ${fc.word} ${maskEn ? 'masked-text cursor-pointer' : ''}">${w.word}</span>
+            <button onclick="speak('${w.word.replace(/'/g, "\\'")}')" class="no-print text-xs px-1.5 py-0.5 rounded bg-[var(--content)]">🔊</button>
+            <button onclick="openMouthModal(${w.id})" class="no-print text-xs px-1.5 py-0.5 rounded bg-[var(--content)]">👄</button>
+          </div>
+          <div class="${fc.kk} font-mono text-[var(--muted-foreground)] mt-1">${w.kk}</div>
+        </div>
+        <div class="flex flex-wrap justify-end gap-1 shrink-0">${formatPosHtml(w.pos)}</div>
+      </div>
+      <div onclick="this.classList.toggle('revealed')" class="font-medium ${fc.zh} ${maskZh ? 'masked-text cursor-pointer' : ''}">${w.zh}</div>
+      <div class="${fc.ex} leading-relaxed text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">${w.ex}</div>
+    </div>
+  `}).join('');
+
+  const pag = document.getElementById('pagination');
+  let pHtml = '';
+  if (totalPages > 1) {
+    pHtml += `<button onclick="setPage(${Math.max(1, currentPage - 1)})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded border border-[var(--border)] disabled:opacity-40 cursor-pointer">上一頁</button>`;
+    pHtml += `<span class="px-2 text-[var(--muted-foreground)]">第 ${currentPage} / ${totalPages} 頁</span>`;
+    pHtml += `<button onclick="setPage(${Math.min(totalPages, currentPage + 1)})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded border border-[var(--border)] disabled:opacity-40 cursor-pointer">下一頁</button>`;
+  }
+  pHtml += `<select onchange="setPageSize(Number(this.value))" class="ml-2 px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+    <option value="50" ${pageSize === 50 ? 'selected' : ''}>每頁 50 筆</option>
+    <option value="100" ${pageSize === 100 ? 'selected' : ''}>每頁 100 筆</option>
+    <option value="0" ${pageSize === 0 ? 'selected' : ''}>顯示全部（適合列印）</option>
+  </select>`;
+  pag.innerHTML = pHtml;
+}
+
+document.getElementById('search-input').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  currentPage = 1;
+  render();
+});
+
+document.getElementById('pos-filter').addEventListener('change', e => {
+  currentPos = e.target.value;
+  currentPage = 1;
+  render();
+});
+
+// --- Mouth Shape Phonetics Engine ---
+const PHONEMES = {
+  'aɪ': { title: '雙母音「愛」', shape: 'open_smile', tip: '先大口張開發「啊」，再迅速往兩側拉開微笑滑向「一」。' },
+  'aʊ': { title: '雙母音「奧」', shape: 'open_round', tip: '先大口張開發「啊」，再迅速收圓嘴唇滑向「屋」。' },
+  'ɔɪ': { title: '雙母音「歐一」', shape: 'round_smile', tip: '先圓唇微撅發「喔」，再拉平嘴角滑向「一」。' },
+  'tʃ': { title: '無聲「去」音', shape: 'pucker', tip: '雙唇向前微微撅起成方形，舌尖抵住上齒齦後用力送氣。' },
+  'dʒ': { title: '有聲「居」音', shape: 'pucker', tip: '嘴型與 tʃ 相同（雙唇微撅），但聲帶需要振動發聲。' },
+  'hw': { title: '吹氣「ㄏㄨ」音', shape: 'round_tight', tip: '雙唇收成小圓孔，先輕輕吹氣再帶出「喔」的音。' },
+  'i':  { title: '長母音「一」', shape: 'smile', tip: '嘴角向兩側用力拉開像微笑，上下齒微開，舌尖抵下齒。' },
+  'ɪ':  { title: '短母音「一」', shape: 'half_smile', tip: '嘴巴微張放鬆，比長音 [i] 稍微打開一點、不用力拉寬。' },
+  'e':  { title: '雙/長母音「ㄟ」', shape: 'mid_smile', tip: '嘴角微向兩側拉開，開口約一指寬，舌面抬高發「ㄟ」。' },
+  'ɛ':  { title: '短母音「ㄝ」', shape: 'mid_open', tip: '嘴巴自然張開約兩指寬，嘴角放鬆，發「ㄝ」的短音。' },
+  'æ':  { title: '蝴蝶音「ㄝˋ」', shape: 'wide_flat', tip: '下巴盡量往下拉大（約三指寬），嘴角往兩側扁平拉開。' },
+  'ɑ':  { title: '大口「啊」', shape: 'wide_open', tip: '嘴巴張到最大呈橢圓形，舌頭平放低處，像看醫生說「啊」。' },
+  'ɔ':  { title: '圓唇「喔」', shape: 'round_open', tip: '雙唇向前收圓，上下張開約兩指寬，發出低沉圓潤的「喔」。' },
+  'o':  { title: '長母音「歐」', shape: 'round_mid', tip: '雙唇收圓向前突出，發音過程中嘴唇慢慢再縮圓一點。' },
+  'ʊ':  { title: '短母音「屋」', shape: 'round_relax', tip: '雙唇微圓但不要太緊繃，稍微放鬆地發出短促的「屋」。' },
+  'u':  { title: '長母音「屋」', shape: 'round_tight', tip: '雙唇用力往前嘟成小圓圈（像吹蠟燭），發出飽滿的「屋」。' },
+  'ʌ':  { title: '短母音「阿」', shape: 'mid_open', tip: '嘴巴自然張開約一指半，舌頭放鬆在中間，短促發音。' },
+  'ə':  { title: '輕音「ㄜ」', shape: 'relax', tip: '嘴唇、舌頭與下巴完全放鬆，輕輕張開一點發出「ㄜ」。' },
+  'ɝ':  { title: '捲舌重音「ㄦ」', shape: 'curl', tip: '雙唇微圓向前，舌尖往後捲起（不碰上顎），聲帶振動。' },
+  'ɚ':  { title: '捲舌輕音「ㄦ」', shape: 'curl', tip: '嘴巴放鬆微開，舌尖輕輕往後捲起，輕聲帶過「ㄦ」。' },
+  'p':  { title: '無聲雙唇「ㄆ」', shape: 'closed', tip: '上下嘴唇先緊緊閉合蓄氣，再突然爆開吐氣（不振動聲帶）。' },
+  'b':  { title: '有聲雙唇「ㄅ」', shape: 'closed', tip: '上下嘴唇先緊閉，再爆開並同時振動聲帶。' },
+  'm':  { title: '鼻音雙唇「ㄇ」', shape: 'closed', tip: '上下嘴唇緊閉，氣流從鼻子出來，發出「嗯」的鼻音。' },
+  'f':  { title: '無聲咬唇「ㄈ」', shape: 'bite_lip', tip: '上排牙齒輕輕咬住下嘴唇內側，從齒唇縫隙吹出氣流。' },
+  'v':  { title: '有聲咬唇「ヴ」', shape: 'bite_lip', tip: '上排牙齒輕咬下嘴唇，同時振動聲帶讓嘴唇有麻麻的感覺。' },
+  'θ':  { title: '無聲咬舌「嘶」', shape: 'tongue_teeth', tip: '舌尖輕輕伸出夾在上下排牙齒中間，吹出氣流（不振動聲帶）。' },
+  'ð':  { title: '有聲咬舌「茲」', shape: 'tongue_teeth', tip: '舌尖輕夾在上下排牙齒中間，同時振動聲帶發聲。' },
+  't':  { title: '無聲舌尖「ㄊ」', shape: 'teeth_gap', tip: '上下齒微開，舌尖頂住上牙齦後用力彈開吐氣。' },
+  'd':  { title: '有聲舌尖「ㄉ」', shape: 'teeth_gap', tip: '上下齒微開，舌尖頂住上牙齦後彈開並振動聲帶。' },
+  'n':  { title: '鼻音「ㄋ」', shape: 'teeth_gap', tip: '嘴巴微開，舌尖緊貼上牙齦，氣流從鼻腔出來。' },
+  'l':  { title: '邊音「ㄌ」', shape: 'teeth_gap', tip: '舌尖抵住上牙齦，氣流從舌頭兩側流出（字尾時舌尖要頂好）。' },
+  's':  { title: '無聲「ㄙ」', shape: 'teeth_close', tip: '上下牙齒輕輕合攏（不咬緊），嘴角微拉開，從齒縫吹氣。' },
+  'z':  { title: '有聲「ㄗ」', shape: 'teeth_close', tip: '上下牙齒輕合，嘴型同 [s]，但聲帶振動像蜜蜂嗡嗡叫。' },
+  'ʃ':  { title: '無聲「ㄒㄩ」', shape: 'pucker', tip: '雙唇向前嘟起微張，舌面抬高，發出像安靜「噓」的氣音。' },
+  'ʒ':  { title: '有聲「ㄖ」', shape: 'pucker', tip: '雙唇向前嘟起微張，嘴型同 [ʃ]，但聲帶振動發聲。' },
+  'r':  { title: '捲舌「ㄖ」', shape: 'curl', tip: '雙唇略微收圓往前突，舌尖向口腔內捲起不碰上顎。' },
+  'k':  { title: '無聲舌根「ㄎ」', shape: 'relax', tip: '嘴巴微張，舌根抬起頂住軟顎後突然放開吐氣。' },
+  'g':  { title: '有聲舌根「ㄍ」', shape: 'relax', tip: '嘴巴微張，舌根頂住軟顎後放開並振動聲帶。' },
+  'ŋ':  { title: '後鼻音「ㄥ」', shape: 'relax', tip: '嘴巴微張，舌根抬起貼住軟顎，聲音從鼻腔共鳴發出。' },
+  'h':  { title: '無聲「ㄏ」', shape: 'relax', tip: '嘴巴微張放鬆，從喉嚨輕輕哈出一口氣。' },
+  'j':  { title: '半母音「ㄧ」', shape: 'smile', tip: '嘴角向兩側拉開微笑，舌面抬高快速滑向後面的母音。' },
+  'w':  { title: '半母音「ㄨ」', shape: 'round_tight', tip: '雙唇先收成很小的圓形（像親吻），再迅速滑向後面的母音。' }
+};
+
+const MOUTH_SVG_PRESETS = {
+  closed:       { rx: 40, ry: 2,  ul: 'M 58 74 Q 88 64 110 68 Q 132 64 162 74 Q 132 74 110 74 Q 88 74 58 74 Z', ll: 'M 58 74 Q 110 92 162 74 Q 132 74 110 74 Q 88 74 58 74 Z', ut: false, lt: false, tg: 'none' },
+  bite_lip:     { rx: 42, ry: 9,  ul: 'M 58 70 Q 88 55 110 61 Q 132 55 162 70 Q 132 65 110 66 Q 88 65 58 70 Z', ll: 'M 58 74 Q 110 98 162 74 Q 132 82 110 81 Q 88 82 58 74 Z', ut: true,  lt: false, tg: 'none' },
+  tongue_teeth: { rx: 44, ry: 13, ul: 'M 56 68 Q 88 53 110 59 Q 132 53 164 68 Q 132 63 110 64 Q 88 63 56 68 Z', ll: 'M 56 76 Q 110 103 164 76 Q 132 88 110 88 Q 88 88 56 76 Z', ut: true,  lt: true,  tg: 'out' },
+  teeth_close:  { rx: 46, ry: 8,  ul: 'M 54 70 Q 86 56 110 62 Q 134 56 166 70 Q 134 66 110 66 Q 86 66 54 70 Z', ll: 'M 54 74 Q 110 96 166 74 Q 134 84 110 84 Q 86 84 54 74 Z', ut: true,  lt: true,  tg: 'back' },
+  teeth_gap:    { rx: 44, ry: 14, ul: 'M 56 68 Q 86 52 110 58 Q 134 52 164 68 Q 134 62 110 63 Q 86 62 56 68 Z', ll: 'M 56 76 Q 110 104 164 76 Q 134 89 110 89 Q 86 89 56 76 Z', ut: true,  lt: true,  tg: 'up' },
+  smile:        { rx: 52, ry: 12, ul: 'M 48 70 Q 82 56 110 62 Q 138 56 172 70 Q 138 64 110 65 Q 82 64 48 70 Z', ll: 'M 48 72 Q 110 100 172 72 Q 138 86 110 86 Q 82 86 48 72 Z', ut: true,  lt: true,  tg: 'back' },
+  half_smile:   { rx: 46, ry: 14, ul: 'M 54 68 Q 86 54 110 60 Q 134 54 166 68 Q 134 63 110 64 Q 86 63 54 68 Z', ll: 'M 54 74 Q 110 102 166 74 Q 134 88 110 88 Q 86 88 54 74 Z', ut: true,  lt: true,  tg: 'back' },
+  mid_smile:    { rx: 48, ry: 16, ul: 'M 52 67 Q 84 52 110 58 Q 136 52 168 67 Q 136 62 110 63 Q 84 62 52 67 Z', ll: 'M 52 75 Q 110 106 168 75 Q 136 91 110 91 Q 84 91 52 75 Z', ut: true,  lt: true,  tg: 'back' },
+  mid_open:     { rx: 42, ry: 20, ul: 'M 58 66 Q 86 50 110 56 Q 134 50 162 66 Q 134 60 110 61 Q 86 60 58 66 Z', ll: 'M 58 76 Q 110 112 162 76 Q 134 95 110 95 Q 86 95 58 76 Z', ut: true,  lt: true,  tg: 'low' },
+  wide_flat:    { rx: 50, ry: 26, ul: 'M 50 64 Q 82 48 110 54 Q 138 48 170 64 Q 138 58 110 59 Q 82 58 50 64 Z', ll: 'M 50 76 Q 110 124 170 76 Q 138 102 110 102 Q 82 102 50 76 Z', ut: true, lt: true,  tg: 'low' },
+  wide_open:    { rx: 40, ry: 30, ul: 'M 62 62 Q 88 46 110 52 Q 132 46 158 62 Q 132 56 110 57 Q 88 56 62 62 Z', ll: 'M 62 76 Q 110 128 158 76 Q 132 106 110 106 Q 88 106 62 76 Z', ut: true, lt: true,  tg: 'low' },
+  round_open:   { rx: 30, ry: 24, ul: 'M 72 64 Q 92 48 110 53 Q 128 48 148 64 Q 128 58 110 59 Q 92 58 72 64 Z', ll: 'M 72 76 Q 110 118 148 76 Q 128 98 110 98 Q 92 98 72 76 Z', ut: false, lt: false, tg: 'low' },
+  round_mid:    { rx: 24, ry: 18, ul: 'M 78 66 Q 96 52 110 56 Q 124 52 142 66 Q 124 61 110 62 Q 96 61 78 66 Z', ll: 'M 78 76 Q 110 110 142 76 Q 124 92 110 92 Q 96 92 78 76 Z', ut: false, lt: false, tg: 'low' },
+  round_tight:  { rx: 16, ry: 14, ul: 'M 86 68 Q 98 56 110 59 Q 122 56 134 68 Q 122 64 110 65 Q 98 64 86 68 Z', ll: 'M 86 74 Q 110 102 134 74 Q 122 87 110 87 Q 98 87 86 74 Z', ut: false, lt: false, tg: 'none' },
+  round_relax:  { rx: 22, ry: 15, ul: 'M 80 68 Q 96 54 110 58 Q 124 54 140 68 Q 124 63 110 64 Q 96 63 80 68 Z', ll: 'M 80 74 Q 110 104 140 74 Q 124 89 110 89 Q 96 89 80 74 Z', ut: false, lt: false, tg: 'low' },
+  pucker:       { rx: 28, ry: 14, ul: 'M 74 68 Q 94 53 110 57 Q 126 53 146 68 Q 126 62 110 63 Q 94 62 74 68 Z', ll: 'M 74 74 Q 110 104 146 74 Q 126 88 110 88 Q 94 88 74 74 Z', ut: true,  lt: true,  tg: 'back' },
+  curl:         { rx: 28, ry: 16, ul: 'M 74 67 Q 94 52 110 57 Q 126 52 146 67 Q 126 62 110 63 Q 94 62 74 67 Z', ll: 'M 74 75 Q 110 106 146 75 Q 126 90 110 90 Q 94 90 74 75 Z', ut: true,  lt: true,  tg: 'curl' },
+  relax:        { rx: 38, ry: 14, ul: 'M 62 69 Q 88 56 110 61 Q 132 56 158 69 Q 132 64 110 65 Q 88 64 62 69 Z', ll: 'M 62 75 Q 110 101 158 75 Q 132 88 110 88 Q 88 88 62 75 Z', ut: true,  lt: true,  tg: 'low' },
+  open_smile:   { rx: 46, ry: 24, ul: 'M 54 64 Q 84 48 110 54 Q 136 48 166 64 Q 136 58 110 59 Q 84 58 54 64 Z', ll: 'M 54 76 Q 110 118 166 76 Q 136 98 110 98 Q 84 98 54 76 Z', ut: true,  lt: true,  tg: 'low' },
+  open_round:   { rx: 34, ry: 24, ul: 'M 68 64 Q 90 48 110 54 Q 130 48 152 64 Q 130 58 110 59 Q 90 58 68 64 Z', ll: 'M 68 76 Q 110 118 152 76 Q 130 98 110 98 Q 90 98 68 76 Z', ut: true,  lt: false, tg: 'low' },
+  round_smile:  { rx: 36, ry: 18, ul: 'M 66 66 Q 90 52 110 57 Q 130 52 154 66 Q 130 61 110 62 Q 90 61 66 66 Z', ll: 'M 66 75 Q 110 108 154 75 Q 130 91 110 91 Q 90 91 66 75 Z', ut: true,  lt: true,  tg: 'back' }
+};
+
+function parseKK(kkStr) {
+  const firstVariant = kkStr.replace(/[\[\]ˈˌ]/g, '').split('/')[0].trim();
+  const res = [];
+  let i = 0;
+  const twoChar = ['aɪ', 'aʊ', 'ɔɪ', 'tʃ', 'dʒ', 'hw'];
+  while (i < firstVariant.length) {
+    const pair = firstVariant.slice(i, i + 2);
+    if (twoChar.includes(pair)) {
+      res.push(pair);
+      i += 2;
+    } else {
+      const ch = firstVariant[i];
+      if (PHONEMES[ch]) res.push(ch);
+      i += 1;
+    }
+  }
+  return res;
+}
+
+function drawMouthShape(phoneme) {
+  const info = PHONEMES[phoneme] || { title: phoneme, shape: 'relax', tip: '自然發音。' };
+  const p = MOUTH_SVG_PRESETS[info.shape] || MOUTH_SVG_PRESETS.relax;
+  const cavity = document.getElementById('svg-cavity');
+  cavity.setAttribute('rx', p.rx);
+  cavity.setAttribute('ry', p.ry);
+  document.getElementById('svg-upper-lip').setAttribute('d', p.ul);
+  document.getElementById('svg-lower-lip').setAttribute('d', p.ll);
+  document.getElementById('svg-upper-teeth').style.opacity = p.ut ? '1' : '0';
+  document.getElementById('svg-lower-teeth').style.opacity = p.lt ? '1' : '0';
+
+  const tongue = document.getElementById('svg-tongue');
+  if (p.tg === 'none') {
+    tongue.style.opacity = '0';
+  } else {
+    tongue.style.opacity = '1';
+    if (p.tg === 'out') tongue.setAttribute('d', 'M 84 76 Q 110 66 136 76 Q 110 88 84 76 Z');
+    else if (p.tg === 'up') tongue.setAttribute('d', 'M 86 78 Q 110 64 134 78 Q 110 85 86 78 Z');
+    else if (p.tg === 'curl') tongue.setAttribute('d', 'M 88 84 Q 110 68 132 82 Q 112 88 88 84 Z');
+    else if (p.tg === 'back') tongue.setAttribute('d', 'M 84 82 Q 110 74 136 82 Q 110 90 84 82 Z');
+    else tongue.setAttribute('d', 'M 82 88 Q 110 78 138 88 Q 110 98 82 88 Z');
+  }
+
+  document.getElementById('mm-phoneme-badge').textContent = `[${phoneme}]`;
+  document.getElementById('mm-phoneme-title').textContent = info.title;
+  document.getElementById('mm-phoneme-tip').textContent = info.tip;
+}
+
+let activeModalWord = null;
+let activePhonemes = [];
+let mouthTimer = null;
+
+function selectPhonemeStep(idx) {
+  const btns = document.querySelectorAll('#mm-steps button');
+  btns.forEach((b, i) => {
+    const active = i === idx;
+    b.classList.toggle('bg-[var(--primary)]', active);
+    b.classList.toggle('text-[var(--primary-foreground)]', active);
+    b.classList.toggle('border-transparent', active);
+  });
+  if (activePhonemes[idx]) drawMouthShape(activePhonemes[idx]);
+}
+
+function openMouthModal(id) {
+  const w = WORDS.find(x => x.id === id);
+  if (!w) return;
+  activeModalWord = w;
+  activePhonemes = parseKK(w.kk);
+  document.getElementById('mm-word').textContent = w.word;
+  document.getElementById('mm-kk').textContent = w.kk;
+  document.getElementById('mm-zh').textContent = `${formatPosText(w.pos)}｜${w.zh}`;
+
+  const stepsEl = document.getElementById('mm-steps');
+  stepsEl.innerHTML = activePhonemes.map((ph, idx) => `
+    <button onclick="selectPhonemeStep(${idx})" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono text-base font-semibold hover:opacity-80 transition cursor-pointer">
+      ${ph}
+    </button>
+  `).join('');
+
+  selectPhonemeStep(0);
+  const modal = document.getElementById('mouth-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeMouthModal() {
+  if (mouthTimer) { clearInterval(mouthTimer); mouthTimer = null; }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const modal = document.getElementById('mouth-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function playMouthSequence(rate) {
+  if (!activeModalWord || activePhonemes.length === 0) return;
+  if (mouthTimer) { clearInterval(mouthTimer); mouthTimer = null; }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const clean = activeModalWord.word.split('/')[0].trim();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+  }
+
+  let idx = 0;
+  selectPhonemeStep(0);
+  const stepMs = rate < 0.7 ? 420 : 240;
+  mouthTimer = setInterval(() => {
+    idx++;
+    if (idx >= activePhonemes.length) {
+      clearInterval(mouthTimer);
+      mouthTimer = null;
+      return;
+    }
+    selectPhonemeStep(idx);
+  }, stepMs);
+}
+
+renderAzBar();
+setFontScale(fontScale);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

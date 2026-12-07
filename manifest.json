@@ -1,0 +1,25 @@
+{
+  "name": "台灣國中基礎一千單字表",
+  "short_name": "國中1000單",
+  "description": "台灣國中基礎 1000 單字表，含 KK 音標、詞性中文、例句、語音發音、發音嘴型動畫與星號標記複習。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
