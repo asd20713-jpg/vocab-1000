@@ -218,6 +218,9 @@
           <button id="btn-mask-en" onclick="toggleMask('en')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 transition cursor-pointer">
             遮蔽英文
           </button>
+          <button id="btn-mask-ex" onclick="toggleMask('ex')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-80 transition cursor-pointer">
+            遮蔽例句
+          </button>
           <button onclick="window.print()" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
             列印 / 存成 PDF
           </button>
@@ -1370,6 +1373,7 @@ let currentPage = 1;
 let pageSize = 50;
 let maskZh = false;
 let maskEn = false;
+let maskEx = localStorage.getItem('vocab_1000_mask_ex') !== 'false';
 let markedOnly = false;
 let fontScale = localStorage.getItem('vocab_1000_font') || 'lg';
 let speechRate = Number(localStorage.getItem('vocab_1000_rate') || '0.7');
@@ -1457,19 +1461,28 @@ function speak(text) {
   window.speechSynthesis.speak(u);
 }
 
+function syncMaskButtons() {
+  document.getElementById('btn-mask-zh').classList.toggle('bg-[var(--primary)]', maskZh);
+  document.getElementById('btn-mask-zh').classList.toggle('text-[var(--primary-foreground)]', maskZh);
+  document.getElementById('btn-mask-en').classList.toggle('bg-[var(--primary)]', maskEn);
+  document.getElementById('btn-mask-en').classList.toggle('text-[var(--primary-foreground)]', maskEn);
+  document.getElementById('btn-mask-ex').classList.toggle('bg-[var(--primary)]', maskEx);
+  document.getElementById('btn-mask-ex').classList.toggle('text-[var(--primary-foreground)]', maskEx);
+  document.getElementById('btn-mask-ex').classList.toggle('bg-[var(--content)]', !maskEx);
+  document.getElementById('mask-hint').classList.toggle('hidden', !maskZh && !maskEn && !maskEx);
+}
+
 function toggleMask(type) {
-  if (type === 'zh') {
-    maskZh = !maskZh;
-    document.getElementById('btn-mask-zh').classList.toggle('bg-[var(--primary)]', maskZh);
-    document.getElementById('btn-mask-zh').classList.toggle('text-[var(--primary-foreground)]', maskZh);
-  } else {
-    maskEn = !maskEn;
-    document.getElementById('btn-mask-en').classList.toggle('bg-[var(--primary)]', maskEn);
-    document.getElementById('btn-mask-en').classList.toggle('text-[var(--primary-foreground)]', maskEn);
+  if (type === 'zh') maskZh = !maskZh;
+  else if (type === 'en') maskEn = !maskEn;
+  else if (type === 'ex') {
+    maskEx = !maskEx;
+    try { localStorage.setItem('vocab_1000_mask_ex', String(maskEx)); } catch (e) {}
   }
-  document.getElementById('mask-hint').classList.toggle('hidden', !maskZh && !maskEn);
+  syncMaskButtons();
   render();
 }
+syncMaskButtons();
 
 function renderAzBar() {
   const bar = document.getElementById('az-bar');
@@ -1562,7 +1575,7 @@ function formatExamplesHtml(w) {
   return w.ex.split('<br>').map((line, idx) => `
     <div class="flex items-start gap-1.5 ${idx > 0 ? 'mt-1.5' : ''}">
       <button onclick="speakSentence(${w.id}, ${idx})" title="朗讀例句" class="no-print shrink-0 text-xs px-1.5 py-0.5 mt-0.5 rounded bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊</button>
-      <span>${line}</span>
+      <span onclick="this.classList.toggle('revealed')" class="${maskEx ? 'masked-text cursor-pointer' : ''}">${line}</span>
     </div>
   `).join('');
 }
