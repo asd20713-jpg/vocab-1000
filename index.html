@@ -203,6 +203,15 @@
             <button onclick="setFontScale('lg')" id="font-lg" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">大</button>
             <button onclick="setFontScale('xl')" id="font-xl" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer">特大</button>
           </div>
+          <label class="flex items-center rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+            <span class="px-2 py-1.5 bg-[var(--content)] text-[var(--muted-foreground)]">語速</span>
+            <select id="rate-select" onchange="setSpeechRate(Number(this.value))" class="px-2 py-1.5 bg-[var(--background)] text-[var(--foreground)] cursor-pointer focus:outline-none">
+              <option value="0.5">0.5x 超慢</option>
+              <option value="0.7" selected>0.7x 慢速</option>
+              <option value="0.9">0.9x 正常</option>
+              <option value="1.1">1.1x 稍快</option>
+            </select>
+          </label>
           <button id="btn-mask-zh" onclick="toggleMask('zh')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 transition cursor-pointer">
             遮蔽中文
           </button>
@@ -1363,6 +1372,17 @@ let maskZh = false;
 let maskEn = false;
 let markedOnly = false;
 let fontScale = localStorage.getItem('vocab_1000_font') || 'lg';
+let speechRate = Number(localStorage.getItem('vocab_1000_rate') || '0.7');
+
+function setSpeechRate(r) {
+  speechRate = r;
+  try { localStorage.setItem('vocab_1000_rate', String(r)); } catch (e) {}
+}
+
+(function initRateSelect() {
+  const sel = document.getElementById('rate-select');
+  if (sel) sel.value = String(speechRate);
+})();
 
 let markedIds = new Set();
 try {
@@ -1433,7 +1453,7 @@ function speak(text) {
   const clean = text.split('/')[0].trim();
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'en-US';
-  u.rate = 0.9;
+  u.rate = speechRate;
   window.speechSynthesis.speak(u);
 }
 
@@ -1524,6 +1544,29 @@ function formatPosText(posStr) {
   }).join(' / ');
 }
 
+function speakSentence(id, lineIdx) {
+  const w = WORDS.find(x => x.id === id);
+  if (!w || !('speechSynthesis' in window)) return;
+  const parts = w.ex.split('<br>');
+  const raw = parts[lineIdx] || parts[0] || '';
+  const enOnly = raw.replace(/^\([^)]+\)\s*/, '').replace(/（[^）]*）/g, '').trim();
+  if (!enOnly) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(enOnly);
+  u.lang = 'en-US';
+  u.rate = speechRate;
+  window.speechSynthesis.speak(u);
+}
+
+function formatExamplesHtml(w) {
+  return w.ex.split('<br>').map((line, idx) => `
+    <div class="flex items-start gap-1.5 ${idx > 0 ? 'mt-1.5' : ''}">
+      <button onclick="speakSentence(${w.id}, ${idx})" title="朗讀例句" class="no-print shrink-0 text-xs px-1.5 py-0.5 mt-0.5 rounded bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊</button>
+      <span>${line}</span>
+    </div>
+  `).join('');
+}
+
 function render() {
   const fc = FONT_CLASSES[fontScale] || FONT_CLASSES.lg;
   document.getElementById('marked-count').textContent = markedIds.size;
@@ -1567,7 +1610,7 @@ function render() {
       <td class="py-3 px-3 align-top">
         <span onclick="this.classList.toggle('revealed')" class="font-medium ${fc.zh} ${maskZh ? 'masked-text cursor-pointer' : ''}">${w.zh}</span>
       </td>
-      <td class="py-3 px-3 align-top ${fc.ex} leading-relaxed text-[var(--foreground)]/90">${w.ex}</td>
+      <td class="py-3 px-3 align-top ${fc.ex} leading-relaxed text-[var(--foreground)]/90">${formatExamplesHtml(w)}</td>
     </tr>
   `}).join('');
 
@@ -1592,7 +1635,7 @@ function render() {
         <div class="flex flex-wrap justify-end gap-1 shrink-0">${formatPosHtml(w.pos)}</div>
       </div>
       <div onclick="this.classList.toggle('revealed')" class="font-medium ${fc.zh} ${maskZh ? 'masked-text cursor-pointer' : ''}">${w.zh}</div>
-      <div class="${fc.ex} leading-relaxed text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">${w.ex}</div>
+      <div class="${fc.ex} leading-relaxed text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">${formatExamplesHtml(w)}</div>
     </div>
   `}).join('');
 
