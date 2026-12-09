@@ -204,6 +204,11 @@
             <button onclick="setFontScale('lg')" id="font-lg" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">大</button>
             <button onclick="setFontScale('xl')" id="font-xl" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer">特大</button>
           </div>
+          <div class="flex items-center rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+            <span class="px-2 py-1.5 bg-[var(--content)] text-[var(--muted-foreground)]">例句</span>
+            <button onclick="setExMode('short')" id="ex-short" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">短句</button>
+            <button onclick="setExMode('long')" id="ex-long" class="px-2.5 py-1.5 hover:opacity-80 cursor-pointer">長句</button>
+          </div>
           <label class="flex items-center rounded-lg border border-[var(--border)] overflow-hidden text-xs">
             <span class="px-2 py-1.5 bg-[var(--content)] text-[var(--muted-foreground)]">語速</span>
             <select id="rate-select" onchange="setSpeechRate(Number(this.value))" class="px-2 py-1.5 bg-[var(--background)] text-[var(--foreground)] cursor-pointer focus:outline-none">
@@ -1380,10 +1385,1019 @@ const RAW_DATA = `
 1000|zoo|[zu]|n.|動物園|My little brother loves visiting the city zoo.（我弟弟很喜歡去逛市立動物園。）
 `;
 
+const SHORT_DATA = `
+1|I eat an apple.（我吃一顆蘋果。）
+2|She can swim well.（她很會游泳。）
+3|(prep.) We talked about music.（我們聊了音樂。）<br>(adv.) It is about ten.（大約十點。）
+4|(prep.) Look above the door.（看門上方。）<br>(adv.) Look up above.（往上看。）
+5|I want to study abroad.（我想出國讀書。）
+6|(prep.) Walk across the street.（走過這條街。）<br>(adv.) Let us swim across.（我們游過去吧。）
+7|(v.) She can act well.（她很會演戲。）<br>(n.) That was a kind act.（那是個善舉。）
+8|Add some sugar, please.（請加點糖。）
+9|Write your address here.（在這裡寫下你的地址。）
+10|He is afraid of dogs.（他怕狗。）
+11|(prep.) Call me after school.（放學後打給我。）<br>(conj.) Rest after you eat.（吃飽後休息一下。）
+12|See you this afternoon.（今天下午見。）
+13|Please say it again.（請再說一次。）
+14|What is your age?（你幾歲？）
+15|We met two years ago.（我們兩年前見過面。）
+16|I agree with you.（我同意你。）
+17|The air is fresh.（空氣很清新。）
+18|I like that airplane.（我喜歡那架飛機。）
+19|Go to the airport.（去機場吧。）
+20|(adj.) All students are here.（所有學生都在。）<br>(pron.) All of us agree.（我們大家都同意。）<br>(adv.) He is all alone.（他獨自一人。）
+21|It is almost noon.（快中午了。）
+22|(adj.) She is home alone.（她獨自在家。）<br>(adv.) He lives alone.（他獨居。）
+23|(prep.) Walk along the river.（沿著河邊走。）<br>(adv.) Come along with us.（跟我們一起來。）
+24|I already ate lunch.（我已經吃過午餐了。）
+25|I also like apples.（我也喜歡蘋果。）
+26|She is always happy.（她總是很開心。）
+27|He lives in America.（他住在美國。）
+28|You and I are friends.（你和我是朋友。）
+29|Mom is angry now.（媽媽現在很生氣。）
+30|Look at that animal.（看那隻動物。）
+31|(adj.) Give me another cup.（再給我一杯。）<br>(pron.) I need another one.（我需要另一個。）
+32|(n.) Know the answer?（知道答案嗎？）<br>(v.) Please answer the phone.（請接電話。）
+33|Look at the ant.（看那隻螞蟻。）
+34|(adj.) Do you have any milk?（你有牛奶嗎？）<br>(pron.) I don't have any.（我一點也沒有。）
+35|Did anyone call me?（有人打給我嗎？）
+36|Ask me anything.（什麼都可以問我。）
+37|I live in an apartment.（我住在公寓裡。）
+38|This apple is sweet.（這顆蘋果很甜。）
+39|Spring comes in April.（春天在四月到來。）
+40|He hurt his arm.（他傷到了手臂。）
+41|(prep.) Walk around the park.（繞著公園走。）<br>(adv.) Look around you.（看看四周。）
+42|We arrive at noon.（我們中午抵達。）
+43|I love art class.（我喜歡美術課。）
+44|(prep.) He works as a cook.（他當廚師。）<br>(conj.) Smile as you enter.（進來時微笑。）<br>(adv.) Run as fast as me.（跑得跟我一樣快。）
+45|Ask your teacher now.（現在去問老師。）
+46|Meet me at three.（三點見。）
+47|It is hot in August.（八月很熱。）
+48|My aunt is kind.（我阿姨很親切。）
+49|I love cool autumn.（我喜歡涼爽的秋天。）
+50|The bird flew away.（小鳥飛走了。）
+51|The baby is sleeping.（寶寶正在睡覺。）
+52|(n.) My back hurts.（我的背好痛。）<br>(adv.) Come back soon.（快回來。）<br>(adj.) Use the back door.（走後門。）
+53|Candy is bad for teeth.（糖果對牙齒不好。）
+54|Carry your school bag.（背好你的書包。）
+55|Catch the ball!（接球！）
+56|Eat a yellow banana.（吃一根黃香蕉。）
+57|Go to the bank.（去銀行。）
+58|I love playing baseball.（我喜歡打棒球。）
+59|Put it in the basket.（放進籃子裡。）
+60|Let us play basketball.（我們打籃球吧。）
+61|Take a warm bath.（洗個熱水澡。）
+62|Where is the bathroom?（洗手間在哪裡？）
+63|Be a good student.（當個好學生。）
+64|Let's go to the beach.（我們去海灘吧。）
+65|(n.) See that brown bear.（看那隻棕熊。）<br>(v.) I can't bear it.（我受不了了。）
+66|The sky is beautiful.（天空很美。）
+67|I smile because I'm happy.（我笑因為我開心。）
+68|It became very cold.（天氣變得很冷。）
+69|Go to bed early.（早點上床睡覺。）
+70|Clean your bedroom now.（現在打掃你的臥室。）
+71|A bee is flying.（一隻蜜蜂正在飛。）
+72|I love beef noodles.（我喜歡吃牛肉麵。）
+73|(prep.) Wash before dinner.（晚餐前洗手。）<br>(conj.) Call before you come.（來之前先打電話。）<br>(adv.) I saw him before.（我以前見過他。）
+74|Let's begin the class.（我們開始上課吧。）
+75|(prep.) Stand behind the door.（站在門後面。）<br>(adv.) Don't fall behind.（別落後了。）
+76|I believe in you.（我相信你。）
+77|Hear the school bell?（聽到學校鐘聲了嗎？）
+78|Sit beside me.（坐在我旁邊。）
+79|Sit between us two.（坐在我們兩個中間。）
+80|Ride your bicycle slowly.（慢慢騎腳踏車。）
+81|That dog is big.（那隻狗很大。）
+82|I have a bike.（我有一台腳踏車。）
+83|Listen to the bird.（聽那隻鳥唱歌。）
+84|Happy birthday to you!（祝你生日快樂！）
+85|(v.) Don't bite your nails.（別咬指甲。）<br>(n.) Take a bite.（咬一口。）
+86|(adj.) Wear black shoes.（穿黑鞋子。）<br>(n.) I like black.（我喜歡黑色。）
+87|Look at the blackboard.（看黑板。）
+88|Blow out the candles.（吹熄蠟燭。）
+89|(adj.) The sky is blue.（天空是藍色的。）<br>(n.) Blue is my favorite.（藍色是我的最愛。）
+90|Row the small boat.（划這艘小船。）
+91|Exercise is good for body.（運動對身體好。）
+92|(n.) Read this good book.（讀這本好書。）<br>(v.) Book a table now.（現在訂位。）
+93|Go to the bookstore.（去書店吧。）
+94|He was born here.（他在這裡出生。）
+95|May I borrow a pen?（我可以借支筆嗎？）
+96|Ask your boss first.（先問問老闆。）
+97|(adj.) Both boys are tall.（兩個男孩都高。）<br>(pron.) I like both.（兩個我都喜歡。）
+98|Bring a water bottle.（帶一瓶水。）
+99|Wash the rice bowl.（洗飯碗。）
+100|Open the big box.（打開那個大盒子。）
+101|He is a good boy.（他是個好男孩。）
+102|The boy is brave.（這個男孩很勇敢。）
+103|Buy some fresh bread.（買些新鮮麵包。）
+104|(v.) Don't break the cup.（別打破杯子。）<br>(n.) Take a short break.（休息一下。）
+105|Eat your breakfast now.（現在吃早餐。）
+106|Cross the long bridge.（走過這座長橋。）
+107|The sun is bright.（陽光很明亮。）
+108|Bring your umbrella today.（今天帶傘吧。）
+109|My brother is tall.（我哥哥很高。）
+110|(adj.) I have brown shoes.（我有棕色鞋子。）<br>(n.) Brown is warm.（棕色很溫暖。）
+111|(n.) Use a clean brush.（用乾淨的刷子。）<br>(v.) Brush your teeth now.（現在刷牙。）
+112|Build a new house.（蓋一棟新房子。）
+113|Look at that building.（看那棟大樓。）
+114|Take the bus home.（搭公車回家。）
+115|Run a small business.（經營小生意。）
+116|I am very busy.（我非常忙。）
+117|(conj.) I'm tired, but happy.（我累了，但很開心。）<br>(prep.) Everyone came but Tom.（除了湯姆大家都來了。）
+118|Add some sweet butter.（加點香甜奶油。）
+119|Look at that butterfly.（看那隻蝴蝶。）
+120|Buy some milk today.（今天買些牛奶。）
+121|(prep.) Go to school by bus.（搭公車上學。）<br>(adv.) A car drove by.（一輛車開過去。）
+122|Bye! See you tomorrow.（再見！明天見。）
+123|Cut the birthday cake.（切生日蛋糕。）
+124|(v.) Call me tonight.（今晚打給我。）<br>(n.) Give me a call.（打通電話給我。）
+125|Take photos with camera.（用相機拍照。）
+126|(n.) Join a summer camp.（參加夏令營。）<br>(v.) Let's camp here.（我們在這裡露營。）
+127|(aux.) I can swim fast.（我可以游很快。）<br>(n.) Open a can.（打開一個罐頭。）
+128|Light a birthday candle.（點一根生日蠟燭。）
+129|Don't eat too much candy.（別吃太多糖果。）
+130|Wash your car today.（今天洗車吧。）
+131|Make a birthday card.（做一張生日卡片。）
+132|(v.) I care about you.（我在乎你。）<br>(n.) Take good care.（好好照顧自己。）
+133|Be careful on roads.（在路上要小心。）
+134|Carry this heavy box.（搬這個重箱子。）
+135|The cat is cute.（這隻貓很可愛。）
+136|Catch the morning bus.（趕上早班公車。）
+137|Let's celebrate your birthday.（我們來慶祝你的生日。）
+138|Check your cellphone now.（現在看你的手機。）
+139|Meet at town center.（在鎮中心見面。）
+140|Sit on this chair.（坐這張椅子。）
+141|(v.) Change your clothes now.（現在換衣服。）<br>(n.) Keep the change.（零錢不用找了。）
+142|This pen is cheap.（這支筆很便宜。）
+143|(v.) Check your answers carefully.（仔細檢查答案。）<br>(n.) Pay the check, please.（請買單。）
+144|We eat fried chicken.（我們吃炸雞。）
+145|The child is smiling.（那個小孩在笑。）
+146|She visited China once.（她去過中國一次。）
+147|(n.) I speak Chinese.（我會說中文。）<br>(adj.) Eat Chinese food.（吃中式料理。）
+148|I love hot chocolate.（我喜歡熱巧克力。）
+149|Choose your favorite color.（選你最喜歡的顏色。）
+150|Merry Christmas to you!（祝你聖誕快樂！）
+151|Visit the old church.（參觀那座老教堂。）
+152|(n.) Draw a big circle.（畫一個大圓圈。）<br>(v.) Circle the right word.（圈出正確的字。）
+153|Taipei is a big city.（台北是大城市。）
+154|Go to English class.（去上英文課。）
+155|He is my classmate.（他是我的同學。）
+156|Clean our classroom today.（今天打掃教室。）
+157|(adj.) Keep your hands clean.（保持雙手乾淨。）<br>(v.) Clean your room now.（現在整理房間。）
+158|(adj.) The sky is clear.（天空很晴朗。）<br>(v.) Clear the table now.（現在收拾桌子。）
+159|Let's climb the mountain.（我們去爬山吧。）
+160|Look at the clock.（看時鐘。）
+161|(v.) Close the door, please.（請關門。）<br>(adj.) We are close friends.（我們是好朋友。）<br>(adv.) Stand close to me.（站離我近一點。）
+162|Wash your dirty clothes.（洗你的髒衣服。）
+163|Look at that cloud.（看那朵雲。）
+164|It is cloudy today.（今天多雲。）
+165|Join our music club.（加入我們的音樂社。）
+166|Wear a warm coat.（穿件保暖外套。）
+167|Drink some hot coffee.（喝點熱咖啡。）
+168|(adj.) The water is cold.（水很冰冷。）<br>(n.) I caught a cold.（我感冒了。）
+169|I collect old stamps.（我收集舊郵票。）
+170|(n.) What color is it?（這是什麼顏色？）<br>(v.) Color the picture now.（現在幫圖畫上色。）
+171|Come here right now.（現在馬上過來。）
+172|This chair is comfortable.（這張椅子很舒服。）
+173|Turn on the computer.（打開電腦。）
+174|The bus is convenient.（公車很方便。）
+175|(v.) Mom can cook well.（媽媽很會煮飯。）<br>(n.) He is a cook.（他是位廚師。）
+176|Eat a sweet cookie.（吃一塊甜餅乾。）
+177|Today feels nice and cool.（今天好涼爽。）
+178|(v.) Don't copy his work.（別抄他的作業。）<br>(n.) Make a copy, please.（請影印一份。）
+179|Wait at the corner.（在轉角等。）
+180|(adj.) Your answer is correct.（你的答案是對的。）<br>(v.) Correct your mistakes now.（現在訂正錯誤。）
+181|(v.) It costs ten dollars.（它要十元。）<br>(n.) Check the total cost.（確認總費用。）
+182|Could you help me?（你能幫我嗎？）
+183|Count from one to ten.（從一數到十。）
+184|I love my country.（我愛我的國家。）
+185|Join this art course.（參加這門美術課。）
+186|My cousin is nice.（我表哥人很好。）
+187|(v.) Snow covered the road.（雪覆蓋了馬路。）<br>(n.) Open the book cover.（打開書本封面。）
+188|Look at that cow.（看那頭牛。）
+189|He is crazy about music.（他對音樂很著迷。）
+190|Add some fresh cream.（加點鮮奶油。）
+191|(v.) Cross the road carefully.（小心過馬路。）<br>(n.) Draw a red cross.（畫一個紅十字。）
+192|(v.) Don't cry, little baby.（別哭，小寶寶。）<br>(n.) Hear a loud cry.（聽到一聲大喊。）
+193|Learn about local culture.（了解當地文化。）
+194|Have a cup of tea.（喝杯茶吧。）
+195|(v.) Cut the apple now.（現在切蘋果。）<br>(n.) Clean that small cut.（清理那個小傷口。）
+196|That puppy is cute.（那隻小狗好可愛。）
+197|My dad is tall.（我爸爸很高。）
+198|(v.) Let's dance together!（我們一起跳舞吧！）<br>(n.) Watch the fun dance.（看這場有趣的舞。）
+199|Fire is very dangerous.（火非常危險。）
+200|(adj.) The room is dark.（房間很暗。）<br>(n.) Don't fear the dark.（別怕黑。）
+201|(n.) What is today's date?（今天幾號？）<br>(v.) They started to date.（他們開始約會了。）
+202|She is my daughter.（她是我的女兒。）
+203|Have a nice day!（祝你有美好的一天！）
+204|My phone is dead.（我的手機沒電了。）
+205|Thank you, dear friend.（謝謝你，親愛的朋友。）
+206|Christmas is in December.（聖誕節在十二月。）
+207|Decide what to eat.（決定要吃什麼。）
+208|(adj.) The pool is deep.（泳池很深。）<br>(adv.) Dive deep into water.（潛入水底深處。）
+209|The soup is delicious.（這湯真好喝。）
+210|See a dentist today.（今天去看牙醫。）
+211|Clean your school desk.（整理你的書桌。）
+212|Use an English dictionary.（使用英文字典。）
+213|Plants die without water.（植物沒水會死。）
+214|We have different hobbies.（我們有不同的興趣。）
+215|This test is difficult.（這次考試好難。）
+216|Eat dinner at six.（六點吃晚餐。）
+217|Wash your dirty shoes.（洗你的髒鞋子。）
+218|Wash this clean dish.（洗這個盤子。）
+219|(v.) Do your homework now.（現在寫功課。）<br>(aux.) Do you like tea?（你喜歡喝茶嗎？）
+220|Ask the doctor first.（先問問醫生。）
+221|Walk the dog outside.（去外面遛狗。）
+222|Play with your doll.（玩你的洋娃娃吧。）
+223|It costs one dollar.（只要一美元。）
+224|Open the front door.（打開前門。）
+225|(adv.) Please sit down now.（請坐下。）<br>(prep.) Walk down the stairs.（走下樓梯。）
+226|Draw a cute cat.（畫一隻可愛的貓。）
+227|(n.) Follow your big dream.（追隨你的大夢想。）<br>(v.) I dream about flying.（我夢見在飛。）
+228|(n.) Wear a pink dress.（穿粉紅色洋裝。）<br>(v.) Dress up for school.（穿好衣服去上學。）
+229|(v.) Drink more warm water.（多喝溫開水。）<br>(n.) Have a cold drink.（喝杯冷飲。）
+230|(v.) Drive carefully in rain.（雨天小心開車。）<br>(n.) Go for a drive.（去兜風吧。）
+231|Thank the bus driver.（謝謝公車司機。）
+232|(v.) Don't drop your cup.（別把杯子弄掉了。）<br>(n.) A drop of water.（一滴水。）
+233|Play the big drum.（打大鼓。）
+234|(adj.) My shoes are dry.（我的鞋子是乾的。）<br>(v.) Dry your wet hands.（擦乾濕手。）
+235|Look at that duck.（看那隻鴨子。）
+236|Eat some hot dumplings.（吃些熱水餃。）
+237|Stay quiet during class.（上課期間保持安靜。）
+238|(adj.) Each student gets one.（每位學生拿一個。）<br>(pron.) Each of us smiled.（我們每個人都笑了。）
+239|Rabbits have long ears.（兔子有長耳朵。）
+240|(adj.) Catch the early bus.（搭早班公車。）<br>(adv.) Wake up early tomorrow.（明天早點起床。）
+241|Protect our earth together.（一起保護地球。）
+242|(n.) Look at the east.（看東邊。）<br>(adj.) Feel the east wind.（感受東風。）<br>(adv.) Drive east for home.（往東開回家。）
+243|This game is easy.（這個遊戲很簡單。）
+244|Eat your lunch now.（現在吃午餐。）
+245|Fry an egg now.（現在煎一顆蛋。）
+246|I have eight pencils.（我有八支鉛筆。）
+247|He is eighteen now.（他現在十八歲。）
+248|I am in eighth grade.（我念八年級。）
+249|Grandpa is eighty now.（爺爺現在八十歲。）
+250|That elephant is huge.（那隻大象好大。）
+251|There are eleven boys.（這裡有十一個男孩。）
+252|(adv.) Where else can we go?（我們還能去哪裡？）<br>(adj.) Ask someone else.（問別人吧。）
+253|(n.) Send me an email.（寄封電郵給我。）<br>(v.) Email me tonight.（今晚寄電郵給我。）
+254|(n.) Reach the end.（到達終點。）<br>(v.) The class ends soon.（這堂課快結束了。）
+255|(n.) I study English daily.（我每天學英文。）<br>(adj.) Meet our English teacher.（認識我們的英文老師。）
+256|Enjoy your weekend!（享受你的週末！）
+257|(adj.) We have enough water.（我們有足夠的水。）<br>(adv.) You are tall enough.（你夠高了。）<br>(pron.) I ate enough today.（我今天吃夠了。）
+258|Knock before you enter.（進去前先敲門。）
+259|Use my eraser, please.（請用我的橡皮擦。）
+260|Even Tom knows that.（連湯姆都知道那件事。）
+261|Walk in the evening.（傍晚散步。）
+262|Have you ever tried it?（你曾經試過嗎？）
+263|Smile every single day.（每一天都微笑。）
+264|Everyone likes good music.（每個人都喜歡好音樂。）
+265|Everything will be fine.（一切都會沒事的。）
+266|Study for the exam.（為考試讀書。）
+267|Give me an example.（給我一個例子。）
+268|Everyone came except Tom.（除了湯姆大家都來了。）
+269|I feel so excited!（我覺得好興奮！）
+270|(n.) Make no excuse.（別找藉口。）<br>(v.) Excuse me, please.（不好意思，借過一下。）
+271|(n.) I need more exercise.（我需要多運動。）<br>(v.) We exercise every day.（我們每天運動。）
+272|This watch is expensive.（這支手錶很貴。）
+273|(n.) That was a fun experience.（那是有趣的經驗。）<br>(v.) Experience new things.（體驗新事物。）
+274|Explain it to me.（向我解釋一下。）
+275|Close your eyes now.（現在閉上眼睛。）
+276|(n.) Wash your face now.（現在洗臉。）<br>(v.) Face your fears bravely.（勇敢面對恐懼。）
+277|(v.) Don't fall down!（別跌倒了！）<br>(n.) Leaves turn red in fall.（秋天樹葉會變紅。）
+278|I love my family.（我愛我的家人。）
+279|He is very famous.（他非常有名。）
+280|(adj.) School is not far.（學校不遠。）<br>(adv.) How far is it?（有多遠？）
+281|Visit my uncle's farm.（參觀叔叔的農場。）
+282|The farmer works hard.（農夫很努力工作。）
+283|(adj.) He is a fast runner.（他跑得很快。）<br>(adv.) Run very fast!（跑快一點！）
+284|(adj.) My cat is fat.（我的貓胖胖的。）<br>(n.) Avoid too much fat.（避免攝取過多脂肪。）
+285|My father is kind.（我爸爸很親切。）
+286|(adj.) Blue is my favorite color.（藍色是我最喜歡的顏色。）<br>(n.) This is my favorite.（這是我的最愛。）
+287|February is very short.（二月很短。）
+288|Feed the dog now.（現在去餵狗。）
+289|I feel happy today.（我今天覺得很開心。）
+290|(adj.) Few students are here.（這裡沒幾個學生。）<br>(pron.) Few of us knew.（我們之中沒幾個人知道。）
+291|I have fifteen books.（我有十五本書。）
+292|May is the fifth month.（五月是第五個月。）
+293|It costs fifty dollars.（這要五十元。）
+294|Find your lost keys.（找到你弄丟的鑰匙。）
+295|(adj.) I am fine, thanks.（我很好，謝謝。）<br>(n.) Pay the parking fine.（繳停車罰款。）
+296|Point with your finger.（用手指指著。）
+297|(v.) Finish your homework first.（先完成作業。）<br>(n.) Watch the race finish.（看比賽終點。）
+298|(n.) Put out the fire.（把火撲滅。）<br>(v.) They may fire him.（他們可能會開除他。）
+299|(num.) Win the first prize.（贏得第一名。）<br>(adv.) Wash your hands first.（先洗手。）
+300|(n.) Eat fresh fish today.（今天吃新鮮的魚。）<br>(v.) Let's fish by river.（我們去河邊釣魚。）
+301|Give me five!（跟我擊掌！）
+302|Fix my broken bike.（修理我壞掉的腳踏車。）
+303|Sweep the clean floor.（掃乾淨的地板。）
+304|Water the red flower.（幫紅花澆水。）
+305|(v.) Birds fly high.（鳥兒高飛。）<br>(n.) Swat that big fly.（打那隻大蒼蠅。）
+306|Follow me, please.（請跟我來。）
+307|Enjoy this good food.（享用這道美食。）
+308|My left foot hurts.（我的左腳好痛。）
+309|Play football outside.（在外面踢足球。）
+310|This gift is for you.（這份禮物是給你的。）
+311|Don't forget your bag!（別忘了你的包包！）
+312|He is forty now.（他現在四十歲。）
+313|I see four birds.（我看到四隻鳥。）
+314|She is fourteen years old.（她十四歲。）
+315|Live on fourth floor.（住在四樓。）
+316|See that red fox?（看到那隻紅狐狸了嗎？）
+317|Are you free tonight?（你今晚有空嗎？）
+318|Buy fresh fruit here.（在這裡買新鮮水果。）
+319|Thank God it's Friday!（太好了，今天星期五！）
+320|You are my friend.（你是我的朋友。）
+321|Our teacher is friendly.（我們老師很友善。）
+322|Look at that frog.（看那隻青蛙。）
+323|I am from Taiwan.（我來自台灣。）
+324|(n.) Wait in front.（在前面等。）<br>(adj.) Lock the front door.（鎖好前門。）
+325|Eat more fresh fruit.（多吃新鮮水果。）
+326|Fry two eggs now.（現在煎兩顆蛋。）
+327|I am very full.（我非常飽。）
+328|(n.) Have fun tonight!（今晚玩得開心！）<br>(adj.) This game is fun.（這遊戲很好玩。）
+329|Tell a funny joke.（講個好笑的笑話。）
+330|(n.) Plan for the future.（為未來做規劃。）<br>(adj.) Think about future jobs.（想想未來的工作。）
+331|Play a fun game.（玩一個有趣的遊戲。）
+332|Take out the garbage.（把垃圾拿去倒。）
+333|Water the front garden.（幫前院花園澆水。）
+334|Get up early today.（今天早點起床。）
+335|Open your birthday gift.（打開你的生日禮物。）
+336|That girl is smart.（那個女孩很聰明。）
+337|Give me a hand.（幫我一個忙。）
+338|I am glad to help.（我很樂意幫忙。）
+339|Drink a glass of milk.（喝一杯牛奶。）
+340|Let's go home now.（我們現在回家吧。）
+341|(n.) This ring is gold.（這枚戒指是金的。）<br>(adj.) Win a gold medal.（贏得金牌。）
+342|Have a good time!（玩得愉快！）
+343|(interj.) Goodbye, see you soon!（再見，很快再見！）<br>(n.) Say a quick goodbye.（趕緊道別。）
+344|See that white goose.（看那隻白鵝。）
+345|Get a good grade.（拿到好成績。）
+346|Add ten grams of sugar.（加十公克糖。）
+347|Visit my grandfather today.（今天去探望爺爺。）
+348|My grandmother cooks well.（我奶奶很會煮飯。）
+349|Love your grandparents.（愛護你的祖父母。）
+350|Eat some purple grapes.（吃些紫葡萄。）
+351|Walk on green grass.（走在綠草地上。）
+352|(adj.) Look at gray clouds.（看灰色的雲。）<br>(n.) I like gray.（我喜歡灰色。）
+353|You did a great job!（你做得太棒了！）
+354|(adj.) Leaves are green now.（葉子現在是綠的。）<br>(n.) Green is peaceful.（綠色很平和。）
+355|Sit on the ground.（坐在地上。）
+356|Join our study group.（加入我們的讀書小組。）
+357|Grow some pretty flowers.（種一些漂亮的花。）
+358|(v.) Guess who is here!（猜猜誰來了！）<br>(n.) Take a wild guess.（隨便猜猜看。）
+359|Welcome our special guest.（歡迎我們的特別來賓。）
+360|Play the guitar now.（現在彈吉他。）
+361|Who is that guy?（那個男生是誰？）
+362|Go to the gym.（去體育館。）
+363|Comb your long hair.（梳你的長髮。）
+364|(n.) Cut it in half.（把它切一半。）<br>(adj.) Wait half an hour.（等半小時。）<br>(adv.) It is half done.（已經完成一半了。）
+365|Eat a beef hamburger.（吃一個牛肉漢堡。）
+366|(n.) Raise your right hand.（舉起右手。）<br>(v.) Hand me that pen.（把那支筆遞給我。）
+367|What happened to you?（你怎麼了？）
+368|Be happy every day!（每天都要開心！）
+369|(adj.) This test is hard.（這場考試好難。）<br>(adv.) Study hard every day.（每天努力讀書。）
+370|Put on your hat.（戴上你的帽子。）
+371|(v.) I hate rainy days.（我討厭下雨天。）<br>(n.) Don't hold hate.（別心懷怨恨。）
+372|(v.) I have a dog.（我有一隻狗。）<br>(aux.) I have finished it.（我已經完成了。）
+373|He is my friend.（他是我的朋友。）
+374|(n.) Nod your head yes.（點頭說好。）<br>(v.) Let's head home now.（我們現在回家吧。）
+375|Eat healthy food daily.（每天吃健康食物。）
+376|Can you hear me?（你聽得到我嗎？）
+377|Draw a red heart.（畫一顆紅愛心。）
+378|This bag is heavy.（這個袋子很重。）
+379|Hello! How are you?（哈囉！你好嗎？）
+380|(v.) Help me, please.（請幫幫我。）<br>(n.) Thanks for your help.（謝謝你的幫忙。）
+381|(pron.) Call her tonight.（今晚打給她。）<br>(adj.) That is her bag.（那是她的包包。）
+382|Come right over here.（馬上過來這裡。）
+383|Say hi to Mom.（跟媽媽說嗨。）
+384|Hide behind the tree.（躲在樹後面。）
+385|(adj.) That mountain is high.（那座山很高。）<br>(adv.) Jump very high!（跳高一點！）
+386|Walk up the hill.（走上小山丘。）
+387|Give the book to him.（把書給他。）
+388|(adj.) Take his blue pen.（拿他的藍筆。）<br>(pron.) That bike is his.（那台腳踏車是他的。）
+389|I like history class.（我喜歡歷史課。）
+390|(v.) Hit the ball hard!（用力擊球！）<br>(n.) That song is a hit.（那首歌很紅。）
+391|Reading is my hobby.（閱讀是我的興趣。）
+392|Hold my hand tightly.（緊緊握住我的手。）
+393|Mind that deep hole.（小心那個深洞。）
+394|Enjoy your holiday!（享受你的假期！）
+395|(n.) Welcome to my home.（歡迎來到我家。）<br>(adv.) Let's go home.（我們回家吧。）
+396|Finish your homework first.（先寫完作業。）
+397|Be an honest person.（做個誠實的人。）
+398|Add some sweet honey.（加點甜蜂蜜。）
+399|(v.) I hope you win.（我希望你贏。）<br>(n.) Never lose hope.（永遠別失去希望。）
+400|Ride a brown horse.（騎一匹棕馬。）
+401|Go to the hospital.（去醫院。）
+402|Today is very hot.（今天非常熱。）
+403|Eat a hot dog.（吃一根熱狗。）
+404|Stay at a hotel.（住在飯店裡。）
+405|Wait for one hour.（等一個小時。）
+406|Clean our big house.（打掃我們的大房子。）
+407|Help do the housework.（幫忙做家事。）
+408|How are you today?（你今天好嗎？）
+409|It's cold; however, sunny.（很冷；不過出太陽。）
+410|(v.) Hug your mom now.（現在抱抱媽媽。）<br>(n.) Give me a hug.（給我一個擁抱。）
+411|Count to one hundred.（數到一百。）
+412|I am very hungry.（我非常餓。）
+413|Lions hunt at night.（獅子在夜晚獵食。）
+414|(v.) Hurry up, please!（請快一點！）<br>(n.) I'm in a hurry.（我現在很趕時間。）
+415|(v.) Don't hurt yourself!（別傷到自己！）<br>(adj.) Nobody got hurt.（沒有人受傷。）
+416|Her husband is kind.（她先生很親切。）
+417|I love reading books.（我喜歡看書。）
+418|Add some cold ice.（加點冰塊。）
+419|Eat chocolate ice cream.（吃巧克力冰淇淋。）
+420|That's a great idea!（真是個好主意！）
+421|Call me if needed.（需要的話打給我。）
+422|Sleep is very important.（睡眠非常重要。）
+423|(prep.) Put it in bag.（放進包包裡。）<br>(adv.) Come on in!（快進來吧！）
+424|(prep.) Look inside the box.（看看盒子裡面。）<br>(adv.) Please stay inside.（請待在裡面。）<br>(n.) Clean the inside.（清理內部。）
+425|(n.) Show interest in art.（對美術展現興趣。）<br>(v.) Music interests me.（音樂很吸引我。）
+426|This book is interesting.（這本書很有趣。）
+427|Search on the Internet.（在網路上搜尋。）
+428|Jump into the pool.（跳進泳池裡。）
+429|Invite your friends over.（邀請朋友來家裡。）
+430|Taiwan is a pretty island.（台灣是美麗的島嶼。）
+431|It is sunny today.（今天是晴天。）
+432|The dog wags its tail.（狗狗搖著牠的尾巴。）
+433|It opened by itself.（它自己打開了。）
+434|Wear your warm jacket.（穿上你的保暖外套。）
+435|January is very cold.（一月很冷。）
+436|Let's visit Japan someday.（改天去日本玩吧。）
+437|Wear blue jeans today.（今天穿藍色牛仔褲。）
+438|Find a good job.（找一份好工作。）
+439|Join our soccer team.（加入我們的足球隊。）
+440|(n.) Tell a funny joke.（講個笑話。）<br>(v.) I am just joking.（我只是開玩笑的。）
+441|Drink cold apple juice.（喝冰蘋果汁。）
+442|July is summer time.（七月是夏天。）
+443|(v.) Jump very high!（跳高一點！）<br>(n.) Win the high jump.（贏得跳高比賽。）
+444|School ends in June.（學校在六月放假。）
+445|I just got home.（我剛回到家。）
+446|Keep quiet in class.（上課保持安靜。）
+447|Take your house key.（帶上你的家門鑰匙。）
+448|(v.) Kick the ball hard!（用力踢球！）<br>(n.) Give it a kick.（踢它一下。）
+449|(n.) Every kid likes play.（每個小孩都愛玩。）<br>(v.) Are you kidding me?（你在開玩笑嗎？）
+450|Frost can kill plants.（霜凍會凍死植物。）
+451|(n.) What kind of tea?（哪一種茶？）<br>(adj.) You are very kind.（你人真好。）
+452|The king wears crown.（國王戴著皇冠。）
+453|(v.) Kiss your baby gently.（輕輕親吻寶寶。）<br>(n.) Blow a sweet kiss.（獻上一個飛吻。）
+454|Cook in the kitchen.（在廚房煮飯。）
+455|Fly a colorful kite.（放彩色風箏。）
+456|He hurt his knee.（他傷到了膝蓋。）
+457|Use a sharp knife.（用一把鋒利的刀。）
+458|(v.) Knock on the door.（敲敲門。）<br>(n.) Hear a loud knock.（聽到很大聲的敲門聲。）
+459|I know the answer.（我知道答案。）
+460|Swim in the lake.（在湖裡游泳。）
+461|(n.) Walk on dry land.（走在陸地上。）<br>(v.) The plane will land.（飛機即將降落。）
+462|Learn a new language.（學習一種新語言。）
+463|That box is large.（那個箱子很大。）
+464|(adj.) Take the last bus.（搭最後一班公車。）<br>(adv.) He arrived last.（他最後一個到。）<br>(v.) Summer lasts two months.（夏天持續兩個月。）
+465|(adj.) Don't be late today.（今天別遲到。）<br>(adv.) Don't stay up late.（別太晚睡。）
+466|(v.) Make everyone laugh.（讓大家發笑。）<br>(n.) Have a good laugh.（開懷大笑一場。）
+467|Don't be so lazy!（別這麼懶惰！）
+468|(v.) Lead the way now.（現在帶路吧。）<br>(n.) Take the lead!（取得領先！）
+469|Pick up that leaf.（撿起那片葉子。）
+470|Learn English every day.（每天學英文。）
+471|Leave home at seven.（七點出門。）
+472|(adj.) Use your left hand.（用你的左手。）<br>(n.) Turn to your left.（往你的左邊轉。）<br>(adv.) Turn left here.（在這裡左轉。）
+473|My left leg hurts.（我的左腿好痛。）
+474|Lemon tastes very sour.（檸檬吃起來很酸。）
+475|Lend me your pen.（把你的筆借我。）
+476|Study the first lesson.（讀第一課。）
+477|Let me help you.（讓我幫你吧。）
+478|Write a short letter.（寫一封簡短的信。）
+479|Read in the library.（在圖書館看書。）
+480|(v.) Lie down and rest.（躺下來休息。）<br>(n.) Never tell a lie.（絕對別說謊。）
+481|Enjoy a happy life.（享受快樂的人生。）
+482|(n.) Turn on the light.（把燈打開。）<br>(adj.) This box is light.（這個箱子很輕。）<br>(v.) Light the candle now.（現在點亮蠟燭。）
+483|(v.) I like green apples.（我喜歡青蘋果。）<br>(prep.) She looks like Mom.（她長得像媽媽。）
+484|Wait in a line.（排成一列等候。）
+485|The lion is strong.（獅子很強壯。）
+486|Keep your lips moist.（保持嘴唇濕潤。）
+487|(n.) Make a shopping list.（列一張購物清單。）<br>(v.) List three favorite foods.（列出三樣最愛的食物。）
+488|Listen to your teacher.（聽老師說話。）
+489|(adj.) See that little bird.（看那隻小鳥。）<br>(adv.) He slept very little.（他睡得很少。）
+490|(v.) I live in Taipei.（我住在台北。）<br>(adj.) Watch a live game.（看現場直播比賽。）
+491|(adj.) She has long hair.（她留著長髮。）<br>(adv.) How long is it?（有多久／多長？）
+492|(v.) Look at the sky!（看看天空！）<br>(n.) Take a quick look.（趕快看一眼。）
+493|Don't lose your keys.（別弄丟鑰匙。）
+494|Read a lot today.（今天多讀點書。）
+495|(adj.) That music is loud.（那音樂好大聲。）<br>(adv.) Don't talk so loud.（別講這麼大聲。）
+496|(v.) I love my mom.（我愛我媽媽。）<br>(n.) Share your warm love.（分享溫暖的愛。）
+497|(adj.) The table is low.（這張桌子很矮。）<br>(adv.) Fly low over trees.（低空飛過樹梢。）
+498|Good luck to you!（祝你好運！）
+499|You are so lucky!（你真幸運！）
+500|Eat lunch at twelve.（十二點吃午餐。）
+501|Wash your lunchbox daily.（每天清洗便當盒。）
+502|(n.) Check your mail today.（今天檢查信件。）<br>(v.) Mail this letter now.（現在寄這封信。）
+503|Make a paper plane.（摺一架紙飛機。）
+504|My mom is nice.（我媽媽人很好。）
+505|That man is tall.（那個男人很高。）
+506|(adj.) Read many good books.（讀許多好書。）<br>(pron.) Many of us agree.（我們許多人都同意。）
+507|Look at the map.（看這張地圖。）
+508|Spring starts in March.（春天在三月開始。）
+509|Shop at morning market.（在早市購物。）
+510|Study math every day.（每天學數學。）
+511|May I come in?（我可以進來嗎？）
+512|Mother's Day is in May.（母親節在五月。）
+513|Maybe it will rain.（也許會下雨。）
+514|Please help me now.（請現在幫我。）
+515|Enjoy a warm meal.（享用熱騰騰的一餐。）
+516|(v.) What do you mean?（你是什麼意思？）<br>(adj.) Don't be mean!（別這麼刻薄！）
+517|Cook some fresh meat.（煮一些新鮮的肉。）
+518|Nice to meet you.（很高興認識你。）
+519|Send me a message.（傳訊息給我。）
+520|(n.) Stand in the middle.（站在中間。）<br>(adj.) Go to middle school.（去上國中。）
+521|Drink a glass of milk.（喝一杯牛奶。）
+522|(n.) Change your mind now.（現在改變心意。）<br>(v.) Do you mind waiting?（你介意等一下嗎？）
+523|This pen is mine.（這支筆是我的。）
+524|Wait a minute, please.（請等一分鐘。）
+525|Look in the mirror.（照照鏡子。）
+526|I miss my friends.（我想念我的朋友。）
+527|Meet Miss Lin today.（今天認識林小姐。）
+528|Fix your spelling mistake.（訂正你的拼字錯誤。）
+529|Mix milk and eggs.（把牛奶和蛋攪拌。）
+530|Build a car model.（組裝一台車子模型。）
+531|Live in modern city.（住在現代化城市。）
+532|Wait just a moment.（請稍等片刻。）
+533|School starts on Monday.（星期一上學。）
+534|Save your pocket money.（存下你的零用錢。）
+535|Look at that monkey.（看那隻猴子。）
+536|Wait for one month.（等一個月。）
+537|Look at the moon.（看月亮。）
+538|(n.) Bring me the mop.（把拖把拿給我。）<br>(v.) Mop the floor now.（現在拖地。）
+539|(adj.) I need more time.（我需要更多時間。）<br>(adv.) Practice English more often.（更常練習英文。）
+540|Good morning, everyone!（大家早安！）
+541|(adj.) Most kids like games.（大多數小孩愛玩遊戲。）<br>(adv.) This is most fun.（這是最有趣的。）
+542|My mother is kind.（我母親很親切。）
+543|Ride a motorcycle carefully.（小心騎摩托車。）
+544|Climb that high mountain.（爬那座高山。）
+545|Use your computer mouse.（使用你的電腦滑鼠。）
+546|Open your mouth wide.（嘴巴張大。）
+547|(v.) Move this chair over.（把這張椅子移過去。）<br>(n.) Make a smart move.（走一步聰明的棋。）
+548|Watch a good movie.（看一部好電影。）
+549|Ask Mr. Wang first.（先問問王先生。）
+550|Thank Mrs. Wu today.（今天謝謝吳太太。）
+551|Take the MRT home.（搭捷運回家。）
+552|Call Ms. Lee now.（現在打給李女士。）
+553|(adj.) Drink much water daily.（每天多喝水。）<br>(adv.) Thank you very much!（非常感謝你！）
+554|Wash off the mud.（把泥巴洗掉。）
+555|Visit the art museum.（參觀美術館。）
+556|Listen to soft music.（聽輕柔的音樂。）
+557|She is a musician.（她是一位音樂家。）
+558|You must study hard.（你必須努力讀書。）
+559|This is my book.（這是我的書。）
+560|I made it myself.（這是我自己做的。）
+561|(n.) What is your name?（你叫什麼名字？）<br>(v.) Name your pet dog.（幫你的寵物狗取名。）
+562|(prep.) Live near the park.（住在公園附近。）<br>(adj.) In the near future.（在不久的將來。）<br>(adv.) Come near to me.（走近我一點。）
+563|Giraffes have long necks.（長頸鹿有長脖子。）
+564|(v.) I need some help.（我需要一點幫忙。）<br>(n.) There is no need.（不需要。）
+565|Never give up!（永不放棄！）
+566|Buy a new pen.（買一支新筆。）
+567|Watch the evening news.（看新聞。）
+568|Read the morning newspaper.（看早報。）
+569|(adj.) See you next week!（下週見！）<br>(adv.) What should we do next?（接下來我們做什麼？）
+570|Have a nice day!（祝你有美好的一天！）
+571|Sleep well at night.（晚上睡個好覺。）
+572|Wake up at nine.（九點起床。）
+573|He is nineteen now.（他現在十九歲。）
+574|She got ninety points.（她拿了九十分。）
+575|I'm in ninth grade.（我念九年級。）
+576|(adv.) No, thank you.（不用了，謝謝。）<br>(adj.) I have no time.（我沒有時間。）
+577|Nobody is home now.（現在沒人在家。）
+578|Don't make loud noise.（別製造噪音。）
+579|This street is noisy.（這條街好吵。）
+580|None of us knew.（我們沒半個人知道。）
+581|Eat hot beef noodles.（吃熱牛肉麵。）
+582|Eat lunch at noon.（中午吃午餐。）
+583|(n.) Look at the north.（看北方。）<br>(adj.) Feel the north wind.（感受北風。）<br>(adv.) Birds fly north now.（鳥兒現在往北飛。）
+584|Touch your own nose.（摸摸自己的鼻子。）
+585|I am not tired.（我不累。）
+586|(n.) Leave a short note.（留一張短紙條。）<br>(v.) Note the time down.（記下時間。）
+587|Write in your notebook.（寫在你的筆記本裡。）
+588|Nothing is wrong here.（這裡沒有問題。）
+589|(v.) Did you notice that?（你有注意到嗎？）<br>(n.) Read the wall notice.（看牆上的公告。）
+590|Read an interesting novel.（讀一本有趣的小說。）
+591|November is getting cool.（十一月變涼了。）
+592|Let's go right now!（我們現在就走吧！）
+593|Write your phone number.（寫下你的電話號碼。）
+594|Thank the kind nurse.（謝謝親切的護理師。）
+595|Meet at eight o'clock.（八點整見。）
+596|Halloween is in October.（萬聖節在十月。）
+597|Take a cup of tea.（拿一杯茶。）
+598|(adv.) Turn off the light.（把燈關掉。）<br>(prep.) Keep off the grass.（勿踏草皮。）
+599|Go to the office.（去辦公室。）
+600|I often walk home.（我常走路回家。）
+601|(adj.) Everything is OK.（一切都沒問題。）<br>(adv.) She did okay today.（她今天表現還不錯。）<br>(interj.) Okay, let's go!（好的，我們走吧！）
+602|This house is old.（這棟房子很老舊。）
+603|(prep.) Put it on desk.（放在書桌上。）<br>(adv.) Turn the TV on.（把電視打開。）
+604|(adv.) Call me once daily.（每天打給我一次。）<br>(conj.) Call once you arrive.（一到就打電話。）
+605|(num.) Eat just one apple.（只吃一顆蘋果。）<br>(pron.) Give me that one.（給我那一個。）
+606|Cut the fresh onion.（切新鮮洋蔥。）
+607|(adv.) I only have one.（我只有一個。）<br>(adj.) He's the only boy.（他是唯一的男生。）
+608|(v.) Open the door, please.（請開門。）<br>(adj.) The shop is open.（商店開著。）
+609|Tea or coffee, please?（請問要茶還是咖啡？）
+610|(n.) Peel a sweet orange.（剝一顆甜橘子。）<br>(adj.) Wear an orange shirt.（穿橘色襯衫。）
+611|(n.) Put them in order.（把它們排好順序。）<br>(v.) Order a cheese pizza.（點一個起司披薩。）
+612|(adj.) Ask the other boy.（問另一個男孩。）<br>(pron.) Where is the other?（另一個在哪裡？）
+613|Clean our classroom now.（現在打掃我們的教室。）
+614|Let's go out now.（我們現在出去吧。）
+615|(prep.) Wait outside the gate.（在門外等。）<br>(adv.) Play outside today.（今天在外面玩。）<br>(n.) Paint the outside white.（把外部漆成白色。）
+616|(prep.) Jump over the fence.（跳過圍欄。）<br>(adv.) The game is over.（比賽結束了。）
+617|(adj.) Bring your own pen.（帶你自己的筆。）<br>(v.) They own a farm.（他們擁有一座農場。）
+618|See that strong ox.（看那頭強壯的公牛。）
+619|Turn to page five.（翻到第五頁。）
+620|(v.) Paint the wall white.（把牆壁漆成白色。）<br>(n.) The paint is wet.（油漆還沒乾。）
+621|Buy a pair of shoes.（買一雙鞋子。）
+622|Wear clean blue pants.（穿乾淨的藍長褲。）
+623|Give me some paper.（給我一些紙。）
+624|Love your parents always.（永遠愛你的父母。）
+625|(n.) Walk in the park.（在公園散步。）<br>(v.) Park your car here.（把車停在這裡。）
+626|Read the first part.（讀第一部分。）
+627|Join my birthday party.（來參加我的生日派對。）
+628|(v.) Pass me the salt.（把鹽遞給我。）<br>(n.) Show your bus pass.（出示你的公車月票。）
+629|(n.) Learn from the past.（從過去學習。）<br>(adj.) Over the past week.（在過去一週裡。）<br>(prep.) Walk past the shop.（走過那家店。）
+630|(v.) Pay for your lunch.（付你的午餐錢。）<br>(n.) He gets good pay.（他薪水不錯。）
+631|Write with a pen.（用原子筆寫字。）
+632|Sharpen your wooden pencil.（削尖你的木頭鉛筆。）
+633|Many people live here.（許多人住在這裡。）
+634|She is a kind person.（她是個親切的人。）
+635|Feed your cute pet.（餵你可愛的寵物。）
+636|(n.) Answer your phone now.（現在接電話。）<br>(v.) Phone me after school.（放學後打給我。）
+637|Take a nice photo.（拍一張好看的照片。）
+638|Play the piano well.（把鋼琴彈好。）
+639|Pick up your books.（撿起你的書。）
+640|(n.) Have a fun picnic.（來場有趣的野餐。）<br>(v.) Let's picnic under trees.（我們在樹下野餐。）
+641|Draw a pretty picture.（畫一幅漂亮的畫。）
+642|Bake an apple pie.（烤一個蘋果派。）
+643|Eat a piece of cake.（吃一塊蛋糕。）
+644|Look at that pig.（看那隻豬。）
+645|(adj.) Wear a pink skirt.（穿粉紅色裙子。）<br>(n.) Pink is very cute.（粉紅色很可愛。）
+646|Order a hot pizza.（點一個熱披薩。）
+647|(n.) Find a quiet place.（找一個安靜的地方。）<br>(v.) Place it right here.（把它放在這裡。）
+648|(n.) Make a study plan.（訂個讀書計畫。）<br>(v.) We plan to go.（我們計畫要去。）
+649|Take a plane there.（搭飛機去那裡。）
+650|(n.) Water the green plant.（幫綠色植物澆水。）<br>(v.) Plant some red roses.（種一些紅玫瑰。）
+651|(v.) Play outside with friends.（和朋友在外面玩。）<br>(n.) Watch our school play.（看我們學校的戲劇。）
+652|(interj.) Sit down, please.（請坐下。）<br>(v.) Try to please everyone.（試著讓大家都滿意。）
+653|Meet at two p.m.（下午兩點見。）
+654|(n.) That is a good point.（那是个好論點。）<br>(v.) Don't point at people.（別指著別人。）
+655|Call the police now!（現在快報警！）
+656|Swim in the pool.（在泳池裡游泳。）
+657|Help the poor dog.（幫幫這隻可憐的狗。）
+658|This song is popular.（這首歌很受歡迎。）
+659|Everything is possible now.（現在一切都有可能。）
+660|(n.) Read my new post.（看我的新貼文。）<br>(v.) Post a photo online.（在網路上發照片。）
+661|Go to the post office.（去郵局。）
+662|Bake a hot potato.（烤一顆熱馬鈴薯。）
+663|(v.) Practice English every day.（每天練習英文。）<br>(n.) Music takes much practice.（音樂需要大量練習。）
+664|Prepare for the test.（為考試做準備。）
+665|(n.) Open your birthday present.（打開你的生日禮物。）<br>(adj.) Everyone is present today.（今天每個人都出席。）
+666|(adj.) Look at pretty flowers.（看漂亮的花。）<br>(adv.) It is pretty good.（這相當不錯。）
+667|Check the price first.（先確認價格。）
+668|It will probably rain.（大概會下雨。）
+669|Solve this math problem.（解開這道數學題。）
+670|Watch a TV program.（看一個電視節目。）
+671|(v.) Promise to be good.（答應要乖喔。）<br>(n.) Always keep your promise.（永遠信守承諾。）
+672|Protect your eyes daily.（每天保護眼睛。）
+673|I'm proud of you!（我為你感到驕傲！）
+674|(adj.) Visit the public library.（參觀公立圖書館。）<br>(n.) Open to the public.（對大眾開放。）
+675|(v.) Pull the door open.（把門拉開。）<br>(n.) Give it a pull.（用力拉一下。）
+676|Make a pumpkin pie.（做一個南瓜派。）
+677|Play with the puppy.（跟小狗玩。）
+678|(adj.) Eat sweet purple grapes.（吃甜紫葡萄。）<br>(n.) Purple is my favorite.（紫色是我的最愛。）
+679|Put money in purse.（把錢放進手提包。）
+680|(v.) Don't push your friends!（別推你的朋友！）<br>(n.) Give me a push.（推我一下。）
+681|Put your bag here.（把你的包包放這裡。）
+682|Wait a quarter hour.（等十五分鐘。）
+683|Meet the kind queen.（見見仁慈的女王。）
+684|(n.) Ask a good question.（問一個好問題。）<br>(v.) Never question his words.（別質疑他的話。）
+685|Be quick, let's go!（快一點，我們走吧！）
+686|Keep quiet in library.（在圖書館保持安靜。）
+687|Today is quite cool.（今天相當涼爽。）
+688|Feed that white rabbit.（餵那隻白兔子。）
+689|(n.) Win the running race.（贏得賽跑。）<br>(v.) Let's race to school!（我們比賽跑到學校！）
+690|Listen to the radio.（聽收音機。）
+691|(n.) Walk in the rain.（在雨中散步。）<br>(v.) It might rain today.（今天可能會下雨。）
+692|Reach the top shelf.（搆到最上面的架子。）
+693|Read a book daily.（每天讀一本書。）
+694|Are you ready now?（你準備好了嗎？）
+695|Is this story real?（這個故事是真的嗎？）
+696|I really like you.（我真的很喜歡你。）
+697|Tell me the reason.（告訴我理由。）
+698|Receive a nice gift.（收到一份好禮物。）
+699|(n.) Break the school record.（打破學校紀錄。）<br>(v.) Record this song now.（現在把這首歌錄下來。）
+700|(adj.) Eat a red apple.（吃一顆紅蘋果。）<br>(n.) Red means good luck.（紅色代表好運。）
+701|Remember to bring keys.（記得帶鑰匙。）
+702|Please repeat after me.（請跟著我重複念。）
+703|(n.) Write a book report.（寫一篇讀書報告。）<br>(v.) Report it right away.（立刻回報這件事。）
+704|(v.) Sit down and rest.（坐下來休息。）<br>(n.) Take the rest home.（把剩下的帶回家。）
+705|Eat at a restaurant.（在餐廳吃飯。）
+706|(v.) Return the book soon.（快把書還回去。）<br>(n.) Wait for his return.（等他回來。）
+707|Eat a bowl of rice.（吃一碗飯。）
+708|This cake is rich.（這塊蛋糕味道很濃郁。）
+709|(v.) Ride a bike safely.（安全騎腳踏車。）<br>(n.) Go for a ride.（去兜風吧。）
+710|(adj.) Turn to right side.（轉向右邊。）<br>(n.) Know your own rights.（了解自己的權利。）<br>(adv.) Put it right here.（就放在這裡。）
+711|(n.) Wear a gold ring.（戴一枚金戒指。）<br>(v.) The bells ring loud.（鐘聲響得好大聲。）
+712|(v.) The sun rises early.（太陽很早升起。）<br>(n.) Watch the price rise.（看價格上漲。）
+713|Swim across the river.（游過這條河。）
+714|Cross the road safely.（安全過馬路。）
+715|(n.) Sit on that rock.（坐在那塊石頭上。）<br>(v.) Rock the baby gently.（輕輕搖晃寶寶。）
+716|Clean your messy room.（整理你亂糟糟的房間。）
+717|Smell the red rose.（聞一聞紅玫瑰。）
+718|(adj.) Sit at round table.（坐在圓桌旁。）<br>(prep.) Walk round the park.（繞著公園走。）
+719|(n.) Follow every class rule.（遵守每條班規。）<br>(v.) A king ruled here.（一位國王曾統治這裡。）
+720|Use a plastic ruler.（用一把塑膠尺。）
+721|(v.) Run very fast now!（現在跑快一點！）<br>(n.) Go for a run.（去跑步吧。）
+722|(v.) Don't rush your meal.（吃飯別太急。）<br>(n.) Take it with no rush.（慢慢來不用急。）
+723|Don't feel sad today.（今天別難過了。）
+724|(adj.) Stay in safe place.（待在安全的地方。）<br>(n.) Lock money in safe.（把錢鎖進保險箱。）
+725|(adj.) Wear the same shoes.（穿同一雙鞋。）<br>(pron.) I want the same.（我也要一樣的。）
+726|Eat an egg sandwich.（吃一個蛋三明治。）
+727|Rest well on Saturday.（星期六好好休息。）
+728|Save some pocket money.（存一點零用錢。）
+729|Say hello to everyone!（跟大家問好！）
+730|Walk to school daily.（每天走路上學。）
+731|I love science class.（我喜歡自然課。）
+732|Swim in the sea.（在海裡游泳。）
+733|Spring is my favorite season.（春天是我最愛的季節。）
+734|(n.) Please take a seat.（請坐下。）<br>(v.) This hall seats fifty.（這大廳可坐五十人。）
+735|(num.) Win the second place.（贏得第二名。）<br>(n.) Wait just one second.（只要等一秒鐘。）
+736|(n.) Keep a small secret.（保守一個小秘密。）<br>(adj.) Find a secret door.（找到一扇秘密的門。）
+737|See you tomorrow morning!（明天早上見！）
+738|Sell fresh fruit here.（在這裡賣新鮮水果。）
+739|Send a text message.（傳一封簡訊。）
+740|School starts in September.（學校在九月開學。）
+741|(v.) Set the alarm clock.（設好鬧鐘。）<br>(n.) Buy a new set.（買一套新的。）
+742|Count to seven now.（現在數到七。）
+743|She is seventeen now.（她現在十七歲。）
+744|July is seventh month.（七月是第七個月。）
+745|Grandpa is seventy now.（爺爺現在七十歲。）
+746|(v.) Share your toys kindly.（親切地分享你的玩具。）<br>(n.) Take your fair share.（拿你應得的一份。）
+747|She is my sister.（她是我的姊妹。）
+748|Count the white sheep.（數數看白綿羊。）
+749|(n.) Board the big ship.（登上大輪船。）<br>(v.) Ship this box today.（今天寄出這個箱子。）
+750|Iron your white shirt.（燙你的白襯衫。）
+751|Tie your running shoes.（綁好你的跑鞋。）
+752|(n.) Visit the flower shop.（逛逛花店。）<br>(v.) Shop with Mom today.（今天和媽媽去購物。）
+753|Keep your hair short.（剪短頭髮。）
+754|You should sleep early.（你應該早點睡。）
+755|(v.) Don't shout in class!（上課別大喊！）<br>(n.) Hear a loud shout.（聽到一聲大喊。）
+756|(v.) Show me your photo.（給我看你的照片。）<br>(n.) Watch a TV show.（看一個電視節目。）
+757|Don't be too shy.（別太害羞。）
+758|Stay home when sick.（生病時待在家。）
+759|Walk on right side.（走在右邊。）
+760|(prep.) Live here since 2018.（從 2018 年住到現在。）<br>(conj.) Rest since you're tired.（既然累了就休息。）<br>(adv.) He hasn't called since.（他自此沒再打來。）
+761|Sing a happy song!（唱一首快樂的歌！）
+762|My sister is kind.（我姊姊很親切。）
+763|Sit down right here.（就在這裡坐下。）
+764|Wake up at six.（六點起床。）
+765|She is sixteen now.（她現在十六歲。）
+766|Win the sixth place.（贏得第六名。）
+767|Sixty seconds make minute.（六十秒是一分鐘。）
+768|What size is this?（這是什麼尺寸？）
+769|Wear a blue skirt.（穿一件藍裙子。）
+770|Look at blue sky!（看看藍天！）
+771|(v.) Sleep well tonight!（今晚好好睡！）<br>(n.) Get enough sleep daily.（每天獲得充足睡眠。）
+772|(adj.) Turtles are very slow.（烏龜很慢。）<br>(v.) Slow down your car!（把車開慢一點！）
+773|This room is small.（這間房間很小。）
+774|You are very smart!（你真聰明！）
+775|(v.) Roses smell so good!（玫瑰聞起來真香！）<br>(n.) Enjoy the sweet smell.（享受這股香味。）
+776|(v.) Always smile at friends.（總是對朋友微笑。）<br>(n.) Give a warm smile.（給一個溫暖的微笑。）
+777|(n.) See the dark smoke?（看到黑煙了嗎？）<br>(v.) Never smoke inside here.（這裡面絕對不能抽菸。）
+778|(n.) Play in white snow.（在白雪裡玩耍。）<br>(v.) It snows in winter.（冬天會下雪。）
+779|(adv.) This tea is so hot.（這杯茶好燙。）<br>(conj.) I'm tired, so rest.（我累了，所以休息。）
+780|Play soccer after school.（放學後踢足球。）
+781|This pillow is soft.（這顆枕頭好軟。）
+782|(adj.) Drink some warm water.（喝點溫水。）<br>(pron.) Some of us agreed.（我們有些人同意了。）
+783|Someone is at door.（有人在門口。）
+784|Eat something sweet now.（現在吃點甜的東西。）
+785|Sometimes I walk home.（有時候我走路回家。）
+786|He is my son.（他是我的兒子。）
+787|Sing your favorite song.（唱你最愛的歌。）
+788|See you very soon!（很快再見！）
+789|I am so sorry.（我非常抱歉。）
+790|(n.) Hear a strange sound?（聽到奇怪的聲音嗎？）<br>(v.) That sounds great!（聽起來很棒！）
+791|Drink hot corn soup.（喝熱玉米濃湯。）
+792|(n.) Go to the south.（去南部。）<br>(adj.) Feel the south wind.（感受南風。）<br>(adv.) Birds fly south now.（鳥兒現在往南飛。）
+793|Need more space here.（這裡需要更多空間。）
+794|Speak English with me.（跟我說英文吧。）
+795|Today is very special.（今天非常特別。）
+796|Spell your own name.（拼出你自己的名字。）
+797|Spend time with family.（多陪陪家人。）
+798|Use a clean spoon.（用乾淨的湯匙。）
+799|Play your favorite sport.（做你最愛的運動。）
+800|Flowers bloom in spring.（花兒在春天綻放。）
+801|(n.) Meet at town square.（在鎮廣場見面。）<br>(adj.) Draw a square box.（畫一個正方形盒子。）
+802|(v.) Stand up straight now.（現在站直。）<br>(n.) Visit the fruit stand.（去水果攤看看。）
+803|Look at that star!（看那顆星星！）
+804|(v.) Start your homework now.（現在開始寫功課。）<br>(n.) Make a good start.（有個好的開始。）
+805|Wait at train station.（在火車站等。）
+806|(v.) Stay home today, please.（今天請待在家。）<br>(n.) Enjoy your stay here.（祝你在這裡住得愉快。）
+807|(adv.) I am still studying.（我還在讀書。）<br>(adj.) Please keep very still.（請保持不動。）
+808|(v.) Stop talking right now!（現在停止說話！）<br>(n.) Wait at bus stop.（在公車站牌等。）
+809|(n.) Go to the store.（去商店。）<br>(v.) Store food in fridge.（把食物存在冰箱。）
+810|Tell a funny story.（講一個有趣的故事。）
+811|(adj.) Draw a straight line.（畫一條直線。）<br>(adv.) Walk straight ahead now.（現在一直往前走。）
+812|That sound is strange.（那個聲音好奇怪。）
+813|Cross this quiet street.（走過這條安靜的街。）
+814|You are very strong!（你非常強壯！）
+815|Be a good student.（當個好學生。）
+816|(v.) Study hard for tests.（為考試努力讀書。）<br>(n.) Read in the study.（在書房裡看書。）
+817|Math is my subject.（數學是我的科目。）
+818|Add less sugar today.（今天少加點糖。）
+819|I love hot summer.（我喜歡熱情的夏天。）
+820|Look at bright sun.（看明亮的太陽。）
+821|Rest well on Sunday.（星期天好好休息。）
+822|Today is very sunny.（今天非常晴朗。）
+823|Shop at the supermarket.（在超市購物。）
+824|(adj.) Are you sure?（你確定嗎？）<br>(adv.) Sure, no problem!（當然，沒問題！）
+825|Wear a warm sweater.（穿件保暖毛衣。）
+826|(adj.) Apples taste very sweet.（蘋果吃起來很甜。）<br>(n.) Eat fewer sweets daily.（每天少吃點糖果。）
+827|(v.) Swim in the pool.（在泳池裡游泳。）<br>(n.) Go for a swim.（去游個泳吧。）
+828|(v.) Swing your arms freely.（自由擺動雙臂。）<br>(n.) Play on the swing.（去盪鞦韆。）
+829|Put it on table.（把它放在桌上。）
+830|I love living in Taiwan.（我喜歡住在台灣。）
+831|Take the bus home.（搭公車回家。）
+832|(v.) Talk to me now.（現在跟我談談。）<br>(n.) Give a short talk.（做個簡短演講。）
+833|My brother is tall.（我哥哥很高。）
+834|Take a yellow taxi.（搭黃色計程車。）
+835|Drink a cup of tea.（喝一杯茶。）
+836|Teach me how to swim.（教我怎麼游泳。）
+837|Listen to your teacher.（聽老師的話。）
+838|Join our school team.（加入我們的校隊。）
+839|(n.) Answer the telephone now.（現在接電話。）<br>(v.) Telephone me tonight.（今晚打電話給我。）
+840|Turn off the television.（關掉電視。）
+841|Tell me the truth.（告訴我實話。）
+842|Count from one to ten.（從一數到十。）
+843|(n.) Pass the English test.（通過英文考試。）<br>(v.) Test your new bike.（試騎你的新腳踏車。）
+844|(conj.) Run faster than I do.（跑得比我快。）<br>(prep.) He is taller than me.（他比我高。）
+845|Thank you very much!（非常謝謝你！）
+846|(pron.) Look at that!（看那個！）<br>(adj.) Read that new book.（讀那本新書。）<br>(conj.) I know that you can.（我知道你可以。）
+847|Open the front door.（打開前門。）
+848|Clean their classroom now.（現在打掃他們的教室。）
+849|Give it to them.（把這個給他們。）
+850|Finish work, then play.（先做完事，然後再玩。）
+851|Wait right over there.（就在那邊等。）
+852|(pron.) Take these with you.（把這些帶走。）<br>(adj.) Wash these red apples.（洗這些紅蘋果。）
+853|They are my classmates.（他們是我的同學。）
+854|Pack your things now.（現在收拾你的東西。）
+855|Think before you speak.（說話前先思考。）
+856|Live on third floor.（住在三樓。）
+857|He is thirteen now.（他現在十三歲。）
+858|Count to thirty now.（現在數到三十。）
+859|(pron.) Look at this!（看這個！）<br>(adj.) Read this story book.（讀這本故事書。）
+860|(pron.) Take those away, please.（請把那些拿走。）<br>(adj.) Pass me those pens.（把那些筆遞給我。）
+861|(conj.) Smile though you're tired.（雖然累了還是微笑。）<br>(adv.) It was fun, though.（不過那很好玩。）
+862|Save one thousand dollars.（存一千塊錢。）
+863|I have three cats.（我有三隻貓。）
+864|(prep.) Walk through the park.（走過這座公園。）<br>(adv.) Let the car through.（讓車子通過。）
+865|Throw the ball here!（把球丟過來！）
+866|See you on Thursday.（星期四見。）
+867|Buy a movie ticket.（買一張電影票。）
+868|See that big tiger!（看那隻大老虎！）
+869|What time is it?（現在幾點了？）
+870|I feel very tired.（我覺得好累。）
+871|Walk to school now.（現在走路上學。）
+872|(adv.) Come over today!（今天過來玩吧！）<br>(n.) Today is very sunny.（今天非常晴朗。）
+873|Let's study together now.（我們現在一起讀書吧。）
+874|Eat a red tomato.（吃一顆紅番茄。）
+875|(adv.) See you tomorrow!（明天見！）<br>(n.) Tomorrow is Friday.（明天是星期五。）
+876|Me too! Let's go.（我也是！我們走吧。）
+877|Brush every single tooth.（刷乾淨每一顆牙齒。）
+878|(n.) Reach the mountain top.（到達山頂。）<br>(adj.) Be a top student.（成為頂尖學生。）
+879|Share your favorite toy.（分享你最愛的玩具。）
+880|(n.) Catch the morning train.（趕上早班火車。）<br>(v.) Train hard every day.（每天努力訓練。）
+881|Take out the trash.（把垃圾拿出去倒。）
+882|(v.) Travel around the world.（環遊世界。）<br>(n.) Enjoy your air travel.（享受你的航空旅行。）
+883|Plant a tall tree.（種一棵大樹。）
+884|(n.) Have a nice trip!（祝你旅途愉快！）<br>(v.) Don't trip on cord!（別被電線絆倒了！）
+885|(n.) Need no more trouble.（別再找麻煩了。）<br>(v.) Sorry to trouble you.（抱歉打擾你了。）
+886|Drive a big truck.（開一台大卡車。）
+887|Is that story true?（那個故事是真的嗎？）
+888|(v.) Try your very best!（盡你最大的努力！）<br>(n.) Give it a try!（試試看吧！）
+889|Wear a white T-shirt.（穿一件白 T 恤。）
+890|Music class is Tuesday.（音樂課在星期二。）
+891|(v.) Turn left right here.（就在這裡左轉。）<br>(n.) It is your turn.（輪到你了。）
+892|Watch TV after dinner.（晚餐後看電視。）
+893|Twelve months make year.（十二個月是一年。）
+894|Count to twenty now.（現在數到二十。）
+895|Eat two green apples.（吃兩顆青蘋果。）
+896|That bug looks ugly.（那隻蟲長得好醜。）
+897|Bring your umbrella today.（今天帶傘吧。）
+898|My uncle is funny.（我叔叔很有趣。）
+899|(prep.) Look under the bed.（看看床底下。）<br>(adv.) The boat went under.（小船沉下去了。）
+900|Do you understand me?（你懂我的意思嗎？）
+901|Wear your school uniform.（穿你的學校制服。）
+902|Study at a university.（在大學讀書。）
+903|(prep.) Wait until five o'clock.（等到五點。）<br>(conj.) Wait until I return.（等到我回來。）
+904|(adv.) Stand up right now!（現在站起來！）<br>(prep.) Walk up the stairs.（走上樓梯。）
+905|(adv.) Go upstairs right now.（現在上樓去。）<br>(n.) Clean the upstairs today.（今天打掃樓上。）
+906|Come with us now.（現在跟我們一起來。）
+907|She lives in USA.（她住在美國。）
+908|(v.) Use a sharp pencil.（用削尖的鉛筆。）<br>(n.) Put it to use.（好好利用它。）
+909|This tool is useful.（這個工具很有用。）
+910|Arrive earlier than usual.（比平常早到。）
+911|I usually walk home.（我通常走路回家。）
+912|Enjoy your summer vacation!（享受你的暑假！）
+913|Eat fresh green vegetables.（吃新鮮綠色蔬菜。）
+914|(adv.) You are very smart!（你非常聰明！）<br>(adj.) This is the very one.（就是這一個。）
+915|Watch a funny video.（看一支好笑的影片。）
+916|Visit a quiet village.（拜訪寧靜的村莊。）
+917|Play the violin gently.（輕輕拉小提琴。）
+918|(v.) Visit Grandma this Sunday.（這星期天去看奶奶。）<br>(n.) Thanks for your visit!（謝謝你的來訪！）
+919|She has nice voice.（她的聲音很好聽。）
+920|Play volleyball on beach.（在海灘打排球。）
+921|Wait for me here.（在這裡等我。）
+922|Wake up at six!（六點起床！）
+923|(v.) Walk to school today.（今天走路上學。）<br>(n.) Go for a walk.（去散散步吧。）
+924|Paint the white wall.（粉刷白色的牆。）
+925|I want some water.（我想要喝點水。）
+926|(adj.) Drink some warm milk.（喝點溫牛奶。）<br>(v.) Warm up your hands.（暖暖你的手。）
+927|(v.) Wash your hands first.（先洗手。）<br>(n.) Give it a wash.（把它洗一洗。）
+928|(v.) Watch a baseball game.（看一場棒球賽。）<br>(n.) Check your new watch.（看看你的新手錶。）
+929|(n.) Drink more clean water.（多喝乾淨的水。）<br>(v.) Water the flowers daily.（每天幫花澆水。）
+930|Show me the way.（指路給我看。）
+931|We are good friends.（我們是好朋友。）
+932|Wear a warm coat.（穿一件保暖外套。）
+933|Check today's weather first.（先看看今天的天氣。）
+934|Meet on Wednesday morning.（星期三早上見。）
+935|Have a great week!（祝你這週愉快！）
+936|Relax on the weekend!（週末好好放鬆！）
+937|(v.) Welcome our new friend.（歡迎我們的新朋友。）<br>(adj.) You are always welcome.（隨時歡迎你。）<br>(interj.) Welcome to our home!（歡迎來到我們家！）
+938|(adv.) Sing very well today.（今天唱得很好。）<br>(adj.) Get well very soon!（祝你早日康復！）<br>(n.) Draw water from well.（從井裡打水。）
+939|(n.) Look at the west.（看西方。）<br>(adj.) Feel the west wind.（感受西風。）<br>(adv.) Drive west for beach.（往西開去海灘。）
+940|My shoes are wet.（我的鞋子濕了。）
+941|(pron.) What is your name?（你叫什麼名字？）<br>(adj.) What color do you like?（你喜歡什麼顏色？）
+942|(adv.) When do we start?（我們什麼時候開始？）<br>(conj.) Smile when you see me.（看到我時要微笑。）
+943|(adv.) Where is my bag?（我的包包在哪裡？）<br>(conj.) Go where you want.（去你想去的地方。）
+944|(pron.) Which do you prefer?（你比較喜歡哪一個？）<br>(adj.) Which bus goes there?（哪一班公車到那裡？）
+945|(conj.) Read while eating lunch.（邊吃午餐邊看書。）<br>(n.) Rest for a while.（休息一會兒。）
+946|(adj.) Wear a white shirt.（穿一件白襯衫。）<br>(n.) White is very clean.（白色很乾淨。）
+947|Who is that boy?（那個男孩是誰？）
+948|Why are you smiling?（你為什麼在笑？）
+949|(adj.) This street is wide.（這條街很寬。）<br>(adv.) Open your eyes wide!（睜大眼睛！）
+950|Mr. Chen's wife is kind.（陳先生的太太很親切。）
+951|See wild monkeys outside.（在外面看到野生猴子。）
+952|(aux.) It will rain soon.（很快就會下雨了。）<br>(n.) Have a strong will.（擁有堅強的意志。）
+953|(v.) Win this big game!（贏下這場大比賽！）<br>(n.) Celebrate our big win!（慶祝我們的大勝！）
+954|Feel the cool wind.（感受涼爽的風。）
+955|Open the bedroom window.（打開臥室窗戶。）
+956|Today is very windy.（今天風好大。）
+957|Drink a little wine.（喝一點葡萄酒。）
+958|Birds have two wings.（鳥兒有兩隻翅膀。）
+959|Congratulate the race winner!（恭喜賽跑優勝者！）
+960|Winter is very cold.（冬天非常冷。）
+961|Make a wise choice.（做個明智的選擇。）
+962|(v.) Wish you good luck!（祝你好運！）<br>(n.) Make a birthday wish.（許一個生日願望。）
+963|Come with me now.（現在跟我一起來。）
+964|Don't leave without keys.（沒帶鑰匙別出門。）
+965|Hear the wild wolf?（聽到野狼叫聲了嗎？）
+966|That woman is nice.（那位女士人很好。）
+967|(v.) I wonder why so.（我想知道為什麼。）<br>(n.) See a world wonder.（看看世界奇觀。）
+968|Have a wonderful day!（祝你有美好的一天！）
+969|Tables are made of wood.（桌子是用木頭做的。）
+970|Spell this English word.（拼出這個英文單字。）
+971|(v.) Work hard every day.（每天努力工作。）<br>(n.) See a great work.（看一件偉大的作品。）
+972|Finish your English workbook.（寫完你的英文習作。）
+973|Thank every hard worker.（感謝每位辛勤的工人。）
+974|Travel around the world.（環遊世界。）
+975|Mom looks very worried.（媽媽看起來很擔心。）
+976|(v.) Don't worry about it!（別擔心這件事！）<br>(n.) Forget your daily worries.（忘掉日常的煩惱。）
+977|(adj.) My cold feels worse.（我的感冒更嚴重了。）<br>(adv.) He sang even worse.（他唱得更差了。）
+978|(adj.) Today is the worst.（今天是最糟的一天。）<br>(adv.) I did worst today.（我今天表現最差。）
+979|This book is worth reading.（這本書值得一讀。）
+980|Would you like tea?（你想喝茶嗎？）
+981|Write your name here.（在這裡寫下你的名字。）
+982|She is a writer.（她是一位作家。）
+983|(adj.) Take the wrong bus.（搭錯公車。）<br>(adv.) You spelled it wrong.（你拼錯了。）
+984|Take an X-ray photo.（照一張 X 光片。）
+985|Play in back yard.（在後院玩耍。）
+986|Happy New Year!（新年快樂！）
+987|(v.) Don't yell at me!（別對我大吼！）<br>(n.) Hear a loud yell.（聽到一聲大叫。）
+988|(adj.) Eat a yellow banana.（吃一根黃香蕉。）<br>(n.) Yellow is so bright.（黃色好明亮。）
+989|Yes, I agree completely!（是的，我完全同意！）
+990|(adv.) I saw him yesterday.（我昨天看到他了。）<br>(n.) Yesterday was very fun.（昨天真好玩。）
+991|(adv.) Have you eaten yet?（你吃過了嗎？）<br>(conj.) Small, yet very strong.（雖小，然而很強壯。）
+992|Thank you so much!（非常感謝你！）
+993|He is very young.（他非常年輕。）
+994|Take your school bag.（拿好你的書包。）
+995|This pen is yours.（這支筆是你的。）
+996|Take care of yourself!（好好照顧你自己！）
+997|These dumplings are yummy!（這些水餃好好吃！）
+998|Look at that zebra!（看那隻斑馬！）
+999|(num.) There are zero clouds.（今天零朵雲。）<br>(n.) It is below zero.（氣溫在零度以下。）
+1000|Visit the city zoo!（去逛市立動物園吧！）
+`;
+const SHORT_MAP = {};
+SHORT_DATA.trim().split('\n').forEach(line => {
+  const idx = line.indexOf('|');
+  if (idx > 0) SHORT_MAP[Number(line.slice(0, idx))] = line.slice(idx + 1);
+});
+
 const WORDS = RAW_DATA.trim().split('\n').map(line => {
   const [id, word, kk, pos, zh, ex] = line.split('|');
+  const numId = Number(id);
   const firstChar = word.trim()[0].toUpperCase();
-  return { id: Number(id), word, kk, pos, zh, ex, letter: firstChar };
+  return { id: numId, word, kk, pos, zh, ex, exShort: SHORT_MAP[numId] || ex, letter: firstChar };
 });
 
 let currentLetter = 'ALL';
@@ -1397,6 +2411,21 @@ let maskEx = localStorage.getItem('vocab_1000_mask_ex') !== 'false';
 let markedOnly = false;
 let fontScale = localStorage.getItem('vocab_1000_font') || 'lg';
 let speechRate = Number(localStorage.getItem('vocab_1000_rate_v2') || '0.5');
+let exMode = localStorage.getItem('vocab_1000_ex_mode') || 'short';
+
+function setExMode(mode) {
+  exMode = mode;
+  try { localStorage.setItem('vocab_1000_ex_mode', mode); } catch (e) {}
+  ['short', 'long'].forEach(m => {
+    const btn = document.getElementById('ex-' + m);
+    if (!btn) return;
+    const active = m === mode;
+    btn.classList.toggle('bg-[var(--primary)]', active);
+    btn.classList.toggle('text-[var(--primary-foreground)]', active);
+    btn.classList.toggle('font-semibold', active);
+  });
+  render();
+}
 
 function setSpeechRate(r) {
   speechRate = r;
@@ -1543,7 +2572,7 @@ function getBaseFiltered() {
     if (currentLetter !== 'ALL' && w.letter !== currentLetter) return false;
     if (currentPos !== 'ALL' && !w.pos.includes(currentPos)) return false;
     if (q) {
-      const hay = `${w.word} ${w.zh} ${w.ex}`.toLowerCase();
+      const hay = `${w.word} ${w.zh} ${w.ex} ${w.exShort}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1622,10 +2651,14 @@ function formatPosText(posStr) {
   }).join(' / ');
 }
 
+function getActiveEx(w) {
+  return exMode === 'short' ? w.exShort : w.ex;
+}
+
 function speakSentence(id, lineIdx) {
   const w = WORDS.find(x => x.id === id);
   if (!w || !('speechSynthesis' in window)) return;
-  const parts = w.ex.split('<br>');
+  const parts = getActiveEx(w).split('<br>');
   const raw = parts[lineIdx] || parts[0] || '';
   const enOnly = raw.replace(/^\([^)]+\)\s*/, '').replace(/（[^）]*）/g, '').trim();
   if (!enOnly) return;
@@ -1637,7 +2670,7 @@ function speakSentence(id, lineIdx) {
 }
 
 function formatExamplesHtml(w) {
-  return w.ex.split('<br>').map((line, idx) => `
+  return getActiveEx(w).split('<br>').map((line, idx) => `
     <div class="flex items-start gap-1.5 ${idx > 0 ? 'mt-1.5' : ''}">
       <button onclick="speakSentence(${w.id}, ${idx})" title="朗讀例句" class="no-print shrink-0 text-xs px-1.5 py-0.5 mt-0.5 rounded bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊</button>
       <span onclick="this.classList.toggle('revealed')" class="${maskEx ? 'masked-text cursor-pointer' : ''}">${line}</span>
@@ -1938,6 +2971,7 @@ function playMouthSequence(rate) {
 }
 
 renderAzBar();
+setExMode(exMode);
 setFontScale(fontScale);
 
 if ('serviceWorker' in navigator) {
