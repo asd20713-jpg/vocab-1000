@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocab-1000-pwa-v7';
+const CACHE_NAME = 'vocab-1000-pwa-v8';
 const ASSETS = [
   './',
   './index.html',
