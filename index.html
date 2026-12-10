@@ -184,6 +184,29 @@
     }
     .masked-text { filter: blur(5px); user-select: none; transition: filter 0.15s ease; }
     .masked-text:hover, .masked-text.revealed { filter: none; user-select: text; }
+
+    .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+    .text-black { color: #000000; }
+    .max-w-xl { max-width: 36rem; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .h-2 { height: 0.5rem; }
+    .max-h-56 { max-height: 14rem; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .block { display: block; }
+    .transition-all { transition: all 0.2s ease; }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -226,6 +249,9 @@
           </button>
           <button id="btn-mask-ex" onclick="toggleMask('ex')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-80 transition cursor-pointer">
             遮蔽例句
+          </button>
+          <button onclick="openQuizModal()" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--warning)] text-black font-semibold hover:opacity-90 transition cursor-pointer">
+            📝 小測驗
           </button>
           <button onclick="window.print()" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
             列印 / 存成 PDF
@@ -377,6 +403,158 @@
           </button>
         </div>
         <button onclick="closeMouthModal()" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] hover:opacity-80 cursor-pointer">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fill-in-the-blank Quiz Modal -->
+  <div id="quiz-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeQuizModal()">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <h2 class="text-lg sm:text-xl font-bold">📝 例句填空小測驗</h2>
+        <button onclick="closeQuizModal()" class="text-lg px-2 py-0.5 rounded-lg hover:bg-[var(--content)] cursor-pointer">✕</button>
+      </div>
+
+      <!-- Screen 1: Setup -->
+      <div id="quiz-setup" class="space-y-4">
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold">1. 出題範圍</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-scope" value="all" checked onchange="updateQuizScopeUI()" />
+              <span>全部 (1–1000)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-scope" value="range" onchange="updateQuizScopeUI()" />
+              <span>指定編號範圍</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-scope" value="marked" onchange="updateQuizScopeUI()" />
+              <span>★ 已標記 (<span id="q-marked-cnt">0</span>)</span>
+            </label>
+          </div>
+          <div id="q-range-box" class="hidden flex flex-wrap items-center gap-2 pt-1 text-sm">
+            <span class="text-[var(--muted-foreground)]">第</span>
+            <input id="q-start" type="number" min="1" max="1000" value="1" class="w-20 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center" />
+            <span class="text-[var(--muted-foreground)]">～</span>
+            <input id="q-end" type="number" min="1" max="1000" value="20" class="w-20 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center" />
+            <span class="text-[var(--muted-foreground)]">號</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold">2. 作答模式</label>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-mode" value="choice" checked onchange="updateQuizModeUI()" />
+              <span>四選一（好點選）</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-mode" value="spell" onchange="updateQuizModeUI()" />
+              <span>拼字填空（練拼法）</span>
+            </label>
+          </div>
+          <label id="q-hint-opt" class="hidden flex items-center gap-2 text-xs text-[var(--muted-foreground)] pt-1 cursor-pointer">
+            <input id="q-first-letter" type="checkbox" checked />
+            <span>顯示首字母提示（例如 a _ _ _）</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="space-y-1">
+            <label class="block font-semibold">3. 題數</label>
+            <select id="q-count" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <option value="10">10 題</option>
+              <option value="20" selected>20 題</option>
+              <option value="0">該範圍全部</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="block font-semibold">4. 例句長度</label>
+            <select id="q-ex-type" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <option value="short">短句（4–6 字）</option>
+              <option value="long">長句（完整句）</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="q-setup-err" class="hidden text-xs text-[var(--error)]"></p>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button onclick="closeQuizModal()" class="text-sm px-4 py-2 rounded-lg border border-[var(--border)] hover:opacity-80 cursor-pointer">取消</button>
+          <button onclick="startQuiz()" class="text-sm px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">開始測驗</button>
+        </div>
+      </div>
+
+      <!-- Screen 2: Playing -->
+      <div id="quiz-play" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span id="q-progress-text">第 1 / 20 題</span>
+          <span id="q-score-live">目前答對：0</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="q-progress-bar" class="h-2 bg-[var(--primary)] transition-all" style="width: 0%"></div>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div id="q-pos-badge" class="flex flex-wrap gap-1"></div>
+            <button onclick="speakQuizSentence()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊 朗讀例句</button>
+          </div>
+          <div id="q-sentence" class="text-lg sm:text-xl font-semibold leading-relaxed"></div>
+          <div id="q-zh" class="text-sm text-[var(--muted-foreground)]"></div>
+        </div>
+
+        <!-- Choice Area -->
+        <div id="q-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Spelling Area -->
+        <div id="q-spell-area" class="hidden space-y-2.5">
+          <div id="q-spell-hint" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
+          <div class="flex gap-2">
+            <input id="q-spell-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="輸入英文單字..."
+              class="flex-1 text-base px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <button id="q-spell-submit" onclick="submitSpelling()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">送出</button>
+          </div>
+        </div>
+
+        <!-- Feedback -->
+        <div id="q-feedback" class="hidden rounded-xl p-3.5 border space-y-2 text-sm">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-fb-status" class="font-bold"></span>
+              <span id="q-fb-word" class="font-bold text-base"></span>
+              <span id="q-fb-kk" class="font-mono text-xs text-[var(--muted-foreground)]"></span>
+              <button onclick="speakCurrentQuizWord()" class="text-xs px-2 py-0.5 rounded bg-[var(--content)] cursor-pointer">🔊</button>
+            </div>
+            <button id="q-fb-mark" onclick="toggleCurrentQuizMark()" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer"></button>
+          </div>
+          <div class="flex justify-end">
+            <button id="q-next-btn" onclick="nextQuizQuestion()" class="text-sm px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">下一題 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 3: Summary -->
+      <div id="quiz-summary" class="hidden space-y-4">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-center space-y-1">
+          <div class="text-sm text-[var(--muted-foreground)]">測驗完成！</div>
+          <div id="q-final-score" class="text-2xl font-bold"></div>
+        </div>
+
+        <div id="q-wrong-section" class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-semibold">錯題清單（<span id="q-wrong-cnt">0</span> 題）</span>
+            <button onclick="markAllWrongWords()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--warning)] text-black font-semibold hover:opacity-90 cursor-pointer">★ 錯題全部加星號</button>
+          </div>
+          <div id="q-wrong-list" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="q-retry-wrong-btn" onclick="retryWrongQuestions()" class="hidden text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">🔁 只重測錯題</button>
+          <button onclick="showQuizSetup()" class="text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">重新設定</button>
+          <button onclick="closeQuizModal()" class="text-sm px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">完成</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2969,6 +3147,385 @@ function playMouthSequence(rate) {
     selectPhonemeStep(idx);
   }, stepMs);
 }
+
+// --- Fill-in-the-blank Quiz Engine ---
+const QUIZ_IRREG = {
+  be: ['am', 'is', 'are', 'was', 'were', 'been', 'being'],
+  child: ['children'], man: ['men'], woman: ['women'], mouse: ['mice'],
+  tooth: ['teeth'], foot: ['feet'], goose: ['geese'], ox: ['oxen'],
+  leaf: ['leaves'], knife: ['knives'], life: ['lives'], wolf: ['wolves'], wife: ['wives'],
+  do: ['does', 'did'], have: ['has', 'had', 'having'], go: ['goes', 'went', 'gone', 'going'],
+  fly: ['flies', 'flew', 'flying'], try: ['tries', 'tried', 'trying'], cry: ['cries', 'cried', 'crying'],
+  study: ['studies', 'studied', 'studying'], worry: ['worries', 'worried', 'worrying'],
+  hurry: ['hurries', 'hurried', 'hurrying'], carry: ['carries', 'carried', 'carrying'],
+  die: ['dies', 'died', 'dying'], lie: ['lies', 'lay', 'lying'],
+  see: ['saw', 'seen', 'seeing'], eat: ['ate', 'eaten', 'eating'], swim: ['swam', 'swum', 'swimming'],
+  run: ['ran', 'running'], sit: ['sat', 'sitting'], get: ['got', 'getting'],
+  take: ['took', 'taken', 'taking'], make: ['made', 'making'], come: ['came', 'coming'],
+  give: ['gave', 'given', 'giving'], write: ['wrote', 'written', 'writing'],
+  speak: ['spoke', 'spoken', 'speaking'], sing: ['sang', 'sung', 'singing'],
+  drink: ['drank', 'drunk', 'drinking'], drive: ['drove', 'driven', 'driving'],
+  ride: ['rode', 'ridden', 'riding'], rise: ['rose', 'risen', 'rising'],
+  wake: ['woke', 'woken', 'waking'], wear: ['wore', 'worn', 'wearing'],
+  break: ['broke', 'broken', 'breaking'], choose: ['chose', 'chosen', 'choosing'],
+  fall: ['fell', 'fallen', 'falling'], feel: ['felt', 'feeling'], find: ['found', 'finding'],
+  hear: ['heard', 'hearing'], hold: ['held', 'holding'], keep: ['kept', 'keeping'],
+  know: ['knew', 'known', 'knowing'], leave: ['left', 'leaving'], lose: ['lost', 'losing'],
+  meet: ['met', 'meeting'], pay: ['paid', 'paying'], say: ['said', 'saying'],
+  sell: ['sold', 'selling'], send: ['sent', 'sending'], sleep: ['slept', 'sleeping'],
+  spend: ['spent', 'spending'], stand: ['stood', 'standing'], teach: ['taught', 'teaching'],
+  tell: ['told', 'telling'], think: ['thought', 'thinking'], throw: ['threw', 'thrown', 'throwing'],
+  understand: ['understood', 'understanding'], win: ['won', 'winning'],
+  buy: ['bought', 'buying'], bring: ['brought', 'bringing'], catch: ['caught', 'catching'],
+  begin: ['began', 'begun', 'beginning'], blow: ['blew', 'blown', 'blowing'],
+  draw: ['drew', 'drawn', 'drawing'], grow: ['grew', 'grown', 'growing'],
+  hide: ['hid', 'hidden', 'hiding'], bite: ['bit', 'bitten', 'biting']
+};
+
+function maskWordInSentence(en, wordStr) {
+  const variants = wordStr.split('/').map(s => s.trim()).filter(Boolean);
+  const candidates = [];
+  variants.forEach(v => {
+    const low = v.toLowerCase();
+    candidates.push(v);
+    if (QUIZ_IRREG[low]) candidates.push(...QUIZ_IRREG[low]);
+    candidates.push(v + 's', v + 'es', v + 'ed', v + 'd', v + 'ing');
+    if (v.endsWith('e') && v.length > 2) candidates.push(v.slice(0, -1) + 'ing');
+  });
+  candidates.sort((a, b) => b.length - a.length);
+  for (const c of candidates) {
+    const esc = c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`\\b(${esc})\\b`, 'i');
+    const m = en.match(re);
+    if (m) {
+      return {
+        masked: en.replace(re, '______'),
+        matched: m[1]
+      };
+    }
+  }
+  return { masked: en, matched: variants[0] || wordStr };
+}
+
+let quizState = {
+  items: [],
+  idx: 0,
+  score: 0,
+  wrongItems: [],
+  mode: 'choice',
+  exType: 'short',
+  answered: false
+};
+
+function openQuizModal() {
+  document.getElementById('q-marked-cnt').textContent = markedIds.size;
+  const rs = document.getElementById('range-start');
+  const reEl = document.getElementById('range-end');
+  if (rs && reEl) {
+    document.getElementById('q-start').value = rs.value || 1;
+    document.getElementById('q-end').value = reEl.value || 20;
+  }
+  document.getElementById('q-ex-type').value = exMode;
+  showQuizSetup();
+  const modal = document.getElementById('quiz-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeQuizModal() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const modal = document.getElementById('quiz-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function updateQuizScopeUI() {
+  const scope = document.querySelector('input[name="q-scope"]:checked').value;
+  document.getElementById('q-range-box').classList.toggle('hidden', scope !== 'range');
+}
+
+function updateQuizModeUI() {
+  const mode = document.querySelector('input[name="q-mode"]:checked').value;
+  document.getElementById('q-hint-opt').classList.toggle('hidden', mode !== 'spell');
+}
+
+function showQuizSetup() {
+  document.getElementById('quiz-setup').classList.remove('hidden');
+  document.getElementById('quiz-play').classList.add('hidden');
+  document.getElementById('quiz-summary').classList.add('hidden');
+  document.getElementById('q-setup-err').classList.add('hidden');
+}
+
+function buildQuizQuestion(w, exType) {
+  const rawEx = (exType === 'short' ? w.exShort : w.ex).split('<br>')[0] || '';
+  const zhMatch = rawEx.match(/（([^）]*)）/);
+  const zhText = zhMatch ? zhMatch[1] : w.zh;
+  const enClean = rawEx.replace(/^\([^)]+\)\s*/, '').replace(/（[^）]*）/g, '').trim();
+  const { masked, matched } = maskWordInSentence(enClean, w.word);
+  return { wordObj: w, enClean, masked, matched, zhText };
+}
+
+function startQuiz(customPool) {
+  const errEl = document.getElementById('q-setup-err');
+  errEl.classList.add('hidden');
+
+  const mode = document.querySelector('input[name="q-mode"]:checked').value;
+  const exType = document.getElementById('q-ex-type').value;
+  let pool = customPool;
+
+  if (!pool) {
+    const scope = document.querySelector('input[name="q-scope"]:checked').value;
+    if (scope === 'all') {
+      pool = [...WORDS];
+    } else if (scope === 'range') {
+      let s = parseInt(document.getElementById('q-start').value || '1', 10);
+      let e = parseInt(document.getElementById('q-end').value || '20', 10);
+      if (isNaN(s) || s < 1) s = 1;
+      if (isNaN(e) || e > 1000) e = 1000;
+      if (s > e) [s, e] = [e, s];
+      pool = WORDS.filter(w => w.id >= s && w.id <= e);
+    } else {
+      pool = WORDS.filter(w => markedIds.has(w.id));
+    }
+  }
+
+  if (pool.length === 0) {
+    errEl.textContent = '目前這個範圍沒有單字（例如尚未標記任何 ★ 單字），請改選其他範圍。';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const countVal = customPool ? pool.length : parseInt(document.getElementById('q-count').value, 10);
+  const selected = countVal > 0 ? pool.slice(0, countVal) : pool;
+
+  quizState = {
+    items: selected.map(w => buildQuizQuestion(w, exType)),
+    idx: 0,
+    score: 0,
+    wrongItems: [],
+    mode,
+    exType,
+    answered: false
+  };
+
+  document.getElementById('quiz-setup').classList.add('hidden');
+  document.getElementById('quiz-summary').classList.add('hidden');
+  document.getElementById('quiz-play').classList.remove('hidden');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = quizState.items[quizState.idx];
+  const total = quizState.items.length;
+  quizState.answered = false;
+
+  document.getElementById('q-progress-text').textContent = `第 ${quizState.idx + 1} / ${total} 題`;
+  document.getElementById('q-score-live').textContent = `目前答對：${quizState.score}`;
+  document.getElementById('q-progress-bar').style.width = `${((quizState.idx) / total) * 100}%`;
+
+  document.getElementById('q-pos-badge').innerHTML = formatPosHtml(q.wordObj.pos);
+  document.getElementById('q-sentence').textContent = q.masked;
+  document.getElementById('q-zh').textContent = q.zhText;
+  document.getElementById('q-feedback').classList.add('hidden');
+
+  const choicesEl = document.getElementById('q-choices');
+  const spellEl = document.getElementById('q-spell-area');
+
+  if (quizState.mode === 'choice') {
+    choicesEl.classList.remove('hidden');
+    spellEl.classList.add('hidden');
+
+    const primaryPos = q.wordObj.pos.split('/')[0].trim();
+    let distPool = WORDS.filter(x => x.id !== q.wordObj.id && x.pos.includes(primaryPos));
+    if (distPool.length < 3) distPool = WORDS.filter(x => x.id !== q.wordObj.id);
+    const distractors = [];
+    const used = new Set([q.wordObj.id]);
+    while (distractors.length < 3 && used.size < WORDS.length) {
+      const pick = distPool[Math.floor(Math.random() * distPool.length)];
+      if (!used.has(pick.id)) {
+        used.add(pick.id);
+        distractors.push(pick);
+      }
+    }
+    const opts = [q.wordObj, ...distractors];
+    for (let i = opts.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [opts[i], opts[j]] = [opts[j], opts[i]];
+    }
+    choicesEl.innerHTML = opts.map(o => `
+      <button data-wid="${o.id}" onclick="submitChoice(${o.id}, this)"
+        class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-left font-semibold text-base transition cursor-pointer">
+        ${o.word}
+      </button>
+    `).join('');
+  } else {
+    choicesEl.classList.add('hidden');
+    spellEl.classList.remove('hidden');
+    const showHint = document.getElementById('q-first-letter').checked;
+    const ans = q.matched;
+    const hintText = showHint
+      ? `提示：${ans[0]}${' _'.repeat(Math.max(0, ans.length - 1))}（共 ${ans.length} 個字母）`
+      : `共 ${ans.length} 個字母`;
+    document.getElementById('q-spell-hint').textContent = hintText;
+    const inp = document.getElementById('q-spell-input');
+    inp.value = '';
+    inp.disabled = false;
+    document.getElementById('q-spell-submit').disabled = false;
+    setTimeout(() => inp.focus(), 50);
+  }
+}
+
+function submitChoice(pickedId, btnEl) {
+  if (quizState.answered) return;
+  const q = quizState.items[quizState.idx];
+  const isCorrect = pickedId === q.wordObj.id;
+  document.querySelectorAll('#q-choices button').forEach(b => {
+    b.disabled = true;
+    const wid = Number(b.getAttribute('data-wid'));
+    if (wid === q.wordObj.id) {
+      b.style.borderColor = '#16a34a';
+      b.style.backgroundColor = 'rgba(22, 163, 74, 0.16)';
+    } else if (b === btnEl && !isCorrect) {
+      b.style.borderColor = '#dc2626';
+      b.style.backgroundColor = 'rgba(220, 38, 38, 0.16)';
+    }
+  });
+  finishQuizQuestion(isCorrect);
+}
+
+function submitSpelling() {
+  if (quizState.answered) return;
+  const q = quizState.items[quizState.idx];
+  const inp = document.getElementById('q-spell-input');
+  const val = inp.value.trim().toLowerCase();
+  if (!val) return;
+  const validAnswers = new Set([
+    q.matched.toLowerCase(),
+    ...q.wordObj.word.split('/').map(s => s.trim().toLowerCase())
+  ]);
+  const isCorrect = validAnswers.has(val);
+  inp.disabled = true;
+  document.getElementById('q-spell-submit').disabled = true;
+  finishQuizQuestion(isCorrect);
+}
+
+function finishQuizQuestion(isCorrect) {
+  quizState.answered = true;
+  const q = quizState.items[quizState.idx];
+  if (isCorrect) {
+    quizState.score++;
+  } else {
+    quizState.wrongItems.push(q);
+  }
+  document.getElementById('q-score-live').textContent = `目前答對：${quizState.score}`;
+  document.getElementById('q-sentence').textContent = q.enClean;
+
+  const fb = document.getElementById('q-feedback');
+  fb.classList.remove('hidden');
+  fb.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
+  fb.style.backgroundColor = isCorrect ? 'rgba(22, 163, 74, 0.10)' : 'rgba(220, 38, 38, 0.10)';
+
+  document.getElementById('q-fb-status').textContent = isCorrect ? '✅ 答對了！' : '❌ 答錯囉！正確答案：';
+  document.getElementById('q-fb-word').textContent = q.wordObj.word;
+  document.getElementById('q-fb-kk').textContent = q.wordObj.kk;
+  updateQuizMarkButton();
+
+  document.getElementById('q-next-btn').textContent =
+    quizState.idx + 1 >= quizState.items.length ? '查看成績 →' : '下一題 →';
+}
+
+function updateQuizMarkButton() {
+  const q = quizState.items[quizState.idx];
+  if (!q) return;
+  const marked = markedIds.has(q.wordObj.id);
+  const btn = document.getElementById('q-fb-mark');
+  btn.textContent = marked ? '★ 已標記（點此取消）' : '☆ 標記起來多背';
+}
+
+function toggleCurrentQuizMark() {
+  const q = quizState.items[quizState.idx];
+  if (!q) return;
+  toggleMark(q.wordObj.id);
+  updateQuizMarkButton();
+}
+
+function speakQuizSentence() {
+  const q = quizState.items[quizState.idx];
+  if (!q || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(q.enClean);
+  u.lang = 'en-US';
+  u.rate = Math.max(0.25, speechRate * 0.85);
+  window.speechSynthesis.speak(u);
+}
+
+function speakCurrentQuizWord() {
+  const q = quizState.items[quizState.idx];
+  if (q) speak(q.wordObj.word);
+}
+
+function nextQuizQuestion() {
+  if (quizState.idx + 1 < quizState.items.length) {
+    quizState.idx++;
+    renderQuizQuestion();
+  } else {
+    showQuizSummary();
+  }
+}
+
+function showQuizSummary() {
+  document.getElementById('quiz-play').classList.add('hidden');
+  document.getElementById('quiz-summary').classList.remove('hidden');
+  document.getElementById('q-progress-bar').style.width = '100%';
+
+  const total = quizState.items.length;
+  const pct = total > 0 ? Math.round((quizState.score / total) * 100) : 0;
+  document.getElementById('q-final-score').textContent = `${quizState.score} / ${total} 題（${pct}%）`;
+
+  const wrong = quizState.wrongItems;
+  document.getElementById('q-wrong-cnt').textContent = wrong.length;
+  document.getElementById('q-wrong-section').classList.toggle('hidden', wrong.length === 0);
+  document.getElementById('q-retry-wrong-btn').classList.toggle('hidden', wrong.length === 0);
+
+  document.getElementById('q-wrong-list').innerHTML = wrong.map(item => `
+    <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm space-y-1">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-bold">${item.wordObj.word}</span>
+          <span class="font-mono text-xs text-[var(--muted-foreground)]">${item.wordObj.kk}</span>
+          <span class="text-xs text-[var(--muted-foreground)]">${item.wordObj.zh}</span>
+        </div>
+        <button onclick="speak('${item.wordObj.word.replace(/'/g, "\\'")}')" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] cursor-pointer">🔊</button>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)]">${item.enClean}</div>
+    </div>
+  `).join('');
+}
+
+function markAllWrongWords() {
+  quizState.wrongItems.forEach(item => markedIds.add(item.wordObj.id));
+  saveMarks();
+  render();
+  alert(`已將 ${quizState.wrongItems.length} 個錯題全部加入 ★ 標記！`);
+}
+
+function retryWrongQuestions() {
+  const wrongWords = quizState.wrongItems.map(item => item.wordObj);
+  if (wrongWords.length > 0) startQuiz(wrongWords);
+}
+
+document.getElementById('q-spell-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!quizState.answered) submitSpelling();
+    else nextQuizQuestion();
+  }
+});
 
 renderAzBar();
 setExMode(exMode);
