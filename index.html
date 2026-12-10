@@ -444,14 +444,22 @@
 
         <div class="space-y-2">
           <label class="block text-sm font-semibold">2. 作答模式</label>
-          <div class="grid grid-cols-2 gap-2 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
               <input type="radio" name="q-mode" value="choice" checked onchange="updateQuizModeUI()" />
-              <span>四選一（好點選）</span>
+              <span>例句填空（四選一）</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
               <input type="radio" name="q-mode" value="spell" onchange="updateQuizModeUI()" />
               <span>拼字填空（練拼法）</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-mode" value="zh2en" onchange="updateQuizModeUI()" />
+              <span>看中譯選英句（四選一）</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input type="radio" name="q-mode" value="en2zh" onchange="updateQuizModeUI()" />
+              <span>看英句選中譯（四選一）</span>
             </label>
           </div>
           <label id="q-hint-opt" class="hidden flex items-center gap-2 text-xs text-[var(--muted-foreground)] pt-1 cursor-pointer">
@@ -499,7 +507,7 @@
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div id="q-pos-badge" class="flex flex-wrap gap-1"></div>
-            <button onclick="speakQuizSentence()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊 朗讀例句</button>
+            <button id="q-speak-btn" onclick="speakQuizSentence()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--content)] hover:opacity-80 cursor-pointer">🔊 朗讀例句</button>
           </div>
           <div id="q-sentence" class="text-lg sm:text-xl font-semibold leading-relaxed"></div>
           <div id="q-zh" class="text-sm text-[var(--muted-foreground)]"></div>
@@ -3329,16 +3337,40 @@ function renderQuizQuestion() {
   document.getElementById('q-progress-bar').style.width = `${((quizState.idx) / total) * 100}%`;
 
   document.getElementById('q-pos-badge').innerHTML = formatPosHtml(q.wordObj.pos);
-  document.getElementById('q-sentence').textContent = q.masked;
-  document.getElementById('q-zh').textContent = q.zhText;
   document.getElementById('q-feedback').classList.add('hidden');
 
+  const sentenceEl = document.getElementById('q-sentence');
+  const zhEl = document.getElementById('q-zh');
+  const speakBtn = document.getElementById('q-speak-btn');
   const choicesEl = document.getElementById('q-choices');
   const spellEl = document.getElementById('q-spell-area');
 
-  if (quizState.mode === 'choice') {
+  if (quizState.mode === 'zh2en') {
+    sentenceEl.textContent = q.zhText;
+    zhEl.textContent = '';
+    zhEl.classList.add('hidden');
+    speakBtn.classList.add('hidden');
+  } else if (quizState.mode === 'en2zh') {
+    sentenceEl.textContent = q.enClean;
+    zhEl.textContent = '';
+    zhEl.classList.add('hidden');
+    speakBtn.classList.remove('hidden');
+  } else {
+    sentenceEl.textContent = q.masked;
+    zhEl.textContent = q.zhText;
+    zhEl.classList.remove('hidden');
+    speakBtn.classList.remove('hidden');
+  }
+
+  if (quizState.mode === 'choice' || quizState.mode === 'zh2en' || quizState.mode === 'en2zh') {
     choicesEl.classList.remove('hidden');
     spellEl.classList.add('hidden');
+
+    if (quizState.mode === 'choice') {
+      choicesEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+    } else {
+      choicesEl.className = 'grid grid-cols-1 gap-2.5';
+    }
 
     const primaryPos = q.wordObj.pos.split('/')[0].trim();
     let distPool = WORDS.filter(x => x.id !== q.wordObj.id && x.pos.includes(primaryPos));
@@ -3357,12 +3389,21 @@ function renderQuizQuestion() {
       const j = Math.floor(Math.random() * (i + 1));
       [opts[i], opts[j]] = [opts[j], opts[i]];
     }
-    choicesEl.innerHTML = opts.map(o => `
-      <button data-wid="${o.id}" onclick="submitChoice(${o.id}, this)"
-        class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-left font-semibold text-base transition cursor-pointer">
-        ${o.word}
-      </button>
-    `).join('');
+
+    choicesEl.innerHTML = opts.map(o => {
+      let labelText = o.word;
+      if (quizState.mode === 'zh2en') {
+        labelText = buildQuizQuestion(o, quizState.exType).enClean;
+      } else if (quizState.mode === 'en2zh') {
+        labelText = buildQuizQuestion(o, quizState.exType).zhText;
+      }
+      return `
+        <button data-wid="${o.id}" onclick="submitChoice(${o.id}, this)"
+          class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-left font-semibold text-base transition cursor-pointer">
+          ${labelText}
+        </button>
+      `;
+    }).join('');
   } else {
     choicesEl.classList.add('hidden');
     spellEl.classList.remove('hidden');
@@ -3424,13 +3465,17 @@ function finishQuizQuestion(isCorrect) {
   }
   document.getElementById('q-score-live').textContent = `目前答對：${quizState.score}`;
   document.getElementById('q-sentence').textContent = q.enClean;
+  const zhEl = document.getElementById('q-zh');
+  zhEl.textContent = q.zhText;
+  zhEl.classList.remove('hidden');
+  document.getElementById('q-speak-btn').classList.remove('hidden');
 
   const fb = document.getElementById('q-feedback');
   fb.classList.remove('hidden');
   fb.style.borderColor = isCorrect ? '#16a34a' : '#dc2626';
   fb.style.backgroundColor = isCorrect ? 'rgba(22, 163, 74, 0.10)' : 'rgba(220, 38, 38, 0.10)';
 
-  document.getElementById('q-fb-status').textContent = isCorrect ? '✅ 答對了！' : '❌ 答錯囉！正確答案：';
+  document.getElementById('q-fb-status').textContent = isCorrect ? '✅ 答對了！' : '❌ 答錯囉！重點單字：';
   document.getElementById('q-fb-word').textContent = q.wordObj.word;
   document.getElementById('q-fb-kk').textContent = q.wordObj.kk;
   updateQuizMarkButton();
